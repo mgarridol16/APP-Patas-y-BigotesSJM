@@ -1,4 +1,3 @@
-```markdown
 # 🐾 App Patas y Bigotes SJM — Guía Fullstack (Vite + Laravel)
 
 Proyecto **Fullstack** dividido en dos módulos principales: el frontend con **JS Vanilla + Vite** y el backend con **Laravel REST API**[cite: 1, 2].
@@ -123,7 +122,6 @@ Es la capa encargada de **almacenar el estado local** de la aplicación en memor
 
 * Exporta una colección vacía (o con datos iniciales) para ser usada como fuente central en el cliente.
 
-
 * Evita dispersar variables globales por distintos archivos.
 
 ```javascript
@@ -143,10 +141,7 @@ Este módulo se encarga de la **comunicación remota con la API**, la **transfor
 * **Conversión a JSON:** Transforma el cuerpo de la respuesta HTTP en objetos literales de JS (`await respuesta.json()`).
 * **Mapeo a Instancias de Clase (`map(mapearPublicaciones)`):** Transforma el JSON plano en objetos reales utilizando la plantilla de la clase (`new Publicacion(...)`).
 
-
 * **Carga en la Data (`cargarPublicaciones`):** Mutación directa del array importado desde `data/publisExamples.js`.
-
-
 
 ```javascript
 import { publicaciones } from "../data/publisExamples.js";
