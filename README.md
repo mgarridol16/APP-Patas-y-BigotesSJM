@@ -1,6 +1,6 @@
 # 🐾 App Patas y Bigotes SJM — Guía Fullstack (Vite + Laravel)
 
-Proyecto **Fullstack** dividido en dos módulos principales: el frontend con **JS Vanilla + Vite** y el backend con **Laravel REST API**[cite: 1, 2].
+Proyecto **Fullstack** dividido en dos módulos principales: el frontend con **JS Vanilla + Vite** y el backend con **Laravel REST API**
 
 ---
 
@@ -16,16 +16,16 @@ App-PatasBigotesSJM/
 │   │   └── api.php        # Rutas de la API (/api/...)
 │   └── .env               # Configuración de BD local
 │
-└── frontend/              # Proyecto JS Vanilla con Vite[cite: 1, 2]
+└── frontend/              # Proyecto JS Vanilla con Vite
     ├── src/
-    │   ├── assets/        # Recursos estáticos (imágenes, iconos, etc.)[cite: 1]
-    │   ├── data/          # Estado local o arrays globales (publisExamples.js)[cite: 1, 6]
-    │   ├── models/        # Clases de JS (Publicacion.js)[cite: 1, 3]
-    │   ├── services/      # Peticiones fetch / API (gestorExample.js)[cite: 1, 4]
-    │   ├── ui/            # Renderizado del DOM (mostrarUI.js)[cite: 1, 5]
-    │   └── mainExample.js # Coordinador de eventos[cite: 1, 2]
-    ├── index.html[cite: 1]
-    └── .gitignore[cite: 1]
+    │   ├── assets/        # Recursos estáticos (imágenes, iconos, etc.)
+    │   ├── data/          # Estado local o arrays globales (publisExamples.js)
+    │   ├── models/        # Clases de JS (Publicacion.js)
+    │   ├── services/      # Peticiones fetch / API (gestorExample.js)
+    │   ├── ui/            # Renderizado del DOM (mostrarUI.js)
+    │   └── mainExample.js # Coordinador de eventos
+    ├── index.html
+    └── .gitignore
 
 ```
 
@@ -101,38 +101,21 @@ Aquí desgranamos cómo viaja la información desde la base de datos hasta el na
 [ Backend Laravel API ]
           ▲
           │ (Petición HTTP / JSON)
-[ Services / Gestor (fetch) ][cite: 4]
+[ Services / Gestor (fetch) ]
           │ (Transformación / Mapeo)
           ▼
-[ Instancias de Clase (Model) ][cite: 3]
+[ Instancias de Clase (Model) ]
           │ (Guarda en la colección)
           ▼
-[ Data / Estado Local (publisExamples.js) ][cite: 6]
+[ Data / Estado Local (publisExamples.js) ]
           │ (Consulta estado)
           ▼
-[ Capa UI (DOM) ][cite: 5]
+[ Capa UI (DOM) ]
 
 ```
 
----
 
-### 1. La Data (`data/publisExamples.js`)
-
-Es la capa encargada de **almacenar el estado local** de la aplicación en memoria.
-
-* Exporta una colección vacía (o con datos iniciales) para ser usada como fuente central en el cliente.
-
-* Evita dispersar variables globales por distintos archivos.
-
-```javascript
-// Contenedor centralizado para las instancias de publicaciones
-export const publicaciones = [];
-
-```
-
----
-
-### 2. El Módulo de Peticiones y Gestor (`services/gestorExample.js`)
+### 1. El Módulo de Peticiones y Gestor (`services/gestorExample.js`)
 
 Este módulo se encarga de la **comunicación remota con la API**, la **transformación de datos** y la **modificación del estado local en `data**`.
 
@@ -194,7 +177,7 @@ export const obtenerPublisMias = () => {
 
 ---
 
-### 3. El Objeto / Modelo (`models/Publicacion.js`)
+### 2. El Objeto / Modelo (`models/Publicacion.js`)
 
 Define la estructura individual de la entidad, garantizando que el contrato de datos se respete en el frontend.
 
@@ -229,7 +212,7 @@ export class Publicacion {
 
 ---
 
-### 4. La Capa UI (`ui/mostrarUI.js`)
+### 3. La Capa UI (`ui/mostrarUI.js`)
 
 Se encarga **exclusivamente del renderizado del DOM**. No sabe si los datos proceden de un `fetch`, de la `data` local o de un mock estático.
 
@@ -259,7 +242,7 @@ export const pintarPublicaciones = (listaPublicaciones) => {
 
 ---
 
-### 5. El Controlador Principal (`mainExample.js`)
+### 4. El Controlador Principal (`mainExample.js`)
 
 Orquesta el arranque, solicita los datos al servicio asíncrono y los envía a la UI.
 
