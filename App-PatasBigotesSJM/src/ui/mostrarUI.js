@@ -49,18 +49,6 @@ export const cambiarMenuAUserLogueado = () => {
                 </li>
                 <li>
                     <a href="#">
-                        <i class="fa-solid fa-book"></i>
-                        <span>Resumen</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fa-solid fa-paw"></i>
-                        <span>Animales</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                         <span>Dar en adopción</span>
                     </a>
@@ -86,11 +74,9 @@ export const cambiarMenuAUserLogueado = () => {
             </ul>
         </nav>
 
-        <div>
-            <i class="fa-regular fa-circle-user"></i>
-            <a class="btn-logout" id="btn-logout" title="Cerrar sesión">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            </a>
+        <div class="btn-iconos">
+            <button class="btn-logout"><i class="fa-regular fa-circle-user"></i></button>
+            <button class="btn-logout"><i class="fa solid fa-arrow-right-from-bracket"></i></button>
         </div>
     `;
 };
