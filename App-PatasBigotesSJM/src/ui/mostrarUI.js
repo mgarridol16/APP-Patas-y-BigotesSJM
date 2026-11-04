@@ -49,6 +49,12 @@ export const cambiarMenuAUserLogueado = () => {
                 </li>
                 <li>
                     <a href="#">
+                        <i class="fa-solid fa-heart-circle-plus"></i>
+                        <span>Match</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                         <span>Dar en adopción</span>
                     </a>
@@ -63,12 +69,6 @@ export const cambiarMenuAUserLogueado = () => {
                     <a href="#">
                         <i class="fa-solid fa-building"></i>
                         <span>Instalaciones</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fa-solid fa-heart-circle-plus"></i>
-                        <span>Match</span>
                     </a>
                 </li>
             </ul>
