@@ -62,4 +62,52 @@ public function register(Request $request)
 
     return response()->json(["success"=>true,"data"=>$success,"mensaje" => "Usuario Registrado correctamente!"]);
 }
+
+
+public function login(Request $request){
+    if(Auth::attempt(['email' => $request->email, 'password' => $request->password])){
+            $auth = Auth::user();
+
+
+            $roles = [$auth->rol];
+            $tokenResult = $auth->createToken('Token con abilities', $roles);
+
+
+            $hours = (int) env('SANCTUM_EXPIRATION_HOURS', 1);
+            $tokenResult->accessToken->expires_at = now()->addHours($hours);
+            $tokenResult->accessToken->save();
+
+            $success = ['id'=> $auth->id,
+                        'name'=> $auth->name,
+                        'rol' => $auth->rol,
+                        'token'=> $tokenResult->plainTextToken,
+                        'expires_at' => $tokenResult->accessToken->expires_at == null ? null : $tokenResult->accessToken->expires_at->toDateTimeString()
+                        ];
+
+
+
+            $email = config('services.mi_conf_correo.mail');
+
+            try {
+                Mail::send('vistaCorreo', ['user' => $auth], function ($message) use ($email, $auth) {
+                    $message->to($auth->email)
+                            ->subject('Hola de nuevo')
+                            ->from($email, 'Hola de nuevo' . $auth->name . ' encantado de volverte a ver, logueado correctamente');
+                });
+
+
+            } catch (\Exception $e) {
+                return response()->json([
+                    "enviado" => false,
+                    "mensaje" => "Error al enviar el correo",
+                    "error" => $e->getMessage()
+                ], 500);
+            }
+
+            return response()->json(["success"=>true,"data"=>$success, "mensaje" => "Usuario logeado!"]);
+
+            }else{
+                return response()->json(["success" => false, "message" => "Unauthorised"], 401);
+            }
+    }
 }
