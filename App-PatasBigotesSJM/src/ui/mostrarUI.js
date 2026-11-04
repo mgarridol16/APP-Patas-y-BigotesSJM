@@ -32,7 +32,7 @@ export const cambiarMenuAUserLogueado = () => {
     header.innerHTML = `
         <div class="conLogo">
             <div class="imgLogo">
-                <img src="./src/assets/logo.webp" alt="logo de la app" class="logo">
+                <img src="./src/assets/logo.png" alt="logo de la app" class="logo">
             </div>
             <div class="textTituloApp">
                 <span class="tituloName">Patas & Bigotes</span>
