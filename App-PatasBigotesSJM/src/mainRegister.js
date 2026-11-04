@@ -6,35 +6,64 @@ const formRegister = document.querySelector("#formRegister");
 const btnRegister = document.querySelector("#btn-register");
 const btnCancelarRegister = document.querySelector("#btnCancelarRegister");
 
-btnRegister.addEventListener("click", () => {
-    formRegister.reset();
-    modalRegister.showModal();
-});
+const errorRegisterP = document.querySelector("#mensajeErrorRegister");
 
-btnCancelarRegister.addEventListener("click", () => {
-    formRegister.reset();
-    modalRegister.close();
-});
+if (btnRegister) {
+    btnRegister.addEventListener("click", () => {
+        formRegister.reset();
+        mostrarUI.limpiarErrorModal(errorRegisterP);
+        modalRegister.showModal();
+    });
+}
 
-formRegister.addEventListener("submit", async (event) => {
-    event.preventDefault();
+if (btnCancelarRegister) {
+    btnCancelarRegister.addEventListener("click", () => {
+        formRegister.reset();
+        mostrarUI.limpiarErrorModal(errorRegisterP);
+        modalRegister.close();
+    });
+}
 
+if (formRegister) {
+    formRegister.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        mostrarUI.limpiarErrorModal(errorRegisterP);
 
-    mostrarUI.pintarCargando();
+        const datos = new FormData(formRegister);
+        const name = datos.get("name").trim();
+        const email = datos.get("email").trim();
+        const password = datos.get("password").trim();
 
+        if (!name || !email || !password) {
+            mostrarUI.pintarErrorModal(errorRegisterP, "Todos los campos son obligatorios.");
+            return;
+        }
 
-    const datos = new FormData(formRegister);
-    const user = await gestorLoginRegi.registrarUser(datos);
+        const nameRegex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
+        if (name.length < 3) {
+            mostrarUI.pintarErrorModal(errorRegisterP, "El nombre debe tener al menos 3 letras.");
+            return;
+        }
+        if (!nameRegex.test(name)) {
+            mostrarUI.pintarErrorModal(errorRegisterP, "El nombre solo puede contener letras y espacios.");
+            return;
+        }
 
-    formRegister.reset();
-    modalRegister.close();
+        if (password.length < 6) {
+            mostrarUI.pintarErrorModal(errorRegisterP, "La contraseña debe tener al menos 6 caracteres.");
+            return;
+        }
 
-    if (user) {
-        console.log("Usuario registrado con éxito:", user);
+        mostrarUI.pintarCargando();
+        const user = await gestorLoginRegi.registrarUser(datos);
+
+        formRegister.reset();
+        modalRegister.close();
+
+        if (user) {
             mostrarUI.cambiarMenuAUserLogueado();
-
-    } else {
-        mostrarUI.pintarError();
-
-    }
-});
+        } else {
+            mostrarUI.pintarError();
+        }
+    });
+}

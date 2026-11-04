@@ -52,7 +52,7 @@ export const registrarUser = async (datos) => {
             "name" : creado.data.name,
             "token" : creado.data.token
         }
-    
+
         subirUserLocalStorage(userRecibido);
 
         return userRecibido.name;
@@ -80,3 +80,62 @@ export const subirUserLocalStorage = (userRecibido) => {
         console.error("No se pudo guardar el usuario en localStorage:", error);
     }
 };
+
+
+export const loguinUser =  async (datos) => {
+      try {
+        const email = datos.get("email")?.trim();
+        const password = datos.get("password")?.trim();
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailRegex.test(email)) {
+            throw new Error("El email introducido no tiene un formato válido.");
+        }
+
+        if (!password || password.length < 6) {
+            throw new Error("La contraseña debe ser un texto de al menos 6 caracteres.");
+        }
+
+
+
+        const objetoParaEnviar = {
+            email: datos.get("email").trim(),
+            password: datos.get("password").trim(),
+        };
+
+        console.log(JSON.stringify(objetoParaEnviar))
+
+        const respuesta = await fetch(
+            "http://127.0.0.1:8000/api/loginUser/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(objetoParaEnviar)
+            }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP: ${respuesta.status}`);
+        }
+
+        console.log(respuesta);
+        const creado = await respuesta.json();
+        console.log("Respuesta servidor:", creado);
+
+
+        const userRecibido = {
+            "idUser" : creado.data.id,
+            "token" : creado.data.token
+        }
+
+        subirUserLocalStorage(userRecibido);
+
+        return userRecibido;
+
+    } catch (error) {
+        console.error("No se pudo loguear el usuario:", error.message);
+        return null;
+    }
+}

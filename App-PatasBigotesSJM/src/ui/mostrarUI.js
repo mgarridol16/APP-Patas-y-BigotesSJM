@@ -94,3 +94,18 @@ export const cambiarMenuAUserLogueado = () => {
         </div>
     `;
 };
+
+
+export const pintarErrorModal = (elementoError, mensaje) => {
+    if (elementoError) {
+        elementoError.textContent = mensaje;
+        elementoError.style.display = "block";
+    }
+};
+
+export const limpiarErrorModal = (elementoError) => {
+    if (elementoError) {
+        elementoError.textContent = "";
+        elementoError.style.display = "none";
+    }
+};
