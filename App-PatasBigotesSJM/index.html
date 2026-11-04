@@ -12,7 +12,7 @@
     <title>App Patas y Bigotes</title>
 </head>
 <body>
-    <header>
+    <header class="menuNav" id="menuNav">
         <div class="conLogo">
             <div class="imgLogo">
                 <img src="./src/assets/logo.webp" alt="logo de la app" class="logo">
@@ -71,12 +71,31 @@
 
         <div class="auth-buttons">
             <a href="./login.html" class="btn-login">Login</a>
-            <a href="./register.html" class="btn-register">Register</a>
+            <a class="btn-register" id="btn-register">Register</a>
         </div>
     </header>
 
-    <main>
+    <main id="contenedorPrincipal" class="contenedorPrincipal">
 
     </main>
+
+      <dialog id="modalRegister">
+        <h2>Registrar Usuario</h2>
+        <form id="formRegister">
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" name="name" placeholder="Escribe tu nombre" required>
+            <br>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Escribe tu email" required>
+            <br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Escribe tu contraseña" required>
+            <br>
+            <button type="submit" class="btnSubmitRegister">Registrarse</button>
+            <button type="button" id="btnCancelarRegister" class="btnCancelarRegister">Cancelar</button>
+        </form>
+    </dialog>
+
+    <script type="module" src="./src/mainRegister.js"></script>
 </body>
 </html>

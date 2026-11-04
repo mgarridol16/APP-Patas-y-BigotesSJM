@@ -1,87 +1,96 @@
-const contenedorTareas = document.querySelector("#contenedorTareas");
+const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
 
-export const pintarTodasTareas = (tareas) => {
-  if (!contenedorTareas) return;
-  contenedorTareas.innerHTML = "";
+export const pintarCargando = () => {
+contenedorPrincipal.innerHTML = "";
 
-  for (const t of tareas) {
-    const car = document.createElement("div");
-    car.classList.add("card");
+const h2 = document.createElement("h2");
+h2.innerText = "Cargando..."
+contenedorPrincipal.append(h2);
+}
 
-    const card_wrapper = document.createElement("div");
-    card_wrapper.classList.add("card-wrapper");
 
-    const title_wrapper = document.createElement("div");
-    title_wrapper.classList.add("title-wrapper");
+export const pintarError = () => {
+    contenedorPrincipal.innerHTML = "";
 
-    const h4 = document.createElement("h4");
-    h4.innerText = t.nombre;
+    const h2 = document.createElement("h2");
+    h2.style = "color:red";
+    h2.innerText = "No se ha podido registrar el usuario...";
+    contenedorPrincipal.appendChild(h2);
+}
+export const cambiarMenuAUserLogueado = () => {
 
-    const span = document.createElement("span");
-    span.innerText = t.prioridad.toUpperCase();
-
-    const spanHecha = document.createElement("span");
-    if (t.hecha) {
-      spanHecha.innerText = "Hecha";
-      spanHecha.classList.add("alert-pill", "alert-l");
-    } else {
-      spanHecha.innerText = "Pendiente";
-      spanHecha.classList.add("alert-pill", "alert-h");
+    if (contenedorPrincipal) {
+        contenedorPrincipal.innerHTML = "";
     }
 
-    if (t.prioridad.toLowerCase() === "baja") {
-      span.classList.add("alert-pill", "alert-l");
-    } else if (t.prioridad.toLowerCase() === "media") {
-      span.classList.add("alert-pill", "alert-m");
-    } else if (t.prioridad.toLowerCase() === "alta") {
-      span.classList.add("alert-pill", "alert-h");
+    const header = document.querySelector("#menuNav");
+    if (!header) {
+        console.error("No se encontró el header");
+        return;
     }
 
-    title_wrapper.appendChild(h4);
-    title_wrapper.append(spanHecha, span);
-    card_wrapper.appendChild(title_wrapper);
+    header.innerHTML = `
+        <div class="conLogo">
+            <div class="imgLogo">
+                <img src="./src/assets/logo.webp" alt="logo de la app" class="logo">
+            </div>
+            <div class="textTituloApp">
+                <span class="tituloName">Patas & Bigotes</span>
+            </div>
+        </div>
 
-    const idTarea = document.createElement("p");
-    idTarea.innerText = "ID tarea: " + t.idTarea;
+        <nav>
+            <ul>
+                <li>
+                    <a href="./inicio.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Resumen</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-paw"></i>
+                        <span>Animales</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span>Dar en adopción</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Personal</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-building"></i>
+                        <span>Instalaciones</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-heart-circle-plus"></i>
+                        <span>Match</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
-    const nombre = document.createElement("p");
-    nombre.innerText = "Nombre: " + t.nombre;
-
-    const prioridad = document.createElement("p");
-    prioridad.innerText = "Prioridad: " + t.prioridad;
-
-    const fechaVencimiento = document.createElement("p");
-    let fechaObj = t.fechaVencimiento ? new Date(t.fechaVencimiento) : null;
-    let fechaParseada = fechaObj ? fechaObj.toLocaleDateString("es-ES") : "Sin fecha";
-    fechaVencimiento.innerText = "Fecha vencimiento : " + fechaParseada;
-
-    const diasRes = document.createElement("p");
-    diasRes.innerText = "Dias restantes: " + t.diasRestantes;
-
-    card_wrapper.append(idTarea, nombre, prioridad, fechaVencimiento, diasRes);
-
-    const btnsTarjetas = document.createElement("div");
-    btnsTarjetas.classList.add("btnsTarjetas");
-
-    const buttonEditar = document.createElement("button");
-    buttonEditar.innerHTML = `<i class="fa-solid fa-pen-to-square"></i> Editar`;
-    buttonEditar.classList.add("btn-editar");
-    buttonEditar.name = t.idTarea;
-
-    const buttonEliminar = document.createElement("button");
-    buttonEliminar.innerHTML = `<i class="fa-solid fa-trash"></i> Eliminar`;
-    buttonEliminar.classList.add("btn-eliminar");
-    buttonEliminar.name = t.idTarea;
-
-    const buttonCompletar = document.createElement("button");
-    buttonCompletar.innerText = "Completar";
-    buttonCompletar.classList.add("btn-completar");
-    buttonCompletar.name = t.idTarea;
-
-    btnsTarjetas.append(buttonEditar, buttonEliminar, buttonCompletar);
-    card_wrapper.appendChild(btnsTarjetas);
-
-    car.appendChild(card_wrapper);
-    contenedorTareas.appendChild(car);
-  }
+        <div>
+            <i class="fa-regular fa-circle-user"></i>
+            <a class="btn-logout" id="btn-logout" title="Cerrar sesión">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </a>
+        </div>
+    `;
 };

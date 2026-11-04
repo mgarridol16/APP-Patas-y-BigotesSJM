@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'mi_conf_correo' => [
+    'mail' => env('MAIL_USERNAME'),
+    'mail_from' => env('MAIL_FROM_ADDRESS'),
+    ],
+
 ];

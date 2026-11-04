@@ -193,3 +193,140 @@ header nav ul li a i span{
 }
 
 
+
+dialog,
+#modalNombre,
+#modalEspecie,
+#modalGenero,
+#modalAddPersonaje,
+#modalRegister {
+    border: none;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 420px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    font-family: Arial, sans-serif;
+}
+
+
+dialog::backdrop,
+#modalNombre::backdrop,
+#modalEspecie::backdrop,
+#modalGenero::backdrop,
+#modalAddPersonaje::backdrop,
+#modalRegister::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+}
+
+
+dialog h2,
+#modalRegister h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+
+#formNombre,
+#formEspecie,
+#formGenero,
+#formAddPersonaje,
+#formRegister {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formNombre label,
+#formEspecie label,
+#formGenero label,
+#formAddPersonaje label,
+#formRegister label {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+
+#formNombre input[type="text"],
+#formEspecie input[type="text"],
+#formGenero select,
+#formAddPersonaje input[type="text"],
+#formAddPersonaje input[type="url"],
+#formAddPersonaje select,
+#formRegister input[type="text"],
+#formRegister input[type="email"],
+#formRegister input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+
+#formNombre input[type="text"]:focus,
+#formEspecie input[type="text"]:focus,
+#formGenero select:focus,
+#formAddPersonaje input[type="text"]:focus,
+#formAddPersonaje input[type="url"]:focus,
+#formAddPersonaje select:focus,
+#formRegister input[type="text"]:focus,
+#formRegister input[type="email"]:focus,
+#formRegister input[type="password"]:focus {
+    border-color: #007bff;
+}
+
+.btnSubmit,
+.btnSubmitRegister,
+.btnCancelarNombre,
+.btnCancelarEspecie,
+.btnCancelarGenero,
+.btnCancelarRegister {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 5px;
+    width: 100%;
+}
+
+
+.btnSubmit,
+.btnSubmitRegister {
+    background-color: #007bff;
+    color: white;
+}
+
+.btnSubmit:hover,
+.btnSubmitRegister:hover {
+    background-color: #0056b3;
+}
+
+
+.btnCancelarNombre,
+.btnCancelarEspecie,
+.btnCancelarGenero,
+.btnCancelarRegister {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btnCancelarNombre:hover,
+.btnCancelarEspecie:hover,
+.btnCancelarGenero:hover,
+.btnCancelarRegister:hover {
+    background-color: #c82333;
+}
+}

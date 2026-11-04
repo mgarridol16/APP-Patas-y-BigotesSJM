@@ -42,4 +42,10 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function configure():static {
+        return $this->afterCreating(function ($usu){
+            Jugador::factory(1)->create(['user_id' => $usu->id]);
+        });
+    }
 }
