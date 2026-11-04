@@ -32,7 +32,7 @@ export const cambiarMenuAUserLogueado = () => {
     header.innerHTML = `
         <div class="conLogo">
             <div class="imgLogo">
-                <img src="./src/assets/logo.webp" alt="logo de la app" class="logo">
+                <img src="./src/assets/logo.png" alt="logo de la app" class="logo">
             </div>
             <div class="textTituloApp">
                 <span class="tituloName">Patas & Bigotes</span>
@@ -45,6 +45,12 @@ export const cambiarMenuAUserLogueado = () => {
                     <a href="./inicio.html">
                         <i class="fa-solid fa-house"></i>
                         <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-heart-circle-plus"></i>
+                        <span>Match</span>
                     </a>
                 </li>
                 <li>
@@ -63,12 +69,6 @@ export const cambiarMenuAUserLogueado = () => {
                     <a href="#">
                         <i class="fa-solid fa-building"></i>
                         <span>Instalaciones</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <i class="fa-solid fa-heart-circle-plus"></i>
-                        <span>Match</span>
                     </a>
                 </li>
             </ul>
