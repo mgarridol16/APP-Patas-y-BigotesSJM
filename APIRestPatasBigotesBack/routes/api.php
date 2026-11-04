@@ -7,5 +7,5 @@ use App\Http\Controllers\API\AuthController;
 
 
 Route::post('registerUser', [AuthController::class, 'register']);
-
+Route::post('loginUser', [AuthController::class, 'login']);
 
