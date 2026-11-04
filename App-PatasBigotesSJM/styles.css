@@ -179,6 +179,7 @@ header nav ul li a i span{
 .btn-login {
     color: white;
     border: 1px solid white;
+    background-color: #235959;
 }
 
 .btn-login:hover {
