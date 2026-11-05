@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="./src/assets/fontawesome-free-7.3.1-web/css/fontawesome.css"
+      rel="stylesheet"
+    />
+    <link
+      href="./src/assets/fontawesome-free-7.3.1-web/css/solid.css"
+      rel="stylesheet"
+    />
+    <title>App Patas y Bigotes</title>
+  </head>
+
+  <body>
+    <header class="menuNav" id="menuNav">
+      <div class="conLogo">
+        <div class="imgLogo">
+          <img src="./src/assets/logo.webp" alt="logo de la app" class="logo" />
+        </div>
+        <div class="textTituloApp">
+          <span class="tituloName">Patas & Bigotes</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li>
+            <a href="./inicio.html">
+              <i class="fa-solid fa-house"></i>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fa-solid fa-hand-holding-heart"></i>
+              <span>Dar en adopción</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fa-solid fa-users"></i>
+              <span>Personal</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fa-solid fa-building"></i>
+              <span>Instalaciones</span>
+            </a>
+          </li>
+          <li>
+            <a href="#">
+              <i class="fa-solid fa-heart-circle-plus"></i>
+              <span>Match</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="btn-iconos">
+        <button class="btn-logout">
+          <i class="fa-regular fa-circle-user"></i>
+        </button>
+        <button class="btn-logout" id="btn-logout">
+          <i class="fa solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenedorPrincipal" class="contenedorPrincipal"></main>
+
+    <dialog id="modalRegister">
+      <h2>Registrar Usuario</h2>
+      <form id="formRegister">
+        <label for="name">Nombre:</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Escribe tu nombre"
+          required
+        />
+
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Escribe tu email"
+          required
+        />
+
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Escribe tu contraseña"
+          required
+        />
+
+        <p
+          id="mensajeErrorRegister"
+          style="color: red; font-size: 0.85rem; display: none"
+        ></p>
+
+        <button type="submit" class="btnSubmitRegister">Registrarse</button>
+        <button
+          type="button"
+          id="btnCancelarRegister"
+          class="btnCancelarRegister"
+        >
+          Cancelar
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="modalLogin">
+      <h2>Login Usuario</h2>
+      <form id="formLogin">
+        <label for="email">Email:</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Escribe tu email"
+          required
+        />
+
+        <label for="password">Password:</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Escribe tu contraseña"
+          required
+        />
+
+        <p
+          id="mensajeErrorLogin"
+          class="mensajeError"
+          style="color: red; font-size: 0.85rem; display: none; margin-top: 5px"
+        ></p>
+
+        <button type="submit" class="btnSubmiLogin">Loguearse</button>
+        <button type="button" id="btnCancelarLogin" class="btnCancelarLogin">
+          Cancelar
+        </button>
+      </form>
+    </dialog>
+
+    <script type="module" src="./src/mainLogout.js"></script>
+  </body>
+</html>

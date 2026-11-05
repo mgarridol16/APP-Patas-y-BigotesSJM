@@ -139,3 +139,55 @@ export const loguinUser =  async (datos) => {
         return null;
     }
 }
+
+export const logout = async (datosGuardados) => {
+
+    const tokenString = datosGuardados.token;
+    const idUser = datosGuardados.idUser;
+
+    const tokenRegex = /^\d+\|[A-Za-z0-9]{40,}$/;
+    if (!tokenRegex.test(tokenString)) {
+        return false;
+    }
+
+    try {
+        const respuesta = await fetch(
+            "http://127.0.0.1:8000/api/logout/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${tokenString}`
+                },
+                body: JSON.stringify({ idUser: idUser })
+            });
+
+        if (respuesta.ok) {
+            localStorage.removeItem("adoptante");
+            return true;
+        }
+
+        return false;
+    } catch (error) {
+        console.error("Error de red en logout:", error);
+        return false;
+    }
+};
+
+export const recuperarTokenYidDeStorage = () => {
+    const texto = localStorage.getItem("adoptante");
+    if (!texto) return null;
+
+    try {
+        const datos = JSON.parse(texto);
+        return datos;
+
+    } catch (error) {
+        console.error("Error al parsear el localStorage:", error);
+        return null;
+    }
+};
+
+
+
+
