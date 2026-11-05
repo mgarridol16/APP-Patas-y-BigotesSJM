@@ -1,6 +1,6 @@
 # Análisis de Viabilidad
 
-### Criterios del Semáforo
+## Criterios del Semáforo
 
 - 🟢 **Viable**
 - 🟡 **Viable con condiciones**
@@ -8,7 +8,7 @@
 
 ---
 
-| Dimensión     | Pregunta clave                                                    | Valoración | Justificación | Acción |
+| Dimensión | Pregunta clave | Valoración | Justificación | Acción |
 | :------------ | :---------------------------------------------------------------- | :--------: | :------------ | :----- |
 | Técnica | ¿Tenemos conocimientos y tecnología para hacerlo? | 🟢 Viable | Todo lo que pide el enunciado (Laravel, Eloquent, Query Builder, Sanctum, abilities, WebSockets, Vite, Vitest, base de datos relacional) es contenido que estamos viendo en clase en DWS y DWEC, y ya tenemos el esqueleto de ambos proyectos montado. El riesgo está en la complejidad: dos algoritmos propios, chat en tiempo real y 4 perfiles. | Seguir lo que se ve en clase; para lo nuevo (Reverb/WebSockets, diseño de los algoritmos) documentación oficial y preguntar a los profes en cuanto aparezca la primera duda. |
 | Temporal | ¿Podemos terminarlo dentro del plazo? | 🟡 Viable con condiciones | Es un proyecto grande (9 áreas de necesidad) para 3 personas que además tenemos el resto de módulos y semanas de exámenes. Con sprints de una semana y recortando lo menos valioso (simulación, gráficos avanzados) si nos atrasamos, se puede llegar. | Planificación por sprints con velocity real; si un sprint se queda corto, se recorta alcance y se documenta el porqué, no se trabaja hasta las 3 de la mañana. |

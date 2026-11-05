@@ -1,7 +1,7 @@
 # Incertidumbres
 
 | Información | ¿La conocemos? | Impacto si es incorrecta | Acción |
-|------------------------------------------|:--------------:|------------------------:|---------------------------------------------|
+| ------------------------------------------ | :--------------: | ------------------------: | --------------------------------------------- |
 | Alcance exacto de la primera evaluación (¿el desafío completo o un MVP + apartados concretos?) | NO | Alta | Preguntar a la profe qué se espera mínimo en la primera evaluación y qué se deja para después; de momento planificamos todo el enunciado |
 | Motor de base de datos a usar (MySQL, MariaDB, SQLite) | SI | Media | Decidir como vamos a diseñar la base de datos |
 | WebSockets (Laravel) | SI | Alta | "WebSockets". pedir confirmación a la profe antes de montar el chat |
