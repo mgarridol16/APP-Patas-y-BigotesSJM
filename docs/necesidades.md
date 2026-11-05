@@ -1,3 +1,4 @@
+```text
 N1 → Gestión de animales
 N2 → Gestión de instalaciones y jaulas
 N3 → Gestión de personal y veterinarios
@@ -71,3 +72,4 @@ N9
 ├── Modificar contraseña y fotografía del perfil
 ├── Control de acceso por rol (abilities)
 └── Gestión de usuarios y roles por parte del administrador
+```

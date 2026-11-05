@@ -1,11 +1,11 @@
 # Briefing
 
 | Apartado              | Pregunta que debemos responder         | Nuestra respuesta |
-| --------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --------------------- | -------------------------------------- | ----------------- |
 | Nombre del proyecto   | ¿Cómo denominamos la solución?         | **Patas y Bigotes**: aplicación web fullstack para la gestión integral de una protectora de animales |
 | Contexto              | ¿En qué situación surge el proyecto?   | La protectora *Patas y Bigotes* está desbordada: gestiona animales, revisiones veterinarias, turnos y solicitudes de adopción con hojas de cálculo, documentos sueltos y mensajes que se pierden entre decenas de conversaciones |
 | Problema/necesidad    | ¿Qué problema queremos solucionar?     | No hay un sistema central: historiales médicos incompletos, tareas de limpieza olvidadas, turnos solapados, instalaciones ocupadas sin control real y animales que llevan demasiado tiempo esperando una familia, con adopciones que se deciden por orden de llegada |
-| Oportunidad           | ¿Qué oportunidad hemos detectado?      | Gestionar la protectora de forma integral, optimizar el cuidado de los animales, controlar ocupación y limpieza en tiempo real y ayudar a cada animal a encontrar el hogar que mejor se adapta a sus necesidades |
+| Oportunidad           | ¿Qué oportunidad hemos detectado?      | Gestionar la protectora de forma integral, optimizar el cuidado de los animales, controlar ocupación y limpieza en tiempo real y ayudar a cada animal a encontrar el hogar que mejor se adapta a sus necesidades
 | Cliente/promotor      | ¿Quién solicita o impulsa el proyecto? | La protectora Patas y Bigotes (caso del desafío de Proyecto Intermodular). Supervisores/evaluadores: los profesores de DWS, DWEC y PI, que actúan como guía |
 | Usuarios              | ¿Quién utilizará la aplicación?        | Cuatro perfiles: **administrador** (configura y supervisa todo), **personal de la protectora** (cuidado diario, tareas, incidencias), **veterinarios** (clínica, revisiones, consultas a distancia) y **adoptantes** (usuarios registrados externos) |
 | Stakeholders          | ¿Quién puede verse afectado o influir? | La protectora, los animales acogidos, el equipo de desarrollo (SJM), los profesores de los tres módulos y, de forma indirecta, las familias que adopten |
