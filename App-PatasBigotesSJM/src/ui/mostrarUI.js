@@ -1,13 +1,12 @@
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
 
 export const pintarCargando = () => {
-contenedorPrincipal.innerHTML = "";
+    contenedorPrincipal.innerHTML = "";
 
-const h2 = document.createElement("h2");
-h2.innerText = "Cargando..."
-contenedorPrincipal.append(h2);
+    const h2 = document.createElement("h2");
+    h2.innerText = "Cargando..."
+    contenedorPrincipal.append(h2);
 }
-
 
 export const pintarError = () => {
     contenedorPrincipal.innerHTML = "";
@@ -17,10 +16,31 @@ export const pintarError = () => {
     h2.innerText = "No se ha podido registrar el usuario...";
     contenedorPrincipal.appendChild(h2);
 }
+
+export const limpiarPrincipal = () => {
+    contenedorPrincipal.innerHTML = "";
+}
+
+
 export const cambiarMenuAUserLogueado = () => {
-    window.location.href = "../../indexLogueado.html";
+    const divInvitado = document.querySelector("#botones-invitado");
+    const divLogueado = document.querySelector("#botones-logueado");
+
+    if (divInvitado && divLogueado) {
+        divInvitado.classList.add("oculto");
+        divLogueado.classList.remove("oculto");
+    }
 };
 
+export const cambiarMenuAUserLogout = () => {
+    const divInvitado = document.querySelector("#botones-invitado");
+    const divLogueado = document.querySelector("#botones-logueado");
+
+    if (divInvitado && divLogueado) {
+        divInvitado.classList.remove("oculto");
+        divLogueado.classList.add("oculto");
+    }
+};
 
 export const pintarErrorModal = (elementoError, mensaje) => {
     if (elementoError) {
@@ -36,6 +56,4 @@ export const limpiarErrorModal = (elementoError) => {
     }
 };
 
-export const cambiarMenuAUserLogout = () => {
-    window.location.href = "../../index.html";
-};
+

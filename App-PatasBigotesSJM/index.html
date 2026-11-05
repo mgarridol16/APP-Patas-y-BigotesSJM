@@ -35,7 +35,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="">
+                    <a href="#">
                         <i class="fa-solid fa-heart-circle-plus"></i>
                         <span>MATCH</span>
                     </a>
@@ -47,13 +47,13 @@
                     </a>
                 </li>
                 <li>
-                    <a href="">
+                    <a href="#">
                         <i class="fa-solid fa-users"></i>
                         <span>PERSONAL</span>
                     </a>
                 </li>
                 <li>
-                    <a href="">
+                    <a href="#">
                         <i class="fa-solid fa-building"></i>
                         <span>INSTALACIONES</span>
                     </a>
@@ -61,9 +61,20 @@
             </ul>
         </nav>
 
-        <div class="auth-buttons">
+
+        <div class="auth-buttons" id="botones-invitado">
             <a class="btn-login" id="btn-login">Login</a>
             <a class="btn-register" id="btn-register">Register</a>
+        </div>
+
+
+        <div class="btn-iconos oculto" id="botones-logueado">
+            <button class="btn-logout">
+                <i class="fa-regular fa-circle-user"></i>
+            </button>
+            <button class="btn-logout" id="btn-logout">
+                <i class="fa solid fa-arrow-right-from-bracket"></i>
+            </button>
         </div>
     </header>
 
@@ -109,8 +120,11 @@
         </form>
     </dialog>
 
+
+    <script type="module" src="./src/mainUsers.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
+    <script type="module" src="./src/mainLogout.js"></script>
 </body>
 
 </html>

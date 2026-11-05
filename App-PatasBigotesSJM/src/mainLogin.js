@@ -49,6 +49,7 @@ formLogin.addEventListener("submit", async (event) => {
     if (user) {
         console.log("Usuario logueado con éxito:", user);
         mostrarUI.cambiarMenuAUserLogueado();
+        mostrarUI.limpiarPrincipal();
     } else {
         mostrarUI.pintarError();
     }

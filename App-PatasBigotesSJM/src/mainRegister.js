@@ -62,6 +62,7 @@ if (formRegister) {
 
         if (user) {
             mostrarUI.cambiarMenuAUserLogueado();
+            mostrarUI.limpiarPrincipal();
         } else {
             mostrarUI.pintarError();
         }
