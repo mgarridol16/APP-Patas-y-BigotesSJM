@@ -110,4 +110,33 @@ public function login(Request $request){
                 return response()->json(["success" => false, "message" => "Unauthorised"], 401);
             }
     }
+
+
+public function logout(Request $request)
+{
+    $request->validate([
+        'idUser' => 'required|integer'
+    ]);
+
+    $user = Auth::user();
+
+
+    if ($user && (int)$user->id === (int)$request->idUser) {
+
+        $cantidad = Auth::user()->tokens()->delete();
+
+        return response()->json([
+            "success" => true,
+            "message" => "Sesión cerrada correctamente"
+        ], 200);
+    }
+
+    return response()->json([
+        "success" => false,
+        "message" => "No autorizado: El ID no coincide con el token"
+    ], 403);
 }
+
+}
+
+
