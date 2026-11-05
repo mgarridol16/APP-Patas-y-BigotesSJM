@@ -44,31 +44,31 @@ export const cambiarMenuAUserLogueado = () => {
                 <li>
                     <a href="./inicio.html">
                         <i class="fa-solid fa-house"></i>
-                        <span>Home</span>
+                        <span>HOME</span>
                     </a>
                 </li>
                 <li>
                     <a href="#">
                         <i class="fa-solid fa-heart-circle-plus"></i>
-                        <span>Match</span>
+                        <span>MATCH</span>
                     </a>
                 </li>
                 <li>
                     <a href="#">
                         <i class="fa-solid fa-hand-holding-heart"></i>
-                        <span>Dar en adopción</span>
+                        <span>DAR EN ADOPCIÓN</span>
                     </a>
                 </li>
                 <li>
                     <a href="#">
                         <i class="fa-solid fa-users"></i>
-                        <span>Personal</span>
+                        <span>PERSONAL</span>
                     </a>
                 </li>
                 <li>
                     <a href="#">
                         <i class="fa-solid fa-building"></i>
-                        <span>Instalaciones</span>
+                        <span>INSTALACIONES</span>
                     </a>
                 </li>
             </ul>
