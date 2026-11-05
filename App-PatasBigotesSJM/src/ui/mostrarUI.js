@@ -95,3 +95,7 @@ export const limpiarErrorModal = (elementoError) => {
         elementoError.style.display = "none";
     }
 };
+
+export const cambiarMenuAUserLogout = () => {
+    window.location.href = "../../index.html";
+};
