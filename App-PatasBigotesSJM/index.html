@@ -79,7 +79,72 @@
     </header>
 
     <main id="contenedorPrincipal" class="contenedorPrincipal">
+        <section class="seccionHero">
+            <div class="contenidoHero">
+                <h1>Protectora de Animales <span class="resaltado">Patas y Bigotes</span></h1>
+                <p class="subtituloHero">
+                    Damos una segunda oportunidad a los animales que más lo necesitan.
+                    Rescatamos, rehabilitamos y encontramos hogares responsables donde reine el amor incondicional.
+                </p>
+                <div class="accionesHero">
+                    <!-- Conecta con la vista de animales o adopción que maneja la app -->
+                    <a href="#" class="botonHeroPrimario">
+                        <i class="fa-solid fa-heart-circle-plus"></i> Conoce a nuestros animales
+                    </a>
+                    <a href="./src/html/dar-adopcion.html" class="botonHeroSecundario">
+                        <i class="fa-solid fa-hand-holding-heart"></i> ¿Cómo colaborar?
+                    </a>
+                </div>
+            </div>
+        </section>
 
+        <section class="seccionNosotros">
+            <h2>Nuestra Labor</h2>
+            <div class="rejillaTarjetas">
+                <div class="tarjetaCaracteristica">
+                    <i class="fa-solid fa-shield-cat"></i>
+                    <h3>Rescate y Salud</h3>
+                    <p>Brindamos atención veterinaria integral, refugio seguro y rehabilitación física y emocional a
+                        cada rescate.</p>
+                </div>
+                <div class="tarjetaCaracteristica">
+                    <i class="fa-solid fa-handshake"></i>
+                    <h3>Adopciones Seguras</h3>
+                    <p>Estudiamos cada proceso de compatibilidad para garantizar un match perfecto y duradero entre
+                        familia y mascota.</p>
+                </div>
+                <div class="tarjetaCaracteristica">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Comunidad Activa</h3>
+                    <p>Un espacio gestionado por personal, voluntarios y administradores unidos por el bienestar animal.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccionImpacto">
+            <div class="cajaImpacto">
+                <h3>¿Quieres formar parte de nuestra familia?</h3>
+                <p>Regístrate en nuestra plataforma para gestionar tus solicitudes de adopción, hacer seguimiento o
+                    colaborar como voluntario.</p>
+                <button class="botonImpactoRegistro" onclick="document.getElementById('modalRegister').showModal()">
+                    Únete a Patas y Bigotes
+                </button>
+            </div>
+        </section>
+
+        <section class="seccionAyudaExtra">
+            <div class="cajaAyudaExtra">
+                <div class="textoAyuda">
+                    <h3>¿Tienes dudas sobre el proceso de adopción o voluntariado?</h3>
+                    <p>El menú lateral te guiará según tu perfil de usuario. Si ya formas parte del equipo o eres
+                        administrador, inicia sesión para acceder a tus herramientas de gestión.</p>
+                </div>
+                <div class="iconoAyuda">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+            </div>
+        </section>
     </main>
 
     <dialog id="modalRegister">
@@ -119,6 +184,7 @@
             <button type="button" id="btnCancelarLogin" class="btnCancelarLogin">Cancelar</button>
         </form>
     </dialog>
+
 
 
     <script type="module" src="./src/mainUsers.js"></script>
