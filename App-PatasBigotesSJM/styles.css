@@ -519,7 +519,7 @@ main {
 
 .iconoHeroForm i {
     font-size: 4rem;
-    color: var(--color-beige);
+    color: var(--color-fondo);
 }
 
 /* Contenedor y estructura del formulario */
@@ -611,6 +611,24 @@ main {
     font-size: 0.9rem;
     color: #555;
     padding: 5px 0;
+}
+
+.campoForm input[type="date"] {
+    padding: 10px 12px;
+    border: 1px solid var(--color-suave);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--color-fondo);
+    color: #333;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.campoForm input[type="date"]:focus {
+    border: 1.5px solid var(--color-principal);
 }
 
 .textoAyudaInput {
