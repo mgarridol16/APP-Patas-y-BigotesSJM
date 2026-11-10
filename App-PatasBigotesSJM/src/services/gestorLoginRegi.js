@@ -52,7 +52,7 @@ export const registrarUser = async (datos) => {
 
     subirUserLocalStorage(userRecibido);
 
-    return creado.data.name;
+    return userRecibido;
   } catch (error) {
     console.error("No se pudo registrar el usuario:", error.message);
     return null;

@@ -45,9 +45,9 @@ if (formDarAdopcion) {
             vacunado: formData.get("vacunadoAnimal"),
             esterilizado: formData.get("esterilizadoAnimal"),
             estadoActual: formData.get("estadoAnimal") || "disponible",
-            fechaEntrada: fechaEntrada,
+            fecha_entrada: fechaEntrada,
             personalidad: formData.get("personalidadAnimal")?.trim(),
-            motivoEntrada: motivoEntrada
+            motivo_entrada: motivoEntrada
         };
 
         try {
@@ -61,6 +61,8 @@ if (formDarAdopcion) {
             });
 
             if (!respuesta.ok) {
+                const errorData = await respuesta.json();
+                console.error("Detalles del error de validación de Laravel:", errorData);
                 throw new Error(`Error HTTP: ${respuesta.status}`);
             }
 
@@ -73,7 +75,6 @@ if (formDarAdopcion) {
 
         } catch (error) {
             console.error("No se pudo dar de alta el animal:", error);
-            mostrarUI.pintarError();
             mostrarUI.pintarErrorModal(mensajeError, "Error al registrar el animal en el servidor.");
         }
     });

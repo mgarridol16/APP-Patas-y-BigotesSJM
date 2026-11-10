@@ -61,16 +61,73 @@
             </ul>
         </nav>
 
-        <div class="auth-buttons">
+        <div class="auth-buttons" id="botones-invitado">
             <a class="btn-login" id="btn-login">Login</a>
             <a class="btn-register" id="btn-register">Register</a>
         </div>
+
+        <div class="btn-iconos oculto" id="botones-logueado">
+            <button class="btn-logout">
+                <i class="fa-regular fa-circle-user"></i>
+            </button>
+            <button class="btn-logout" id="btn-logout">
+                <i class="fa solid fa-arrow-right-from-bracket"></i>
+            </button>
+        </div>
     </header>
 
-    <main id="contenedorPrincipal" class="contenedorPrincipal">
+    <main class="contenedorPrincipal">
+        <section class="seccionHeroAdopcion">
+            <h1>Nuestros Animales en Adopción</h1>
+            <p>Conoce a los animales disponibles en nuestra protectora.</p>
+        </section>
 
+        <!-- AQUÍ SE INYECTAN LAS TARJETAS DESDE JS -->
+        <section class="rejillaAnimales" id="rejillaAnimales">
+        </section>
     </main>
 
+    <dialog id="modalRegister">
+        <h2>Registrar Usuario</h2>
+        <form id="formRegister">
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" name="name" placeholder="Escribe tu nombre" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Escribe tu email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Escribe tu contraseña" required>
+
+            <p id="mensajeErrorRegister" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnSubmitRegister">Registrar Usuario</button>
+            <button type="button" id="btnCancelarRegister" class="btnCancelarRegister">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalLogin">
+        <h2>Login Usuario</h2>
+        <form id="formLogin">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Escribe tu email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Escribe tu contraseña" required>
+
+            <p id="mensajeErrorLogin" class="mensajeError"
+                style="color: red; font-size: 0.85rem; display: none; margin-top: 5px;"></p>
+
+            <button type="submit" class="btnSubmiLogin">Iniciar sesión</button>
+            <button type="button" id="btnCancelarLogin" class="btnCancelarLogin">Cancelar</button>
+        </form>
+    </dialog>
+
+    <script type="module" src="../../src/mainAdoptar.js"></script>
+    <script type="module" src="../../src/mainUsers.js"></script>
+    <script type="module" src="../../src/mainRegister.js"></script>
+    <script type="module" src="../../src/mainLogin.js"></script>
+    <script type="module" src="../../src/mainLogout.js"></script>
 </body>
 
 </html>
