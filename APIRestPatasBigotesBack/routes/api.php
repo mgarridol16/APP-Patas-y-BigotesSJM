@@ -8,7 +8,7 @@ Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
 Route::post('instalaciones', [InstalacionController::class, 'registrarInstalacion']);
 Route::get('instalaciones', [InstalacionController::class, 'planoInstalaciones']);
-Route::post('instalaciones/comprobar-capacidad', [InstalacionController::class, 'superarCapacidad']);
+Route::post('instalaciones/consultar-capacidad', [InstalacionController::class, 'consultarCapacidad']);
 Route::post('instalaciones/comprobar-compatibilidad', [InstalacionController::class, 'comprobarCompatibilidad']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
