@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Instalacion;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class InstalacionController extends Controller
 {
@@ -59,6 +60,48 @@ class InstalacionController extends Controller
         return response()->json([
             'message' => '¡La cantidad de animales alojados está dentro de la capacidad máxima!',
             'capacidadMax' => $instalacion->capacidadMax,
+        ], 200);
+    }
+
+    public function comprobarCompatibilidad(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|integer|exists:instalaciones,id',
+            'especie' => 'required|string',
+        ]);
+
+        $instalacion = Instalacion::findOrFail($validated['id']);
+        $especie = Str::lower(Str::ascii(trim($validated['especie'])));
+        $zona = Str::lower(Str::ascii(trim($instalacion->zona)));
+
+        if ($especie !== $zona) {
+            return response()->json([
+                'message' => 'El animal no puede alojarse en una zona destinada a otra especie.',
+                'errors' => [
+                    'especie' => ['La especie del animal no coincide con la zona de la instalación.'],
+                ],
+            ], 422);
+        }
+
+        $animalesAgregados = Instalacion::query()
+            ->whereKey($instalacion->id)
+            ->whereColumn('animalesAlojados', '<', 'capacidadMax')
+            ->increment('animalesAlojados');
+
+        if ($animalesAgregados === 0) {
+            return response()->json([
+                'message' => 'La instalación está llena y no admite más animales.',
+                'errors' => [
+                    'id' => ['La instalación ha alcanzado su capacidad máxima.'],
+                ],
+            ], 422);
+        }
+
+        $instalacion->refresh();
+
+        return response()->json([
+            'data' => $instalacion,
+            'message' => 'El animal se ha alojado correctamente.',
         ], 200);
     }
 
