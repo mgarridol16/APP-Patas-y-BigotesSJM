@@ -89,8 +89,12 @@ class InstalacionController extends Controller
             ->increment('animalesAlojados');
 
         if ($animalesAgregados === 0) {
+            $instalacion->refresh();
+
             return response()->json([
-                'message' => 'La instalación está llena y no admite más animales.',
+                'message' => "La zona está llena: hay {$instalacion->animalesAlojados} de {$instalacion->capacidadMax} animales.",
+                'animalesAlojados' => $instalacion->animalesAlojados,
+                'capacidadMax' => $instalacion->capacidadMax,
                 'errors' => [
                     'id' => ['La instalación ha alcanzado su capacidad máxima.'],
                 ],
