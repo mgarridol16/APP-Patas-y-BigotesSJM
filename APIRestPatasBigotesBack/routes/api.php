@@ -7,10 +7,14 @@ use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\CloudinaryController;
 use App\Http\Controllers\API\AnimalController;
 use App\Http\Controllers\API\AdminController;
+use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
 Route::get('/animales', [AnimalController::class, 'index']);
+Route::post('instalaciones', [InstalacionController::class, 'registrarInstalacion']);
+Route::get('instalaciones', [InstalacionController::class, 'planoInstalaciones']);
+Route::post('instalaciones/comprobar-capacidad', [InstalacionController::class, 'superarCapacidad']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout']);
