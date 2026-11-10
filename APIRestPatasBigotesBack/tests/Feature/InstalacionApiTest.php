@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Instalacion;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
@@ -69,6 +70,73 @@ class InstalacionApiTest extends TestCase
             'capacidadMax' => 4,
         ])->assertUnprocessable()
             ->assertJsonValidationErrors('zona');
+    }
+
+    public function test_it_rejects_an_animal_in_an_incompatible_zone(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Gato',
+            'capacidadMax' => 4,
+        ]);
+
+        $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
+            'id' => $installation->id,
+            'especie' => 'Perro',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('especie');
+
+        $this->assertSame(0, $installation->fresh()->animalesAlojados);
+    }
+
+    public function test_it_accepts_an_animal_in_its_matching_zone(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Perro',
+            'capacidadMax' => 4,
+        ]);
+
+        $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
+            'id' => $installation->id,
+            'especie' => 'Perro',
+        ])->assertOk()
+            ->assertJson([
+                'message' => 'El animal se ha alojado correctamente.',
+                'data' => [
+                    'animalesAlojados' => 1,
+                ],
+            ]);
+    }
+
+    public function test_it_rejects_an_animal_when_the_installation_is_full(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Perro',
+            'capacidadMax' => 1,
+            'animalesAlojados' => 1,
+        ]);
+
+        $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
+            'id' => $installation->id,
+            'especie' => 'Perro',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('id');
+
+        $this->assertSame(1, $installation->fresh()->animalesAlojados);
+    }
+
+    public function test_it_compares_species_without_case_or_accent_sensitivity(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Conejo',
+            'capacidadMax' => 4,
+        ]);
+
+        $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
+            'id' => $installation->id,
+            'especie' => '  CONEJO ',
+        ])->assertOk();
+
+        $this->assertSame(1, $installation->fresh()->animalesAlojados);
     }
 
     public function test_it_lists_created_installations(): void
