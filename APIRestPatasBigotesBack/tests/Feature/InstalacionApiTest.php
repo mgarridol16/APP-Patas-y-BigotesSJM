@@ -72,6 +72,32 @@ class InstalacionApiTest extends TestCase
             ->assertJsonValidationErrors('zona');
     }
 
+    public function test_it_returns_installation_capacity_and_available_spaces(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Perro',
+            'capacidadMax' => 4,
+            'animalesAlojados' => 2,
+        ]);
+
+        $this->postJson('/api/instalaciones/consultar-capacidad', [
+            'id' => $installation->id,
+        ])->assertOk()
+            ->assertJsonPath('animalesAlojados', 2)
+            ->assertJsonPath('capacidadMax', 4)
+            ->assertJsonPath('espaciosDisponibles', 2);
+
+        $this->assertSame(2, $installation->fresh()->animalesAlojados);
+    }
+
+    public function test_it_requires_an_existing_installation_to_consult_capacity(): void
+    {
+        $this->postJson('/api/instalaciones/consultar-capacidad', [
+            'id' => 999,
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('id');
+    }
+
     public function test_it_rejects_an_animal_in_an_incompatible_zone(): void
     {
         $installation = Instalacion::create([
@@ -81,9 +107,9 @@ class InstalacionApiTest extends TestCase
 
         $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
             'id' => $installation->id,
-            'especie' => 'Perro',
+            'zona' => 'Perro',
         ])->assertUnprocessable()
-            ->assertJsonValidationErrors('especie');
+            ->assertJsonValidationErrors('zona');
 
         $this->assertSame(0, $installation->fresh()->animalesAlojados);
     }
@@ -97,7 +123,7 @@ class InstalacionApiTest extends TestCase
 
         $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
             'id' => $installation->id,
-            'especie' => 'Perro',
+            'zona' => 'Perro',
         ])->assertOk()
             ->assertJson([
                 'message' => 'El animal se ha alojado correctamente.',
@@ -117,7 +143,7 @@ class InstalacionApiTest extends TestCase
 
         $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
             'id' => $installation->id,
-            'especie' => 'Perro',
+            'zona' => 'Perro',
         ])->assertUnprocessable()
             ->assertJsonPath('message', 'La zona está llena: hay 1 de 1 animales.')
             ->assertJsonPath('animalesAlojados', 1)
@@ -126,7 +152,7 @@ class InstalacionApiTest extends TestCase
         $this->assertSame(1, $installation->fresh()->animalesAlojados);
     }
 
-    public function test_it_compares_species_without_case_or_accent_sensitivity(): void
+    public function test_it_compares_zones_without_case_or_accent_sensitivity(): void
     {
         $installation = Instalacion::create([
             'zona' => 'Conejo',
@@ -135,7 +161,7 @@ class InstalacionApiTest extends TestCase
 
         $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
             'id' => $installation->id,
-            'especie' => '  CONEJO ',
+            'zona' => '  CONÉJO ',
         ])->assertOk();
 
         $this->assertSame(1, $installation->fresh()->animalesAlojados);

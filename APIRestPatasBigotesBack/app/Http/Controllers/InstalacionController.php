@@ -41,25 +41,19 @@ class InstalacionController extends Controller
         ], 201);
     }
 
-    public function superarCapacidad(Request $request)
+    public function consultarCapacidad(Request $request)
     {
         $validated = $request->validate([
             'id' => 'required|integer|exists:instalaciones,id',
-            'animalesAlojados' => 'required|integer|min:0',
         ]);
 
         $instalacion = Instalacion::findOrFail($validated['id']);
 
-        if ($validated['animalesAlojados'] > $instalacion->capacidadMax) {
-            return response()->json([
-                'message' => '¡La cantidad de animales alojados supera la capacidad máxima!',
-                'capacidadMax' => $instalacion->capacidadMax,
-            ], 400);
-        }
-
         return response()->json([
-            'message' => '¡La cantidad de animales alojados está dentro de la capacidad máxima!',
+            'message' => 'Capacidad de la instalación consultada con éxito.',
+            'animalesAlojados' => $instalacion->animalesAlojados,
             'capacidadMax' => $instalacion->capacidadMax,
+            'espaciosDisponibles' => $instalacion->capacidadMax - $instalacion->animalesAlojados,
         ], 200);
     }
 
@@ -67,18 +61,18 @@ class InstalacionController extends Controller
     {
         $validated = $request->validate([
             'id' => 'required|integer|exists:instalaciones,id',
-            'especie' => 'required|string',
+            'zona' => 'required|string',
         ]);
 
         $instalacion = Instalacion::findOrFail($validated['id']);
-        $especie = Str::lower(Str::ascii(trim($validated['especie'])));
+        $zonaSolicitada = Str::lower(Str::ascii(trim($validated['zona'])));
         $zona = Str::lower(Str::ascii(trim($instalacion->zona)));
 
-        if ($especie !== $zona) {
+        if ($zonaSolicitada !== $zona) {
             return response()->json([
-                'message' => 'El animal no puede alojarse en una zona destinada a otra especie.',
+                'message' => 'La zona solicitada no coincide con la zona de la instalación.',
                 'errors' => [
-                    'especie' => ['La especie del animal no coincide con la zona de la instalación.'],
+                    'zona' => ['La zona solicitada no coincide con la zona de la instalación.'],
                 ],
             ], 422);
         }
