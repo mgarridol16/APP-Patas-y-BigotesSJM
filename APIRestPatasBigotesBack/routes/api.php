@@ -4,13 +4,19 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\controllerUser;
 use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\CloudinaryController;
 
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
 
 
-Route::middleware(['auth:sanctum'])->group(function () {
+Route::middleware(['auth:sanctum', 'adoptante'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout']);
+    Route::patch('editUser/{id}', [controllerUser::class, 'editUser']);
+    Route::get('obtenerUser/{id}', [controllerUser::class, 'obtenerUser']);
+
 });
+
+Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);
 

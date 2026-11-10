@@ -56,4 +56,43 @@ export const limpiarErrorModal = (elementoError) => {
     }
 };
 
+// Actualiza TODAS las imgs de perfil (cualquier <img> con la clase "fotoPerfil")
+// y el avatar del menú: con foto borra el icono y pinta la img; sin foto, al revés
+export const actualizarFotosEnPagina = (url) => {
+    document.querySelectorAll(".fotoPerfil").forEach((img) => {
+        if (url) {
+            img.src = url;
+        }
+    });
+
+    const boton = document.querySelector("#btn-editUser");
+    if (!boton) return;
+
+    let icono = boton.querySelector("i");
+    let img = boton.querySelector("img");
+
+    if (url) {
+        if (icono) {
+            icono.remove();
+        }
+        if (!img) {
+            img = document.createElement("img");
+            img.id = "fotoPerfilMenu";
+            img.className = "fotoPerfil fotoPerfilMenu";
+            img.alt = "foto de perfil";
+            boton.append(img);
+        }
+        img.src = url;
+    } else {
+        if (img) {
+            img.remove();
+        }
+        if (!icono) {
+            icono = document.createElement("i");
+            icono.className = "fa-regular fa-circle-user";
+            boton.append(icono);
+        }
+    }
+};
+
 

@@ -55,7 +55,33 @@ if (formRegister) {
         }
 
         mostrarUI.pintarCargando();
-        const user = await gestorLoginRegi.registrarUser(datos);
+
+        let urlFoto = null;
+        const archivo = datos.get("image");
+
+        if (archivo && archivo.size > 0) {
+            try {
+                const respuesta = await fetch(formRegister.action, {
+                    method: "POST",
+                    body: datos
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    mostrarUI.pintarErrorModal(errorRegisterP, resultado.error || "Error al subir la imagen.");
+                    return;
+                }
+
+                urlFoto = resultado.url;
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                mostrarUI.pintarErrorModal(errorRegisterP, "Error de conexión con el servidor.");
+                return;
+            }
+        }
+
+        const user = await gestorLoginRegi.registrarUser(datos, urlFoto);
 
         formRegister.reset();
         modalRegister.close();
@@ -63,6 +89,7 @@ if (formRegister) {
         if (user) {
             mostrarUI.cambiarMenuAUserLogueado();
             mostrarUI.limpiarPrincipal();
+            mostrarUI.actualizarFotosEnPagina(urlFoto);
         } else {
             mostrarUI.pintarError();
         }

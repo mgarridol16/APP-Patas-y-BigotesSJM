@@ -50,6 +50,12 @@ formLogin.addEventListener("submit", async (event) => {
         console.log("Usuario logueado con éxito:", user);
         mostrarUI.cambiarMenuAUserLogueado();
         mostrarUI.limpiarPrincipal();
+
+        const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+        const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(userToken);
+        if (datosUser) {
+            mostrarUI.actualizarFotosEnPagina(datosUser.fotoPerfil);
+        }
     } else {
         mostrarUI.pintarError();
     }
