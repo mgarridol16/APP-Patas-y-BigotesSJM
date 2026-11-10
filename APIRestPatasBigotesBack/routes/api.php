@@ -1,16 +1,15 @@
 <?php
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\API\controllerUser;
 use App\Http\Controllers\API\AuthController;
-
+use App\Http\Controllers\InstalacionController;
+use Illuminate\Support\Facades\Route;
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
-
+Route::post('instalaciones', [InstalacionController::class, 'registrarInstalacion']);
+Route::get('instalaciones', [InstalacionController::class, 'planoInstalaciones']);
+Route::post('instalaciones/comprobar-capacidad', [InstalacionController::class, 'superarCapacidad']);
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout']);
 });
-
