@@ -119,7 +119,9 @@ class InstalacionApiTest extends TestCase
             'id' => $installation->id,
             'especie' => 'Perro',
         ])->assertUnprocessable()
-            ->assertJsonValidationErrors('id');
+            ->assertJsonPath('message', 'La zona está llena: hay 1 de 1 animales.')
+            ->assertJsonPath('animalesAlojados', 1)
+            ->assertJsonPath('capacidadMax', 1);
 
         $this->assertSame(1, $installation->fresh()->animalesAlojados);
     }
