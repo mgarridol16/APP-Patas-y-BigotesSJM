@@ -44,20 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const user = await gestorLoginRegi.loguinUser(datos);
         mostrarUI.restaurarBoton(btnSubmit);
 
-<<<<<<< HEAD
-        if (user) {
-            formLogin.reset();
-            modalLogin.close();
-            mostrarUI.cambiarMenuAUserLogueado();
-            window.location.reload();
-        } else {
-            mostrarUI.pintarErrorModal(mensajeErrorLogin, "Credenciales incorrectas o error en el servidor.");
-        }
-    });
-})
-=======
-    const user = await gestorLoginRegi.loguinUser(datos);
-
     console.log(user);
     formLogin.reset();
     modalLogin.close();
@@ -75,5 +61,4 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         mostrarUI.pintarError();
     }
-});
->>>>>>> develop
+})})

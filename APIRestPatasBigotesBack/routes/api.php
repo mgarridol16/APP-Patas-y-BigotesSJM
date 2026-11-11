@@ -4,12 +4,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\controllerUser;
 use App\Http\Controllers\API\AuthController;
-<<<<<<< HEAD
-use App\Http\Controllers\API\AnimalController;
-=======
 use App\Http\Controllers\CloudinaryController;
->>>>>>> develop
-
+use App\Http\Controllers\API\AnimalController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
@@ -23,11 +19,5 @@ Route::middleware(['auth:sanctum', 'adoptante'])->group(function () {
     Route::post('/resetPassword/{idUser}', [AuthController::class, 'resetPassword'])->whereNumber('idUser');
 });
 
-<<<<<<< HEAD
-Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/animales', [AnimalController::class, 'store']);
-});
-=======
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);
 
->>>>>>> develop
