@@ -15,7 +15,7 @@ Route::middleware(['auth:sanctum', 'adoptante'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout']);
     Route::patch('editUser/{id}', [controllerUser::class, 'editUser']);
     Route::get('obtenerUser/{id}', [controllerUser::class, 'obtenerUser']);
-
+    Route::post('/resetPassword/{idUser}', [AuthController::class, 'resetPassword'])->whereNumber('idUser');
 });
 
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);

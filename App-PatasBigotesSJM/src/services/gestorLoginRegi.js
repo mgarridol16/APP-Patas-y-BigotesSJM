@@ -312,3 +312,42 @@ export const cambiarFotoPerfil = async (urlFoto, userToken) => {
   }
 
 }
+
+export const cambiarContraseña = async (userToken, datosUser) => {
+  try{
+      const token = userToken.token;
+      const idUser = datosUser.idUser;
+
+      const tokenRegex = /^\d+\|[A-Za-z0-9]{40,}$/;
+          if (!tokenRegex.test(token)) {
+            return false;
+          }
+
+          if(idUser < 0){
+            return false;
+          }
+
+
+          const url = `http://127.0.0.1:8001/api/resetPassword/${idUser}`;
+          const respuesta = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+          });
+
+          if (!respuesta.ok) {
+            throw new Error(`Error HTTP: ${respuesta.status}`);
+          }
+
+          const data = await respuesta.json();
+
+          return data.mensaje || true;
+  }catch(error){
+    console.error("Error al cambiar contraseña:", error);
+    return false;
+  }
+
+
+}

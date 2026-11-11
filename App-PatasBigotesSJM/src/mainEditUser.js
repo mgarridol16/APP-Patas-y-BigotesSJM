@@ -15,6 +15,7 @@ const btnCancelarEditFoto = document.querySelector("#btnCancelarFoto");
 const errorEditFotoP = document.querySelector("#mensajeErrorEditFoto");
 const inputEditarFoto = document.querySelector("#editarFoto");
 
+const btnPasswordNew = document.querySelector("#btn-passwordNew");
 
 const cargarDatosFormEdit = async () => {
 
@@ -173,3 +174,22 @@ if (formEditar) {
         }
     });
 }
+
+if(btnPasswordNew){
+    btnPasswordNew.addEventListener("click", async () => {
+        mostrarUI.limpiarErrorModal(errorEditP);
+
+        const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+        const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(userToken);
+        const nuevaContra = await gestorLoginRegi.cambiarContraseña(userToken, datosUser);
+
+        if(nuevaContra){
+            mostrarUI.pintarMensajeModal(errorEditP, nuevaContra, true);
+        }else{
+            mostrarUI.pintarErrorModal(errorEditP, "No se pudo cambiar la contraseña, intenta de nuevo.");
+        }
+    });
+}
+
+
+

@@ -45,13 +45,23 @@ export const cambiarMenuAUserLogout = () => {
 export const pintarErrorModal = (elementoError, mensaje) => {
     if (elementoError) {
         elementoError.textContent = mensaje;
+        elementoError.style.color = "red";
         elementoError.style.display = "block";
+    }
+};
+
+export const pintarMensajeModal = (elemento, mensaje, exito) => {
+    if (elemento) {
+        elemento.textContent = mensaje;
+        elemento.style.color = exito ? "green" : "red";
+        elemento.style.display = "block";
     }
 };
 
 export const limpiarErrorModal = (elementoError) => {
     if (elementoError) {
         elementoError.textContent = "";
+        elementoError.style.color = "red";
         elementoError.style.display = "none";
     }
 };
