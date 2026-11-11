@@ -3,13 +3,27 @@
 namespace Tests\Feature;
 
 use App\Models\Instalacion;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class InstalacionApiTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Sanctum::actingAs(User::create([
+            'name' => 'Administradora',
+            'email' => 'admin@example.com',
+            'password' => 'password',
+            'rol' => 'administrador',
+        ]));
+    }
 
     public function test_it_creates_an_installation_with_only_the_requested_fields(): void
     {
@@ -131,6 +145,24 @@ class InstalacionApiTest extends TestCase
                     'animalesAlojados' => 1,
                 ],
             ]);
+    }
+
+    public function test_it_rejects_an_animal_when_the_installation_is_under_maintenance_review(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Perro',
+            'capacidadMax' => 4,
+            'estadoManteniemiento' => 'revision',
+        ]);
+
+        $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
+            'id' => $installation->id,
+            'zona' => 'Perro',
+        ])->assertUnprocessable()
+            ->assertJsonPath('message', 'La instalación está en revisión y no se pueden alojar animales.')
+            ->assertJsonValidationErrors('estadoManteniemiento');
+
+        $this->assertSame(0, $installation->fresh()->animalesAlojados);
     }
 
     public function test_it_rejects_an_animal_when_the_installation_is_full(): void

@@ -15,18 +15,17 @@ class AuthController extends Controller
 
 public function register(Request $request)
 {
+    $input = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|string|min:8',
+    ]);
 
-    $us = User::where('email',$request->email)->first();
-    if(!empty($us->email)) {
-        return response()->json(["success"=>false, "message" =>"ya hay un usuario registrado"]);
-    }
-
-    $input = $request->all();
-    $input['password'] = bcrypt($input['password']);
+    // El registro público siempre crea adoptantes; el cliente no elige el rol.
+    $input['rol'] = 'adoptante';
     $user = User::create($input);
 
-
-    $roles = [$user->rol ?? 'user'];
+    $roles = [$user->rol];
     $tokenResult = $user->createToken('LaravelSanctumAuth', $roles);
     // Actualizar expiración
     $hours = (int) env('SANCTUM_EXPIRATION_HOURS', 1);
@@ -189,5 +188,4 @@ public function resetPassword(Request $request, $idUser){
 }
 
 }
-
 

@@ -77,6 +77,17 @@ class InstalacionController extends Controller
             ], 422);
         }
 
+        $estadoMantenimiento = Str::lower(Str::ascii(trim($instalacion->estadoManteniemiento ?? '')));
+
+        if ($estadoMantenimiento === 'revision') {
+            return response()->json([
+                'message' => 'La instalación está en revisión y no se pueden alojar animales.',
+                'errors' => [
+                    'estadoManteniemiento' => ['La instalación está en revisión.'],
+                ],
+            ], 422);
+        }
+
         $animalesAgregados = Instalacion::query()
             ->whereKey($instalacion->id)
             ->whereColumn('animalesAlojados', '<', 'capacidadMax')
