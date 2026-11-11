@@ -5,13 +5,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\controllerUser;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\CloudinaryController;
-
+use App\Http\Controllers\API\AdminController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
 
 
-Route::middleware(['auth:sanctum', 'adoptante'])->group(function () {
+Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('logout', [AuthController::class, 'logout']);
     Route::patch('editUser/{id}', [controllerUser::class, 'editUser']);
     Route::get('obtenerUser/{id}', [controllerUser::class, 'obtenerUser']);
@@ -19,4 +19,14 @@ Route::middleware(['auth:sanctum', 'adoptante'])->group(function () {
 });
 
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);
+
+
+Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function () {
+   Route::get('obtenerUsers', [AdminController::class, 'obtenerUsers']);
+   Route::post('crearUser', [AdminController::class, 'crearUser']);
+   Route::post('darAlta/{idUser}', [AdminController::class, 'darAlta']);
+   Route::patch('editarUser/{idUser}', [AdminController::class, 'editarUser']);
+   Route::delete('desactivarUser/{idUser}', [AdminController::class, 'softDel']);
+   Route::patch('cambiarRol/{idUser}', [AdminController::class, 'cambiarRol']);
+});
 

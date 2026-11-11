@@ -17,10 +17,11 @@ class adoptante
     {
         $user = $request->user();
 
-        if ($user && ($user->rol === 'adoptante') || ($user->tokenCan('adoptante'))) {
+        if ($user && ($user->rol === 'adoptante' || ($user->tokenCan('adoptante')))) {
             return $next($request);
         }
-            return response()->json(["success"=>false, "message" => "Unauthorised"],404);
+
+        return response()->json(["success"=>false, "message" => "Unauthorised"],403);
 
     }
 }

@@ -169,7 +169,7 @@ header nav ul li a:hover {
 
 /* Modales */
 
-#modalRegister, #modalLogin, #modalEditUser, #modalEditFoto {
+#modalRegister, #modalLogin, #modalEditUser, #modalEditFoto, #modalAdminEdit, #modalAdminCreate {
     border: none;
     border-radius: 8px;
     padding: 24px;
@@ -182,12 +182,12 @@ header nav ul li a:hover {
     font-family: Arial, sans-serif;
 }
 
-#modalRegister::backdrop,#modalLogin::backdrop, #modalEditUser::backdrop, #modalEditFoto::backdrop {
+#modalRegister::backdrop,#modalLogin::backdrop, #modalEditUser::backdrop, #modalEditFoto::backdrop, #modalAdminEdit::backdrop, #modalAdminCreate::backdrop {
     background-color: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(2px);
 }
 
-#modalRegister h2, #modalLogin h2, #modalEditUser h2, #modalEditFoto h2 {
+#modalRegister h2, #modalLogin h2, #modalEditUser h2, #modalEditFoto h2, #modalAdminEdit h2, #modalAdminCreate h2 {
     margin-top: 0;
     margin-bottom: 15px;
     color: #333;
@@ -195,13 +195,13 @@ header nav ul li a:hover {
     text-align: center;
 }
 
-#formRegister, #formLogin, #formEditar, #formEditarFoto {
+#formRegister, #formLogin, #formEditar, #formEditarFoto, #formAdminEdit, #formAdminCreate {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-#formRegister label,  #formLogin label, #formEditar label, #formEditarFoto label {
+#formRegister label,  #formLogin label, #formEditar label, #formEditarFoto label, #formAdminEdit label, #formAdminCreate label {
     font-weight: bold;
     color: #000;
     font-size: 0.9rem;
@@ -216,7 +216,15 @@ header nav ul li a:hover {
 #formLogin input[type="password"],
 #formEditar input[type="text"],
 #formEditar input[type="email"],
-#formEditarFoto input[type="file"] {
+#formEditarFoto input[type="file"],
+#formAdminEdit input[type="text"],
+#formAdminEdit input[type="email"],
+#formAdminEdit input[type="password"],
+#formAdminEdit select,
+#formAdminCreate input[type="text"],
+#formAdminCreate input[type="email"],
+#formAdminCreate input[type="password"],
+#formAdminCreate select {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
@@ -297,5 +305,87 @@ header nav ul li a:hover {
     border-radius: 50%;
     object-fit: cover;
     display: block;
+}
+
+/* Panel de control admin */
+.tablaAdmin {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tablaAdmin th,
+.tablaAdmin td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.tablaAdmin th {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+}
+
+.tablaAdmin tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.btnAdminEditar,
+.btnAdminEliminar,
+.btnAdminActivar {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 0;
+    width: auto;
+}
+
+.btnAdminEditar {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+    margin-right: 8px;
+}
+
+.btnAdminEditar:hover {
+    background-color: var(--color-principal);
+}
+
+.btnAdminEliminar,
+.btnAdminActivar {
+    background-color: #dc3545;
+    color: var(--color-texto-botones);
+}
+
+.btnAdminEliminar:hover,
+.btnAdminActivar:hover {
+    background-color: #c82333;
+}
+
+.filaInactiva {
+    opacity: 0.5;
+}
+
+.btnCrearUser {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: auto;
+}
+
+.btnCrearUser:hover {
+    background-color: var(--color-principal);
 }
 

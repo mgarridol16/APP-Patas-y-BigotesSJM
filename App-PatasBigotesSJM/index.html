@@ -58,6 +58,12 @@
                         <span>INSTALACIONES</span>
                     </a>
                 </li>
+                <li id="li-panelAdmin" class="oculto">
+                    <a href="#" id="btn-panelAdmin">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>PANEL DE CONTROL</span>
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -161,7 +167,52 @@
         </form>
     </dialog>
 
+    <dialog id="modalAdminEdit">
+        <h2>Editar Usuario</h2>
+        <form id="formAdminEdit">
+            <label for="nameAdminEdit">Nombre:</label>
+            <input type="text" id="nameAdminEdit" name="name" placeholder="Escribe el nombre">
+
+            <label for="rolAdminEdit">Rol:</label>
+            <select id="rolAdminEdit" name="rol">
+                <option value="adoptante">adoptante</option>
+                <option value="admin">admin</option>
+            </select>
+
+            <p id="mensajeErrorAdminEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarAdminEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalAdminCreate">
+        <h2>Crear Usuario</h2>
+        <form id="formAdminCreate">
+            <label for="nameAdminCreate">Nombre:</label>
+            <input type="text" id="nameAdminCreate" name="name" placeholder="Escribe el nombre">
+
+            <label for="emailAdminCreate">Email:</label>
+            <input type="email" id="emailAdminCreate" name="email" placeholder="Escribe el email">
+
+            <label for="passwordAdminCreate">Contraseña:</label>
+            <input type="password" id="passwordAdminCreate" name="password" placeholder="Escribe la contraseña">
+
+            <label for="rolAdminCreate">Rol:</label>
+            <select id="rolAdminCreate" name="rol">
+                <option value="adoptante">adoptante</option>
+                <option value="admin">admin</option>
+            </select>
+
+            <p id="mensajeErrorAdminCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Crear</button>
+            <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
     <script type="module" src="./src/mainUsers.js"></script>
+    <script type="module" src="./src/mainAdmin.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>
