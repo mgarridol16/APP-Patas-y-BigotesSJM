@@ -69,7 +69,7 @@
 
 
         <div class="btn-iconos oculto" id="botones-logueado">
-            <button class="btn-logout">
+            <button class="btn-editUser btn-logout" id="btn-editUser">
                 <i class="fa-regular fa-circle-user"></i>
             </button>
             <button class="btn-logout" id="btn-logout">
@@ -149,7 +149,10 @@
 
     <dialog id="modalRegister">
         <h2>Registrar Usuario</h2>
-        <form id="formRegister">
+        <form id="formRegister" action="http://127.0.0.1:8001/api/subirImagen" method="post" enctype="multipart/form-data">
+            <label for="fotoPerfilInput">Foto de perfil (opcional):</label>
+            <input type="file" accept="image/*" id="fotoPerfilInput" name="image">
+
             <label for="name">Nombre:</label>
             <input type="text" id="name" name="name" placeholder="Escribe tu nombre" required>
 
@@ -185,12 +188,55 @@
         </form>
     </dialog>
 
+    <dialog id="modalEditUser">
+        <h2>Editar Usuario</h2>
+        <form id="formEditar" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto de perfil usuario" id="fotoPerfilForm" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoPerfil">Cambia tu foto de perfil:</label>
+            <input type="button" id="editFoto" name="editFoto" value="cambia tu foto de perfil">
+
+            <label for="nameEdit">Nombre:</label>
+            <input type="text" id="nameEdit" name="nameEdit" placeholder="Escribe tu nombre">
+
+            <label for="emailEdit">Email:</label>
+            <input type="email" id="emailEdit" name="emailEdit" placeholder="Escribe tu email">
+
+            <label for="password">cambiar contraseña (Se te enviara una por email unica):</label>
+            <input type="button" id="btn-passwordNew" name="btn-passwordNew" value="change password" required>
+
+
+            <p id="mensajeErrorEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Editar Usuario</button>
+            <button type="button" id="btnCancelarEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalEditFoto">
+        <h2>Editar Foto</h2>
+        <form id="formEditarFoto" action="http://127.0.0.1:8001/api/subirImagen" method="post" enctype="multipart/form-data">
+            <label for="fotoPerfil">Cambia tu foto de perfil:</label>
+            <input type="file" accept="image/*" id="editarFoto" name="image">
+
+            <p id="mensajeErrorEditFoto" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditFoto">Editar Foto</button>
+            <button type="button" id="btnCancelarFoto" class="btnCancelarFoto">Cancelar</button>
+        </form>
+    </dialog>
 
 
     <script type="module" src="./src/mainUsers.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>
+    <script type="module" src="./src/mainEditUser.js"></script>
 </body>
 
+<<<<<<< HEAD
 </html>
+=======
+</html>
+
+>>>>>>> develop

@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const user = await gestorLoginRegi.loguinUser(datos);
         mostrarUI.restaurarBoton(btnSubmit);
 
+<<<<<<< HEAD
         if (user) {
             formLogin.reset();
             modalLogin.close();
@@ -54,3 +55,25 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 })
+=======
+    const user = await gestorLoginRegi.loguinUser(datos);
+
+    console.log(user);
+    formLogin.reset();
+    modalLogin.close();
+
+    if (user) {
+        console.log("Usuario logueado con éxito:", user);
+        mostrarUI.cambiarMenuAUserLogueado();
+        mostrarUI.limpiarPrincipal();
+
+        const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+        const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(userToken);
+        if (datosUser) {
+            mostrarUI.actualizarFotosEnPagina(datosUser.fotoPerfil);
+        }
+    } else {
+        mostrarUI.pintarError();
+    }
+});
+>>>>>>> develop

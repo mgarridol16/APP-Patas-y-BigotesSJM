@@ -137,6 +137,57 @@ public function logout(Request $request)
     ], 403);
 }
 
+
+public function resetPassword(Request $request, $idUser){
+    $usuarioLogin = Auth::user();
+
+    if($idUser != $usuarioLogin->id){
+        return response()->json(["success"=>false, "mensaje" => "Error debes pasar tu id no el de otro usuario!"], 401);
+    }
+
+    $contraFea= $usuarioLogin->name;
+
+    $nuevaContrasena = "";
+    $numeroAleatorio = rand(0, 100);
+    $nuevaContrasena = $contraFea . $numeroAleatorio;
+
+
+    $usuario = User::find($usuarioLogin->id);
+     if ($usuario) {
+            $usuario->update([
+                'password' => bcrypt($nuevaContrasena)
+            ]);
+
+            $email = config('services.mi_conf_correo.mail');
+
+                    try {
+                        Mail::send('vistaContrasena', ['user' => $usuario, 'password' => $nuevaContrasena], function ($message) use ($email, $usuario) {
+                                    $message->to($usuario->email)
+                                    ->subject('Recuperacion contraseña')
+                                    ->from($email, 'Hola ' . $usuario->name . ' listo de nuevo para jugar');
+                        });
+
+                    
+
+                    } catch (\Exception $e) {
+                        return response()->json([
+                            "enviado" => false,
+                            "mensaje" => "Error al enviar el correo",
+                            "error" => $e->getMessage()
+                        ], 500);
+                    }
+
+            return response()->json(['mensaje' => 'Contraseña cambiada. Te la hemos enviado a tu email (revisa también la carpeta de spam).'], 200);
+
+     }else{
+         return response()->json(["success"=>false, "mensaje" => "Error al recuperar contraseña algo no funciono!"], 401);
+     }
+
+
+
+
+}
+
 }
 
 
