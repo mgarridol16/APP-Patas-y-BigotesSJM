@@ -13,6 +13,7 @@ export const pintarCargando = () => {
     if (mensajeError) {
         mensajeError.textContent = "Guardando animal en el servidor...";
         mensajeError.style.color = "red";
+        mensajeError.style = "font-weight:bold";
         mensajeError.style.display = "block";
     }
 };

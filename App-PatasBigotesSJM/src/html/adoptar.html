@@ -12,7 +12,7 @@
         rel="stylesheet">
     <link href="../../src/assets/fontawesome-free-7.3.1-web/css/fontawesome.css" rel="stylesheet" />
     <link href="../../src/assets/fontawesome-free-7.3.1-web/css/solid.css" rel="stylesheet" />
-    <title>App Patas y Bigotes</title>
+    <title>App Patas y Bigotes - Adoptar</title>
 </head>
 
 <body>
@@ -82,7 +82,6 @@
             <p>Conoce a los animales disponibles en nuestra protectora.</p>
         </section>
 
-        <!-- AQUÍ SE INYECTAN LAS TARJETAS DESDE JS -->
         <section class="rejillaAnimales" id="rejillaAnimales">
         </section>
     </main>
@@ -122,6 +121,59 @@
             <button type="button" id="btnCancelarLogin" class="btnCancelarLogin">Cancelar</button>
         </form>
     </dialog>
+
+    <dialog id="modalFichaAnimal" class="modal-ficha">
+    <div class="contenidoModalFicha">
+        <h2>Ficha del Animal</h2>
+        <div class="grupoFormulario">
+            <div class="campoForm">
+                <label>Nombre:</label>
+                <p id="fichaNombre" class="textoDatoFicha"></p>
+            </div>
+            <div class="filaDoble">
+                <div class="campoForm">
+                    <label>Especie:</label>
+                    <p id="fichaEspecie" class="textoDatoFicha"></p>
+                </div>
+                <div class="campoForm">
+                    <label>Raza:</label>
+                    <p id="fichaRaza" class="textoDatoFicha"></p>
+                </div>
+            </div>
+            <div class="filaTriple">
+                <div class="campoForm">
+                    <label>Edad (años):</label>
+                    <p id="fichaEdad" class="textoDatoFicha"></p>
+                </div>
+                <div class="campoForm">
+                    <label>Sexo:</label>
+                    <p id="fichaSexo" class="textoDatoFicha"></p>
+                </div>
+                <div class="campoForm">
+                    <label>Tamaño:</label>
+                    <p id="fichaTamano" class="textoDatoFicha"></p>
+                </div>
+            </div>
+            <div class="filaDoble">
+                <div class="campoForm">
+                    <label>Peso (kg):</label>
+                    <p id="fichaPeso" class="textoDatoFicha"></p>
+                </div>
+                <div class="campoForm">
+                    <label>Fecha de Entrada:</label>
+                    <p id="fichaFecha" class="textoDatoFicha"></p>
+                </div>
+            </div>
+            <div class="campoForm">
+                <label>Motivo de Entrada:</label>
+                <p id="fichaMotivo" class="textoDatoFicha"></p>
+            </div>
+        </div>
+        <div class="accionesFormulario">
+            <button type="button" id="btnCerrarModalFicha" class="btnCancelarRegister">Cerrar</button>
+        </div>
+    </div>
+</dialog>
 
     <script type="module" src="../../src/mainAdoptar.js"></script>
     <script type="module" src="../../src/mainUsers.js"></script>

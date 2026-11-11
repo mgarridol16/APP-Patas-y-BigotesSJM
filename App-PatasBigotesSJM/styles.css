@@ -156,9 +156,10 @@ header nav ul li a:hover {
 /* Botones de Iconos */
 
 .btn-iconos {
-  margin: auto auto 10px;
+  margin-top: auto;
   display: flex;
   gap: 30px;
+  justify-content: center;
 }
 
 .btn-logout {
@@ -696,100 +697,156 @@ main {
 
 .rejillaAnimales {
   display: grid;
-  grid-template-columns: repeat(2, minmax(320px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 100px;
   width: 100%;
-  padding: 20px 0;
+  padding: 20px 10px;
+  justify-content: center;
+  justify-items: center;
 }
 
 .tarjetaAnimal {
   background-color: var(--color-beige);
-  border: 1.5px solid var(--color-suave);
-  border-radius: 20px;
-  padding: 25px;
+  border: 1px solid var(--color-suave);
+  border-radius: 16px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
   position: relative;
   transition: transform 0.3s ease;
   text-align: left;
+  width: 100%;
+  overflow: hidden;
 }
 
 .tarjetaAnimal:hover {
-  transform: translateY(-6px);
-}
-
-.cabeceraTarjeta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.etiquetaSexo {
-  background-color: var(--color-principal);
-  color: var(--color-texto-botones);
-  font-family: var(--fuente-titulos);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  text-transform: uppercase;
-}
-
-.indicadorEstado {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
-}
-
-.estadoDisponible {
-  background-color: #2ecc71; /* Verde para disponible */
-}
-
-.estadoTratamiento {
-  background-color: #f1c40f; /* Amarillo para tratamiento */
-}
-
-.estadoAdoptado {
-  background-color: var(--color-acento); /* Azul grisáceo para adoptado */
+  transform: translateY(-4px);
 }
 
 .contenedorImagenAnimal {
   background-color: var(--color-fondo);
-  border: 1px solid var(--color-suave);
-  border-radius: 14px;
+  border: none;
+  border-bottom: 1px solid var(--color-suave);
   width: 100%;
-  height: 240px; 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+
+  aspect-ratio: 16 / 9;
+  position: relative;
   overflow: hidden;
-  margin-bottom: 20px;
+  margin-bottom: 0;
 }
 
 .contenedorImagenAnimal img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 10px;
+  display: block;
 }
 
 .pieTarjeta {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 5px;
+  padding: 16px 18px;
+}
+
+.badgeEstadoFlotante {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  font-family: var(--fuente-titulos);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.puntoIndicador {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.estadoDisponible {
+  background-color: #e8f8f5;
+  color: #117864;
+  border: 1px solid #117864;
+}
+
+.estadoDisponible .puntoIndicador {
+  background-color: #2ecc71;
+}
+
+.estadoAdoptado {
+  background-color: #ebf5fb;
+  color: #3498db;
+  border: 1px solid #3498db;
+}
+
+.estadoAdoptado .puntoIndicador {
+  background-color: #3498db;
+}
+
+.estadoTratamiento {
+  background-color: #fef9e7;
+  color: #b7950b;
+  border: 1px solid #b7950b;
+}
+
+.estadoTratamiento .puntoIndicador {
+  background-color: #f1c40f;
+}
+
+.estadoEnfermo {
+  background-color: #fdedec;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+}
+
+.estadoEnfermo .puntoIndicador {
+  background-color: #e74c3c;
 }
 
 .nombreAnimal {
   font-family: var(--fuente-titulos);
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: 800;
   color: #2c3e50;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+.badgeSexo {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: var(--fuente-titulos);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+}
+
+.badgeMacho {
+  background-color: #e3f2fd;
+  color: #1565c0;
+  border-color: #bbdefb;
+}
+
+.badgeHembra {
+  background-color: #fce4ec;
+  color: #c2185b;
+  border-color: #f8bbd0;
 }
 
 .botonFicha {
@@ -807,4 +864,32 @@ main {
 
 .botonFicha:hover {
   background-color: var(--color-secundario);
+}
+
+#modalFichaAnimal {
+  border: none;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  margin: auto;
+  background-color: var(--color-fondo);
+}
+
+#modalFichaAnimal::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.textoDatoFicha {
+  padding: 10px 12px;
+  background-color: var(--color-gris-claro);
+  border: 1px solid var(--color-suave);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #333;
+  margin: 0;
 }
