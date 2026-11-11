@@ -171,20 +171,21 @@ header nav ul li a:hover {
 }
 
 #btn-editUser {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Modales */
 
-<<<<<<< HEAD
 #modalRegister,
-#modalLogin {
+#modalLogin,
+#modalEditUser,
+#modalEditFoto {
   border: none;
   border-radius: 8px;
   padding: 24px;
@@ -198,13 +199,17 @@ header nav ul li a:hover {
 }
 
 #modalRegister::backdrop,
-#modalLogin::backdrop {
+#modalLogin::backdrop,
+#modalEditUser::backdrop,
+#modalEditFoto::backdrop {
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(2px);
 }
 
 #modalRegister h2,
-#modalLogin h2 {
+#modalLogin h2,
+#modalEditUser h2,
+#modalEditFoto h2 {
   margin-top: 0;
   margin-bottom: 15px;
   color: #333;
@@ -213,55 +218,21 @@ header nav ul li a:hover {
 }
 
 #formRegister,
-#formLogin {
+#formLogin,
+#formEditar,
+#formEditarFoto {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 #formRegister label,
-#formLogin label {
+#formLogin label,
+#formEditar label,
+#formEditarFoto label {
   font-weight: bold;
   color: #000;
   font-size: 0.9rem;
-=======
-#modalRegister, #modalLogin, #modalEditUser, #modalEditFoto {
-    border: none;
-    border-radius: 8px;
-    padding: 24px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    width: 100%;
-    max-width: 420px;
-    max-height: 85vh;
-    overflow-y: auto;
-    margin: auto;
-    font-family: Arial, sans-serif;
-}
-
-#modalRegister::backdrop,#modalLogin::backdrop, #modalEditUser::backdrop, #modalEditFoto::backdrop {
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(2px);
-}
-
-#modalRegister h2, #modalLogin h2, #modalEditUser h2, #modalEditFoto h2 {
-    margin-top: 0;
-    margin-bottom: 15px;
-    color: #333;
-    font-size: 1.5rem;
-    text-align: center;
-}
-
-#formRegister, #formLogin, #formEditar, #formEditarFoto {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-#formRegister label,  #formLogin label, #formEditar label, #formEditarFoto label {
-    font-weight: bold;
-    color: #000;
-    font-size: 0.9rem;
->>>>>>> develop
 }
 
 #formRegister input[type="text"],
@@ -270,8 +241,10 @@ header nav ul li a:hover {
 #formRegister input[type="file"],
 #formLogin input[type="text"],
 #formLogin input[type="email"],
-<<<<<<< HEAD
-#formLogin input[type="password"] {
+#formLogin input[type="password"],
+#formEditar input[type="text"],
+#formEditar input[type="email"],
+#formEditarFoto input[type="file"] {
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -280,39 +253,19 @@ header nav ul li a:hover {
   background-color: var(--color-fondo);
   width: 100%;
   box-sizing: border-box;
-=======
-#formLogin input[type="password"],
-#formEditar input[type="text"],
-#formEditar input[type="email"],
-#formEditarFoto input[type="file"] {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 0.95rem;
-    outline: none;
-    background-color: var(--color-fondo);
-    width: 100%;
-    box-sizing: border-box;
->>>>>>> develop
 }
 
 #formRegister input[type="text"]:focus,
 #formRegister input[type="email"]:focus,
-<<<<<<< HEAD
-#formRegister input[type="password"]:focus {
-  border: 1.2px solid var(--color-principal);
-=======
 #formRegister input[type="password"]:focus,
 #formEditar input[type="text"]:focus,
-#formEditar input[type="email"]:focus{
-    border: 1.2px solid var(--color-principal);
->>>>>>> develop
+#formEditar input[type="email"]:focus {
+  border: 1.2px solid var(--color-principal);
 }
 
 .btnSubmitRegister,
 .btnCancelarRegister,
 .btnSubmiLogin,
-<<<<<<< HEAD
 .btnCancelarLogin {
   padding: 10px;
   border: none;
@@ -345,7 +298,7 @@ header nav ul li a:hover {
 .btnCancelarRegister:hover,
 .btnCancelarLogin {
   background-color: #c82333;
-=======
+}
 .btnCancelarLogin,
 .btnEditUser,
 .btnCancelarEdit,
@@ -353,16 +306,16 @@ header nav ul li a:hover {
 .btnCancelarFoto,
 #editFoto,
 #btn-passwordNew {
-    padding: 10px;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.2s;
-    margin-top: 5px;
-    width: 100%;
-    box-sizing: border-box;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 5px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .btnSubmitRegister,
@@ -372,30 +325,38 @@ header nav ul li a:hover {
 .btnEditFoto,
 #editFoto,
 #btn-passwordNew {
-    background-color: var(--color-secundario);
-    color:var(--color-texto-botones);
+  background-color: var(--color-secundario);
+  color: var(--color-texto-botones);
 }
 
-.btnSubmitRegister:hover, .btnSubmiLogin:hover, .btnEditUser:hover,
-.btnEditFoto:hover, #editFoto:hover, #btn-passwordNew:hover {
-    background-color: var(--color-principal);
+.btnSubmitRegister:hover,
+.btnSubmiLogin:hover,
+.btnEditUser:hover,
+.btnEditFoto:hover,
+#editFoto:hover,
+#btn-passwordNew:hover {
+  background-color: var(--color-principal);
 }
 
-.btnCancelarRegister, .btnCancelarLogin, .btnCancelarEdit, .btnCancelarFoto {
-    background-color: #dc3545;
-    color: var(--color-texto-botones);
+.btnCancelarRegister,
+.btnCancelarLogin,
+.btnCancelarEdit,
+.btnCancelarFoto {
+  background-color: #dc3545;
+  color: var(--color-texto-botones);
 }
 
-.btnCancelarRegister:hover, .btnCancelarLogin, .btnCancelarEdit, .btnCancelarFoto:hover {
-    background-color: #c82333;
->>>>>>> develop
+.btnCancelarRegister:hover,
+.btnCancelarLogin,
+.btnCancelarEdit,
+.btnCancelarFoto:hover {
+  background-color: #c82333;
 }
 
 .oculto {
   display: none;
 }
 
-<<<<<<< HEAD
 main {
   flex: 1;
   padding: 40px;
@@ -1011,17 +972,15 @@ main {
   color: #333;
   margin: 0;
 }
-=======
-.fotoPerfilForm{
-    width: 80px;
+
+.fotoPerfilForm {
+  width: 80px;
 }
 
-.fotoPerfilMenu{
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    object-fit: cover;
-    display: block;
+.fotoPerfilMenu {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
-
->>>>>>> develop
