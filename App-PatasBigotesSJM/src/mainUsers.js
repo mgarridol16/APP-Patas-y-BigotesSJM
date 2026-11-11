@@ -1,32 +1,26 @@
 import * as gestorLoginRegi from "./services/gestorLoginRegi";
 import * as mostrarUI from "./ui/mostrarUI";
 
-// const iniciarAppSegunUser = async () => {
-//     const tokenUser = gestorLoginRegi.recuperarTokenYidDeStorage();
-
-//     if (tokenUser) {
-//         const rolesUser = await gestorLoginRegi.obtenerRolesUser(tokenUser);
-
-//         if (rolesUser) {
-//             mostrarUI.cambiarMenuAUserLogueado();
-//         } else {
-//             mostrarUI.cambiarMenuAUserLogout();
-//             mostrarUI.limpiarPrincipal();
-//         }
-//     } else {
-//         mostrarUI.cambiarMenuAUserLogout();
-//     }
-// };
-
-const iniciarAppSegunUser = () => {
+const iniciarAppSegunUser = async () => {
     const tokenUser = gestorLoginRegi.recuperarTokenYidDeStorage();
-    if (tokenUser && tokenUser.token) {
+
+    if (!tokenUser) {
+        mostrarUI.cambiarMenuAUserLogout();
+        mostrarUI.mostrarMenuSegunRol(null);
+        return;
+    }
+
+    const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(tokenUser);
+
+    if (datosUser) {
         mostrarUI.cambiarMenuAUserLogueado();
+        mostrarUI.mostrarMenuSegunRol(datosUser.rol);
+        mostrarUI.actualizarFotosEnPagina(datosUser.fotoPerfil);
     } else {
         mostrarUI.cambiarMenuAUserLogout();
+        mostrarUI.mostrarMenuSegunRol(null);
+        mostrarUI.limpiarPrincipal();
     }
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-    iniciarAppSegunUser();
-});
+iniciarAppSegunUser();

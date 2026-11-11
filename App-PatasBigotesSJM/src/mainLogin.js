@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(userToken);
         if (datosUser) {
             mostrarUI.actualizarFotosEnPagina(datosUser.fotoPerfil);
+            mostrarUI.mostrarMenuSegunRol(datosUser.rol);
         }
     } else {
         mostrarUI.pintarError();

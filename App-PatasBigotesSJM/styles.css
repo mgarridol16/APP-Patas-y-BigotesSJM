@@ -75,12 +75,10 @@ header nav ul {
 
 header nav ul li {
   list-style: none;
-  box-shadow: 10 10 20px rgba(0, 0, 0, 0.021);
   font-weight: bold;
 }
 
 header nav ul li a {
-  background-color: var(--color-fondo);
   border-radius: 10px;
   display: flex;
   flex-direction: row;
@@ -117,7 +115,6 @@ header nav ul li a:hover {
 }
 
 /* Botones de Log y Sign up */
-
 .auth-buttons {
   margin-top: auto;
   display: flex;
@@ -154,7 +151,6 @@ header nav ul li a:hover {
 }
 
 /* Botones de Iconos */
-
 .btn-iconos {
   margin-top: auto;
   display: flex;
@@ -180,12 +176,13 @@ header nav ul li a:hover {
   justify-content: center;
 }
 
-/* Modales */
-
+/* Modales Unificados */
 #modalRegister,
 #modalLogin,
 #modalEditUser,
-#modalEditFoto {
+#modalEditFoto,
+#modalAdminEdit,
+#modalAdminCreate {
   border: none;
   border-radius: 8px;
   padding: 24px;
@@ -201,7 +198,9 @@ header nav ul li a:hover {
 #modalRegister::backdrop,
 #modalLogin::backdrop,
 #modalEditUser::backdrop,
-#modalEditFoto::backdrop {
+#modalEditFoto::backdrop,
+#modalAdminEdit::backdrop,
+#modalAdminCreate::backdrop {
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(2px);
 }
@@ -209,7 +208,9 @@ header nav ul li a:hover {
 #modalRegister h2,
 #modalLogin h2,
 #modalEditUser h2,
-#modalEditFoto h2 {
+#modalEditFoto h2,
+#modalAdminEdit h2,
+#modalAdminCreate h2 {
   margin-top: 0;
   margin-bottom: 15px;
   color: #333;
@@ -220,7 +221,9 @@ header nav ul li a:hover {
 #formRegister,
 #formLogin,
 #formEditar,
-#formEditarFoto {
+#formEditarFoto,
+#formAdminEdit,
+#formAdminCreate {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -229,7 +232,9 @@ header nav ul li a:hover {
 #formRegister label,
 #formLogin label,
 #formEditar label,
-#formEditarFoto label {
+#formEditarFoto label,
+#formAdminEdit label,
+#formAdminCreate label {
   font-weight: bold;
   color: #000;
   font-size: 0.9rem;
@@ -244,7 +249,15 @@ header nav ul li a:hover {
 #formLogin input[type="password"],
 #formEditar input[type="text"],
 #formEditar input[type="email"],
-#formEditarFoto input[type="file"] {
+#formEditarFoto input[type="file"],
+#formAdminEdit input[type="text"],
+#formAdminEdit input[type="email"],
+#formAdminEdit input[type="password"],
+#formAdminEdit select,
+#formAdminCreate input[type="text"],
+#formAdminCreate input[type="email"],
+#formAdminCreate input[type="password"],
+#formAdminCreate select {
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -266,39 +279,6 @@ header nav ul li a:hover {
 .btnSubmitRegister,
 .btnCancelarRegister,
 .btnSubmiLogin,
-.btnCancelarLogin {
-  padding: 10px;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s;
-  margin-top: 5px;
-  width: 100%;
-}
-
-.btnSubmitRegister,
-.btnSubmiLogin {
-  background-color: var(--color-secundario);
-  color: var(--color-texto-botones);
-}
-
-.btnSubmitRegister:hover,
-.btnSubmiLogin:hover {
-  background-color: var(--color-principal);
-}
-
-.btnCancelarRegister,
-.btnCancelarLogin {
-  background-color: #dc3545;
-  color: var(--color-texto-botones);
-}
-
-.btnCancelarRegister:hover,
-.btnCancelarLogin {
-  background-color: #c82333;
-}
 .btnCancelarLogin,
 .btnEditUser,
 .btnCancelarEdit,
@@ -321,7 +301,6 @@ header nav ul li a:hover {
 .btnSubmitRegister,
 .btnSubmiLogin,
 .btnEditUser,
-.btnCancelarEdit,
 .btnEditFoto,
 #editFoto,
 #btn-passwordNew {
@@ -425,9 +404,7 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
-  transition:
-    transform 0.2s,
-    background-color 0.2s;
+  transition: transform 0.2s, background-color 0.2s;
 }
 
 .botonHeroPrimario {
@@ -545,434 +522,6 @@ main {
   background-color: var(--color-principal);
 }
 
-.seccionAyudaExtra {
-  width: 100%;
-}
-
-.cajaAyudaExtra {
-  background-color: var(--color-gris-claro);
-  border: 1px solid var(--color-suave);
-  padding: 25px 30px;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.textoAyuda h3 {
-  color: var(--color-principal);
-  font-size: 1.1rem;
-  margin-bottom: 5px;
-}
-
-.textoAyuda p {
-  color: #555;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  max-width: 800px;
-}
-
-.iconoAyuda i {
-  font-size: 2.2rem;
-  color: var(--color-acento);
-}
-
-.seccionHeroFormulario {
-  background-color: var(--color-principal);
-  color: var(--color-texto-botones);
-  width: 100%;
-  padding: 40px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 8px 20px rgba(30, 78, 89, 0.12);
-  text-align: left;
-}
-
-.contenidoHeroForm h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-  font-weight: 800;
-}
-
-.contenidoHeroForm p {
-  font-size: 0.95rem;
-  max-width: 700px;
-  line-height: 1.5;
-  color: var(--color-suave);
-}
-
-.iconoHeroForm i {
-  font-size: 4rem;
-  color: var(--color-fondo);
-}
-
-/* Contenedor y estructura del formulario */
-.seccionFormularioContenedor {
-  width: 100%;
-}
-
-.formDarAdopcion {
-  background-color: var(--color-fondo);
-  border: 1px solid var(--color-suave);
-  padding: 35px;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  text-align: left;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-}
-
-/* Grupos internos */
-.grupoFormulario {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  border-bottom: 1px solid var(--color-gris-claro);
-  padding-bottom: 20px;
-}
-
-.grupoFormulario h3 {
-  color: var(--color-principal);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-/* Distribución de filas */
-.filaDoble {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 20px;
-}
-
-.filaTriple {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
-.campoForm {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.campoForm label {
-  font-weight: bold;
-  color: var(--color-principal);
-  font-size: 0.9rem;
-}
-
-/* Inputs, selects y textareas */
-.campoForm input[type="text"],
-.campoForm input[type="number"],
-.campoForm select,
-.campoForm textarea {
-  padding: 10px 12px;
-  border: 1px solid var(--color-suave);
-  border-radius: 6px;
-  font-size: 0.95rem;
-  background-color: var(--color-fondo);
-  color: #333;
-  outline: none;
-  width: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.2s;
-}
-
-.campoForm input[type="text"]:focus,
-.campoForm input[type="number"]:focus,
-.campoForm select:focus,
-.campoForm textarea:focus {
-  border: 1.5px solid var(--color-principal);
-}
-
-.campoForm textarea {
-  resize: vertical;
-}
-
-.campoForm input[type="file"] {
-  font-size: 0.9rem;
-  color: #555;
-  padding: 5px 0;
-}
-
-.campoForm input[type="date"] {
-  padding: 10px 12px;
-  border: 1px solid var(--color-suave);
-  border-radius: 6px;
-  font-size: 0.95rem;
-  font-family: var(--fuente-cuerpo);
-  background-color: var(--color-fondo);
-  color: #333;
-  outline: none;
-  width: 100%;
-  box-sizing: border-box;
-  transition: border-color 0.2s;
-}
-
-.campoForm input[type="date"]:focus {
-  border: 1.5px solid var(--color-principal);
-}
-
-.textoAyudaInput {
-  font-size: 0.8rem;
-  color: #666;
-}
-
-/* Botón de envío */
-.accionesFormulario {
-  display: flex;
-  justify-content: flex-start;
-  margin-top: 10px;
-}
-
-.botonEnviarFormulario {
-  background-color: var(--color-secundario);
-  color: var(--color-texto-botones);
-  border: none;
-  padding: 12px 25px;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    transform 0.2s;
-}
-
-.botonEnviandoFormulario:hover,
-.botonEnviarFormulario:hover {
-  background-color: var(--color-principal);
-  transform: translateY(-2px);
-}
-
-.seccionHeroAdopcion {
-  background-color: var(--color-principal);
-  color: var(--color-texto-botones);
-  width: 100%;
-  padding: 40px;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(30, 78, 89, 0.12);
-  margin-bottom: 20px;
-}
-
-.seccionHeroAdopcion h1 {
-  font-size: 2rem;
-  margin-bottom: 10px;
-  font-weight: 800;
-  font-family: var(--fuente-titulos);
-}
-
-.seccionHeroAdopcion p {
-  font-size: 1rem;
-  opacity: 0.95;
-  font-family: var(--fuente-cuerpo);
-}
-
-.rejillaAnimales {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 100px;
-  width: 100%;
-  padding: 20px 10px;
-  justify-content: center;
-  justify-items: center;
-}
-
-.tarjetaAnimal {
-  background-color: var(--color-beige);
-  border: 1px solid var(--color-suave);
-  border-radius: 16px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-  position: relative;
-  transition: transform 0.3s ease;
-  text-align: left;
-  width: 100%;
-  overflow: hidden;
-}
-
-.tarjetaAnimal:hover {
-  transform: translateY(-4px);
-}
-
-.contenedorImagenAnimal {
-  background-color: var(--color-fondo);
-  border: none;
-  border-bottom: 1px solid var(--color-suave);
-  width: 100%;
-
-  aspect-ratio: 16 / 9;
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 0;
-}
-
-.contenedorImagenAnimal img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.pieTarjeta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px 18px;
-}
-
-.badgeEstadoFlotante {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  padding: 5px 12px;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: bold;
-  font-family: var(--fuente-titulos);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-.puntoIndicador {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.estadoDisponible {
-  background-color: #e8f8f5;
-  color: #117864;
-  border: 1px solid #117864;
-}
-
-.estadoDisponible .puntoIndicador {
-  background-color: #2ecc71;
-}
-
-.estadoAdoptado {
-  background-color: #ebf5fb;
-  color: #3498db;
-  border: 1px solid #3498db;
-}
-
-.estadoAdoptado .puntoIndicador {
-  background-color: #3498db;
-}
-
-.estadoTratamiento {
-  background-color: #fef9e7;
-  color: #b7950b;
-  border: 1px solid #b7950b;
-}
-
-.estadoTratamiento .puntoIndicador {
-  background-color: #f1c40f;
-}
-
-.estadoEnfermo {
-  background-color: #fdedec;
-  color: #c0392b;
-  border: 1px solid #c0392b;
-}
-
-.estadoEnfermo .puntoIndicador {
-  background-color: #e74c3c;
-}
-
-.nombreAnimal {
-  font-family: var(--fuente-titulos);
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #2c3e50;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 130px;
-}
-
-.badgeSexo {
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-family: var(--fuente-titulos);
-  font-size: 0.85rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
-}
-
-.badgeMacho {
-  background-color: #e3f2fd;
-  color: #1565c0;
-  border-color: #bbdefb;
-}
-
-.badgeHembra {
-  background-color: #fce4ec;
-  color: #c2185b;
-  border-color: #f8bbd0;
-}
-
-.botonFicha {
-  background-color: var(--color-principal);
-  color: var(--color-texto-botones);
-  font-family: var(--fuente-titulos);
-  font-size: 0.85rem;
-  font-weight: 700;
-  border: none;
-  padding: 6px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.botonFicha:hover {
-  background-color: var(--color-secundario);
-}
-
-#modalFichaAnimal {
-  border: none;
-  border-radius: 12px;
-  padding: 30px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-  width: 100%;
-  max-width: 550px;
-  max-height: 85vh;
-  overflow-y: auto;
-  margin: auto;
-  background-color: var(--color-fondo);
-}
-
-#modalFichaAnimal::backdrop {
-  background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
-}
-
-.textoDatoFicha {
-  padding: 10px 12px;
-  background-color: var(--color-gris-claro);
-  border: 1px solid var(--color-suave);
-  border-radius: 6px;
-  font-size: 0.95rem;
-  color: #333;
-  margin: 0;
-}
-
 .fotoPerfilForm {
   width: 80px;
 }
@@ -983,4 +532,86 @@ main {
   border-radius: 50%;
   object-fit: cover;
   display: block;
+}
+
+/* Panel de control admin */
+.tablaAdmin {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tablaAdmin th,
+.tablaAdmin td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.tablaAdmin th {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+}
+
+.tablaAdmin tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.btnAdminEditar,
+.btnAdminEliminar,
+.btnAdminActivar {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 0;
+    width: auto;
+}
+
+.btnAdminEditar {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+    margin-right: 8px;
+}
+
+.btnAdminEditar:hover {
+    background-color: var(--color-principal);
+}
+
+.btnAdminEliminar,
+.btnAdminActivar {
+    background-color: #dc3545;
+    color: var(--color-texto-botones);
+}
+
+.btnAdminEliminar:hover,
+.btnAdminActivar:hover {
+    background-color: #c82333;
+}
+
+.filaInactiva {
+    opacity: 0.5;
+}
+
+.btnCrearUser {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: auto;
+}
+
+.btnCrearUser:hover {
+    background-color: var(--color-principal);
 }

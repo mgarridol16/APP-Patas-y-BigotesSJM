@@ -15,7 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'adoptante' => \App\Http\Middleware\adoptante::class,
+            'admin' => \App\Http\Middleware\admin::class,
         ]);
+
         $middleware->redirectGuestsTo(null);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

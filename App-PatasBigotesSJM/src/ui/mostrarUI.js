@@ -71,6 +71,18 @@ export const cambiarMenuAUserLogout = () => {
     }
 };
 
+// Muestra el enlace de "PANEL DE CONTROL" solo para admins
+export const mostrarMenuSegunRol = (rol) => {
+    const liPanelAdmin = document.querySelector("#li-panelAdmin");
+    if (!liPanelAdmin) return;
+
+    if (rol === "admin") {
+        liPanelAdmin.classList.remove("oculto");
+    } else {
+        liPanelAdmin.classList.add("oculto");
+    }
+};
+
 export const pintarErrorModal = (elementoError, mensaje) => {
     if (elementoError) {
         elementoError.textContent = mensaje;
@@ -93,6 +105,74 @@ export const limpiarErrorModal = (elementoError) => {
         elementoError.style.color = "red";
         elementoError.style.display = "none";
     }
+};
+
+// Pinta la tabla de usuarios del panel de control admin
+export const pintarTablaUsers = (users) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Panel de control - Usuarios";
+    contenedorPrincipal.append(h2);
+
+    const btnCrear = document.createElement("button");
+    btnCrear.className = "btnCrearUser";
+    btnCrear.textContent = "Crear usuario";
+    contenedorPrincipal.append(btnCrear);
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+    ["ID", "Nombre", "Email", "Rol", "Acciones"].forEach((texto) => {
+        const th = document.createElement("th");
+        th.textContent = texto;
+        filaCab.append(th);
+    });
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    users.forEach((user) => {
+        const fila = document.createElement("tr");
+
+        if (user.deleted_at) {
+            fila.className = "filaInactiva";
+        }
+
+        [user.id, user.name, user.email, user.rol].forEach((valor) => {
+            const td = document.createElement("td");
+            td.textContent = valor;
+            fila.append(td);
+        });
+
+        const celda = document.createElement("td");
+
+        const btnEditar = document.createElement("button");
+        btnEditar.className = "btnAdminEditar";
+        btnEditar.name = user.id;
+        btnEditar.textContent = "Editar";
+
+        const btnAccion = document.createElement("button");
+        btnAccion.name = user.id;
+
+        if (user.deleted_at) {
+            btnAccion.className = "btnAdminActivar";
+            btnAccion.textContent = "Activar";
+        } else {
+            btnAccion.className = "btnAdminEliminar";
+            btnAccion.textContent = "Eliminar";
+        }
+
+        celda.append(btnEditar, btnAccion);
+        fila.append(celda);
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
 };
 
 // Actualiza TODAS las imgs de perfil (cualquier <img> con la clase "fotoPerfil")

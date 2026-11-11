@@ -199,7 +199,8 @@ export const obtenerDatosUserLogueado = async (userToken) => {
       idUser: userObtenido.id,
       fotoPerfil: userObtenido.fotoPerfil,
       name: userObtenido.name,
-      email: userObtenido.email
+      email: userObtenido.email,
+      rol: userObtenido.rol
     };
 
     if(userRecibido){
