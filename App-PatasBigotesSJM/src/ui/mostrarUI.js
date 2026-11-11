@@ -1,12 +1,5 @@
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
 
-// export const pintarCargando = () => {
-//     contenedorPrincipal.innerHTML = "";
-
-//     const h2 = document.createElement("h2");
-//     h2.innerText = "Cargando..."
-//     contenedorPrincipal.append(h2);
-// }
 
 export const pintarCargando = () => {
     const mensajeError = document.querySelector("#mensajeErrorDarAdopcion");
@@ -42,14 +35,10 @@ export const pintarError = () => {
     contenedorPrincipal.appendChild(h2);
 }
 
-// export const limpiarPrincipal = () => {
-//     contenedorPrincipal.innerHTML = "";
-// }
 
 export const limpiarPrincipal = () => {
-    // En lugar de borrar todo y dejarlo en blanco, recargamos o redirigimos al home
-    window.location.reload()
-};
+    pintarHome();
+}
 
 export const cambiarMenuAUserLogueado = () => {
     const divInvitado = document.querySelector("#botones-invitado");
@@ -71,7 +60,7 @@ export const cambiarMenuAUserLogout = () => {
     }
 };
 
-// Muestra el enlace de "PANEL DE CONTROL" solo para admins
+
 export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
     if (!liPanelAdmin) return;
@@ -107,7 +96,7 @@ export const limpiarErrorModal = (elementoError) => {
     }
 };
 
-// Pinta la tabla de usuarios del panel de control admin
+
 export const pintarTablaUsers = (users) => {
     contenedorPrincipal.innerHTML = "";
 
@@ -175,8 +164,117 @@ export const pintarTablaUsers = (users) => {
     contenedorPrincipal.append(tabla);
 };
 
-// Actualiza TODAS las imgs de perfil (cualquier <img> con la clase "fotoPerfil")
-// y el avatar del menú: con foto borra el icono y pinta la img; sin foto, al revés
+export const pintarHome = () => {
+    contenedorPrincipal.innerHTML = "";
+
+    const hero = document.createElement("section");
+    hero.className = "seccionHero";
+
+    const contenidoHero = document.createElement("div");
+    contenidoHero.className = "contenidoHero";
+
+    const h1 = document.createElement("h1");
+    h1.textContent = "Protectora de Animales ";
+
+    const resaltado = document.createElement("span");
+    resaltado.className = "resaltado";
+    resaltado.textContent = "Patas y Bigotes";
+
+    h1.append(resaltado);
+
+    const subtitulo = document.createElement("p");
+    subtitulo.className = "subtituloHero";
+    subtitulo.textContent = "Damos una segunda oportunidad a los animales que más lo necesitan. Rescatamos, rehabilitamos y encontramos hogares responsables donde reine el amor incondicional.";
+
+    const acciones = document.createElement("div");
+    acciones.className = "accionesHero";
+
+    const botonMatch = document.createElement("a");
+    botonMatch.href = "./src/html/adoptar.html";
+    botonMatch.className = "botonHeroPrimario";
+
+    const iconoMatch = document.createElement("i");
+    iconoMatch.className = "fa-solid fa-heart-circle-plus";
+    botonMatch.append(iconoMatch);
+    botonMatch.append(" Conoce a nuestros animales");
+
+    const botonColaborar = document.createElement("a");
+    botonColaborar.href = "./src/html/dar-adopcion.html";
+    botonColaborar.className = "botonHeroSecundario";
+
+    const iconoColaborar = document.createElement("i");
+    iconoColaborar.className = "fa-solid fa-hand-holding-heart";
+    botonColaborar.append(iconoColaborar);
+    botonColaborar.append(" ¿Cómo colaborar?");
+
+    acciones.append(botonMatch, botonColaborar);
+    contenidoHero.append(h1, subtitulo, acciones);
+    hero.append(contenidoHero);
+
+    const nosotros = document.createElement("section");
+    nosotros.className = "seccionNosotros";
+
+    const h2Nosotros = document.createElement("h2");
+    h2Nosotros.textContent = "Nuestra Labor";
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "rejillaTarjetas";
+
+    const tarjetas = [
+        { icono: "fa-solid fa-shield-cat", titulo: "Rescate y Salud", texto: "Brindamos atención veterinaria integral, refugio seguro y rehabilitación física y emocional a cada rescate." },
+        { icono: "fa-solid fa-handshake", titulo: "Adopciones Seguras", texto: "Estudiamos cada proceso de compatibilidad para garantizar un match perfecto y duradero entre familia y mascota." },
+        { icono: "fa-solid fa-users", titulo: "Comunidad Activa", texto: "Un espacio gestionado por personal, voluntarios y administradores unidos por el bienestar animal." }
+    ];
+
+    tarjetas.forEach((datos) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjetaCaracteristica";
+
+        const icono = document.createElement("i");
+        icono.className = datos.icono;
+
+        const h3 = document.createElement("h3");
+        h3.textContent = datos.titulo;
+
+        const p = document.createElement("p");
+        p.textContent = datos.texto;
+
+        tarjeta.append(icono, h3, p);
+        rejilla.append(tarjeta);
+    });
+
+    nosotros.append(h2Nosotros, rejilla);
+
+    const impacto = document.createElement("section");
+    impacto.className = "seccionImpacto";
+
+    const caja = document.createElement("div");
+    caja.className = "cajaImpacto";
+
+    const h3Impacto = document.createElement("h3");
+    h3Impacto.textContent = "¿Quieres formar parte de nuestra familia?";
+
+    const pImpacto = document.createElement("p");
+    pImpacto.textContent = "Regístrate en nuestra plataforma para gestionar tus solicitudes de adopción, hacer seguimiento o colaborar como voluntario.";
+
+    const botonRegistro = document.createElement("button");
+    botonRegistro.className = "botonImpactoRegistro";
+    botonRegistro.textContent = "Únete a Patas y Bigotes";
+
+    botonRegistro.addEventListener("click", () => {
+        const modal = document.querySelector("#modalRegister");
+        if (modal) {
+            modal.showModal();
+        }
+    });
+
+    caja.append(h3Impacto, pImpacto, botonRegistro);
+    impacto.append(caja);
+
+    contenedorPrincipal.append(hero, nosotros, impacto);
+};
+
+
 export const actualizarFotosEnPagina = (url) => {
     document.querySelectorAll(".fotoPerfil").forEach((img) => {
         if (url) {

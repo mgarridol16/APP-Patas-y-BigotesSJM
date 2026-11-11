@@ -17,9 +17,9 @@ const iniciarAppSegunUser = async () => {
         mostrarUI.mostrarMenuSegunRol(datosUser.rol);
         mostrarUI.actualizarFotosEnPagina(datosUser.fotoPerfil);
     } else {
+        localStorage.removeItem("token");
         mostrarUI.cambiarMenuAUserLogout();
         mostrarUI.mostrarMenuSegunRol(null);
-        mostrarUI.limpiarPrincipal();
     }
 };
 

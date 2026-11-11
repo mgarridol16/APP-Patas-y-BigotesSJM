@@ -4,6 +4,7 @@ import * as mostrarUI from "./ui/mostrarUI";
 
 const btnPanelAdmin = document.querySelector("#btn-panelAdmin");
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
+const btnHome = document.querySelector("#btn-home");
 
 const modalAdminEdit = document.querySelector("#modalAdminEdit");
 const formAdminEdit = document.querySelector("#formAdminEdit");
@@ -47,6 +48,13 @@ if (btnPanelAdmin) {
       h2.textContent = "No se han podido cargar los usuarios.";
       contenedorPrincipal.append(h2);
     }
+  });
+}
+
+if (btnHome) {
+  btnHome.addEventListener("click", (event) => {
+    event.preventDefault();
+    mostrarUI.pintarHome();
   });
 }
 
