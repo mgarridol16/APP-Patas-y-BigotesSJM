@@ -107,9 +107,9 @@ export const loguinUser = async (datos) => {
       throw new Error(`Error HTTP: ${respuesta.status}`);
     }
 
-    console.log(respuesta);
+    // console.log(respuesta);
     const creado = await respuesta.json();
-    console.log("Respuesta servidor:", creado);
+    // console.log("Respuesta servidor:", creado);
 
     const userRecibido = {
       idUser: creado.data.id,
@@ -193,7 +193,7 @@ export const obtenerDatosUserLogueado = async (userToken) => {
     }
 
     const userObtenido = await respuesta.json();
-    console.log("Respuesta servidor:", userObtenido);
+    // console.log("Respuesta servidor:", userObtenido);
 
     const userRecibido = {
       idUser: userObtenido.id,
@@ -248,7 +248,7 @@ export const editUser = async (datos, userToken) => {
           email: email || null
         };
 
-        console.log(JSON.stringify(objetoParaEnviar));
+        // console.log(JSON.stringify(objetoParaEnviar));
 
         const url = `http://127.0.0.1:8000/api/editUser/${idUser}`;
         const respuesta = await fetch(url, {

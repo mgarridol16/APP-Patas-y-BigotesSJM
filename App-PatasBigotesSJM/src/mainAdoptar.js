@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <span class="nombreAnimal">${animal.nombre}</span>
             <div class="badgeSexo ${claseSexo}">${textoSexo}</div>
             <button class="botonFicha" data-id="${animal.id}">
-                Ficha
+                <i class="fas fa-notes-medical"></i>Ficha
             </button>
         </div>
       `;
@@ -111,6 +111,8 @@ function abrirFichaAnimal(animal) {
     animal.fecha_entrada || "-";
   document.querySelector("#fichaMotivo").textContent =
     animal.motivo_entrada || "Sin especificar";
+  document.querySelector("#fichaPersonalidad").textContent =
+    animal.personalidad || "Sin especificar";
 
   modal.showModal();
 }
