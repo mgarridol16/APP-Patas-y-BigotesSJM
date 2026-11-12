@@ -36,8 +36,9 @@ export const pintarError = () => {
 }
 
 
+
 export const limpiarPrincipal = () => {
-    pintarHome();
+    window.location.reload();
 }
 
 export const cambiarMenuAUserLogueado = () => {
