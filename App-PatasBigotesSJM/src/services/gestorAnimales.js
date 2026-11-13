@@ -8,7 +8,7 @@ export const registrarAnimalEnBackend = async (datosAnimal) => {
       throw new Error("No hay una sesión activa. Debes iniciar sesión.");
     }
 
-    const respuesta = await fetch("http://127.0.0.1:8000/api/animales/", {
+    const respuesta = await fetch("http://127.0.0.1:8001/api/animales/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

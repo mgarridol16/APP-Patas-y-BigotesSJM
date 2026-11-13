@@ -15,52 +15,53 @@ class AuthController extends Controller
 
 public function register(Request $request)
 {
+    $input = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|string|min:8',
+    ]);
 
-    $us = User::where('email',$request->email)->first();
-    if(!empty($us->email)) {
-        return response()->json(["success"=>false, "message" =>"ya hay un usuario registrado"]);
-    }
-
-    $input = $request->all();
     $input['password'] = bcrypt($input['password']);
+
+    $input['rol'] = 'adoptante';
     $user = User::create($input);
 
-
-    $roles = [$user->rol ?? 'user'];
+    $roles = [$user->rol];
     $tokenResult = $user->createToken('LaravelSanctumAuth', $roles);
-    // Actualizar expiración
+
+
     $hours = (int) env('SANCTUM_EXPIRATION_HOURS', 1);
     $tokenResult->accessToken->expires_at = now()->addHours($hours);
     $tokenResult->accessToken->save();
 
     $success = [
-    'id' => $user->id,
-    'name' => $user->name,
-    'token' => $tokenResult->plainTextToken,
-    'expires_at' => $tokenResult->accessToken->expires_at ==null ? null: $tokenResult->accessToken->expires_at->toDateTimeString()
+        'id' => $user->id,
+        'name' => $user->name,
+        'token' => $tokenResult->plainTextToken,
+        'expires_at' => $tokenResult->accessToken->expires_at == null ? null : $tokenResult->accessToken->expires_at->toDateTimeString()
     ];
 
+    $email = config('services.mi_conf_correo.mail');
 
-    $email = config('services.mi_conf_correo.mail'); // Obtener el correo desde config/services.php
+    try {
+        Mail::send('vistaCorreo', ['user' => $user], function ($message) use ($email, $user) {
+            $message->to($user->email)
+                    ->subject('Bienvenido')
+                    ->from($email, 'Hola ' . $user->name . ' bienvenido a Patas & Bigotes');
+        });
+    } catch (\Exception $e) {
+        return response()->json([
+            "enviado" => false,
+            "mensaje" => "Error al enviar el correo",
+            "error" => $e->getMessage()
+        ], 500);
+    }
 
-        try {
-            Mail::send('vistaCorreo', ['user' => $user], function ($message) use ($email, $user) {
-                        $message->to($user->email)
-                        ->subject('Bienvenido')
-                        ->from($email, 'Hola ' . $user->name . ' bienvenido a Patas & Bigotes');
-            });
-
-            // Si llegamos aquí sin excepción, el envío fue correcto
-
-        } catch (\Exception $e) {
-            return response()->json([
-                "enviado" => false,
-                "mensaje" => "Error al enviar el correo",
-                "error" => $e->getMessage()
-            ], 500);
-        }
-
-    return response()->json(["success"=>true,"data"=>$success,"mensaje" => "Usuario Registrado correctamente!"]);
+    return response()->json([
+        "success" => true,
+        "data" => $success,
+        "mensaje" => "Usuario Registrado correctamente!"
+    ]);
 }
 
 
@@ -167,7 +168,7 @@ public function resetPassword(Request $request, $idUser){
                                     ->from($email, 'Hola ' . $usuario->name . ' listo de nuevo para jugar');
                         });
 
-                    
+
 
                     } catch (\Exception $e) {
                         return response()->json([
@@ -189,5 +190,4 @@ public function resetPassword(Request $request, $idUser){
 }
 
 }
-
 

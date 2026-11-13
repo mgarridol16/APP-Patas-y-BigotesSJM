@@ -7,6 +7,8 @@ use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\CloudinaryController;
 use App\Http\Controllers\API\AnimalController;
 use App\Http\Controllers\API\AdminController;
+use App\Http\Controllers\API\TrabajadorController;
+use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
@@ -21,13 +23,28 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::put('/animales/{id}', [AnimalController::class, 'update']);
 });
 
+Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function () {
+    Route::get('obtenerTrabajadores', [TrabajadorController::class, 'obtenerTrabajadores']);
+});
+
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);
 
 Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function () {
-   Route::get('obtenerUsers', [AdminController::class, 'obtenerUsers']);
-   Route::post('crearUser', [AdminController::class, 'crearUser']);
-   Route::post('darAlta/{idUser}', [AdminController::class, 'darAlta']);
-   Route::patch('editarUser/{idUser}', [AdminController::class, 'editarUser']);
-   Route::delete('desactivarUser/{idUser}', [AdminController::class, 'softDel']);
-   Route::patch('cambiarRol/{idUser}', [AdminController::class, 'cambiarRol']);
+    Route::get('obtenerUsers', [AdminController::class, 'obtenerUsers']);
+    Route::post('crearUser', [AdminController::class, 'crearUser']);
+    Route::post('darAlta/{idUser}', [AdminController::class, 'darAlta']);
+    Route::patch('editarUser/{idUser}', [AdminController::class, 'editarUser']);
+    Route::delete('desactivarUser/{idUser}', [AdminController::class, 'softDel']);
+    Route::patch('cambiarRol/{idUser}', [AdminController::class, 'cambiarRol']);
+    Route::post('crearTrabajador', [TrabajadorController::class, 'crearTrabajador']);
+    Route::patch('editarTrabajador/{idTrabajador}', [TrabajadorController::class, 'editarTrabajador']);
+    Route::post('activarTrabajador/{idTrabajador}', [TrabajadorController::class, 'activarTrabajador']);
+    Route::delete('desactivarTrabajador/{idTrabajador}', [TrabajadorController::class, 'desactivarTrabajador']);
+});
+
+Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
+    Route::post('instalaciones', [InstalacionController::class, 'registrarInstalacion']);
+    Route::get('instalaciones', [InstalacionController::class, 'planoInstalaciones']);
+    Route::post('instalaciones/consultar-capacidad', [InstalacionController::class, 'consultarCapacidad']);
+    Route::post('instalaciones/comprobar-compatibilidad', [InstalacionController::class, 'comprobarCompatibilidad']);
 });
