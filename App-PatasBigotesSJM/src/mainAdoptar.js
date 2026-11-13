@@ -94,9 +94,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
-function abrirFichaAnimal(animal) {
+let animalEnEdicion = null; // Esta forma de controlarlo lo he reciclado del proyecto de Life OS
+
+async function abrirFichaAnimal(animal) {
   const modal = document.querySelector("#modalFichaAnimal");
   if (!modal) return;
+
+  document.querySelector("#vistaLecturaFicha").style.display = "block";
+  document.querySelector("#formEditarAnimal").style.display = "none";
 
   document.querySelector("#fichaNombre").textContent =
     animal.nombre || "No especificado";
@@ -113,9 +118,143 @@ function abrirFichaAnimal(animal) {
     animal.motivo_entrada || "Sin especificar";
   document.querySelector("#fichaPersonalidad").textContent =
     animal.personalidad || "Sin especificar";
+  // document.querySelector("#fichaFoto") = animal.imagenSrc || "Sin especificar";
+  // fotografia: urlFotografia;
+
+  const contenedorBotonEditar = document.querySelector(
+    "#contenedorBotonEditar",
+  );
+  contenedorBotonEditar.innerHTML = "";
+
+  try {
+    const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
+
+    if (datosSesion && datosSesion.token) {
+      const datosUser =
+        await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
+
+      if (
+        datosUser &&
+        (datosUser.rol === "administrador" ||
+          datosUser.rol === "personal" ||
+          datosUser.rol === "veterinario" ||
+          datosUser.rol === "admin")
+      ) {
+        const btnEditar = document.createElement("button");
+        btnEditar.type = "button";
+        btnEditar.className = "botonEnviarFormulario";
+        btnEditar.textContent = "Editar Ficha";
+
+        btnEditar.addEventListener("click", () => {
+          iniciarEdicionAnimal(animal);
+        });
+
+        contenedorBotonEditar.appendChild(btnEditar);
+      }
+    }
+  } catch (error) {
+    console.error("No se pudo verificar el rol del usuario:", error);
+  }
 
   modal.showModal();
 }
+// Esta parte es para modificar la ficha, no solo para poder verla, usa de base la anterior
+// pero está ampliada
+
+function iniciarEdicionAnimal(animal) {
+  animalEnEdicion = animal;
+  document.querySelector("#vistaLecturaFicha").style.display = "none";
+  document.querySelector("#formEditarAnimal").style.display = "flex";
+
+  document.querySelector("#nombreAnimalEdit").value = animal.nombre || "";
+  document.querySelector("#pesoAnimalEdit").value = animal.peso || "";
+  document.querySelector("#estadoAnimalEdit").value =
+    animal.estado_actual || "disponible";
+  document.querySelector("#personalidadAnimalEdit").value =
+    animal.personalidad || "";
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "btnCancelarEdicionAnimal") {
+    document.querySelector("#formEditarAnimal").style.display = "none";
+    document.querySelector("#vistaLecturaFicha").style.display = "block";
+  }
+});
+
+document.addEventListener("submit", async (e) => {
+  if (e.target && e.target.id === "formEditarAnimal") {
+    e.preventDefault();
+    const errorP = document.querySelector("#mensajeErrorEdicionAnimal");
+    errorP.style.display = "none";
+
+    const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
+    if (!datosSesion || !datosSesion.token) return;
+
+    let urlFotografia = animalEnEdicion.fotografia;
+    const inputFoto = document.querySelector("#fotoAnimalEdit");
+
+    if (inputFoto.files && inputFoto.files.length > 0) {
+      const formDataFoto = new FormData();
+      formDataFoto.append("image", inputFoto.files[0]);
+
+      try {
+        const respFoto = await fetch("http://127.0.0.1:8000/api/subirImagen", {
+          method: "POST",
+          body: formDataFoto,
+        });
+        const resJson = await respFoto.json();
+        if (!respFoto.ok)
+          throw new Error(resJson.error || "Error al subir la imagen");
+        urlFotografia = resJson.url;
+      } catch (err) {
+        console.error(err);
+        errorP.textContent = "Error al subir la nueva imagen.";
+        errorP.style.display = "block";
+        return;
+      }
+    }
+
+    const datosActualizados = {
+      nombre: document.querySelector("#nombreAnimalEdit").value.trim(),
+      especie: animalEnEdicion.especie,
+      raza: animalEnEdicion.raza,
+      edad: animalEnEdicion.edad,
+      sexo: animalEnEdicion.sexo,
+      tamano: animalEnEdicion.tamano,
+      peso: Number(document.querySelector("#pesoAnimalEdit").value),
+      estado_actual: document.querySelector("#estadoAnimalEdit").value,
+      personalidad: document
+        .querySelector("#personalidadAnimalEdit")
+        .value.trim(),
+      motivo_entrada: animalEnEdicion.motivo_entrada,
+      fotografia: urlFotografia,
+    };
+
+    try {
+      const respuesta = await fetch(
+        `http://127.0.0.1:8000/api/animales/${animalEnEdicion.id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${datosSesion.token}`,
+          },
+          body: JSON.stringify(datosActualizados),
+        },
+      );
+
+      if (!respuesta.ok) throw new Error("Error en el servidor al actualizar");
+
+      alert("¡Ficha actualizada con éxito!");
+      document.querySelector("#modalFichaAnimal").close();
+      location.reload();
+    } catch (err) {
+      console.error(err);
+      errorP.textContent = "No se pudieron guardar los cambios.";
+      errorP.style.display = "block";
+    }
+  }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
   const btnCerrar = document.querySelector("#btnCerrarModalFicha");

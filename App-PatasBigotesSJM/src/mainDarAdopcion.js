@@ -25,7 +25,7 @@ if (formDarAdopcion) {
         const fechaEntrada = formData.get("fechaEntrada");
         const motivoEntrada = formData.get("motivoAdopcion")?.trim();
 
-        // Validación de campos obligatorios requeridos por la HU-01
+        // Validación de campos obligatorios requeridos
         if (!nombre || !especie || !sexo || !edad || !fechaEntrada || !motivoEntrada) {
             mostrarUI.pintarErrorModal(mensajeError, "Por favor, completa todos los campos obligatorios (*).");
             return;
@@ -33,11 +33,37 @@ if (formDarAdopcion) {
 
         mostrarUI.pintarCargando();
 
-        // Construcción del objeto para enviar al backend en Laravel
+        // Sube la imagen a cloudinary si se pone una al dar de alta los animales
+        let urlFotografia = null;
+        const inputFoto = document.querySelector("#fotosAnimal");
+
+        if (inputFoto && inputFoto.files && inputFoto.files.length > 0) {
+            const formDataFoto = new FormData();
+            formDataFoto.append("image", inputFoto.files[0]);
+
+            try {
+                const respuestaFoto = await fetch("http://127.0.0.1:8000/api/subirImagen", {
+                    method: "POST",
+                    body: formDataFoto
+                });
+
+                const resultadoFoto = await respuestaFoto.json();
+                if (!respuestaFoto.ok) {
+                    throw new Error(resultadoFoto.error || "Error al subir la imagen a Cloudinary.");
+                }
+                urlFotografia = resultadoFoto.url;
+            } catch (error) {
+                console.error("Error subiendo la imagen:", error);
+                mostrarUI.pintarErrorModal(mensajeError, "Error al subir la imagen. Inténtalo de nuevo.");
+                return;
+            }
+        }
+
+        // Construcción del objeto para enviar al backend
         const objetoAnimal = {
             nombre: nombre,
             especie: especie,
-            raza: formData.get("razaAnimal")?.trim() || "Mestizo",
+            raza: formData.get("razaAnimal")?.toLowerCase().trim() || "mestizo",
             edad: Number(edad),
             sexo: sexo,
             tamano: formData.get("tamanoAnimal") || "mediano",
@@ -47,7 +73,8 @@ if (formDarAdopcion) {
             estadoActual: formData.get("estadoAnimal") || "disponible",
             fecha_entrada: fechaEntrada,
             personalidad: formData.get("personalidadAnimal")?.trim(),
-            motivo_entrada: motivoEntrada
+            motivo_entrada: motivoEntrada,
+            fotografia: urlFotografia
         };
 
         try {
@@ -67,7 +94,7 @@ if (formDarAdopcion) {
             }
 
             const resultado = await respuesta.json();
-            console.log("Animal registrado en BD:", resultado);
+            // console.log("Animal registrado en BD:", resultado);
 
             formDarAdopcion.reset();
             alert("¡Animal dado de alta correctamente!");

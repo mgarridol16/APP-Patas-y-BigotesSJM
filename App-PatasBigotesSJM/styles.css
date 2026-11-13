@@ -790,7 +790,7 @@ main {
   border: none;
   border-bottom: 1px solid var(--color-suave);
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 23 / 9;
   position: relative;
   overflow: hidden;
   margin-bottom: 0;
