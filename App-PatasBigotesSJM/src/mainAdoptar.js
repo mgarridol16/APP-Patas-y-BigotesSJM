@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     // Petición GET al controlador de Laravel para obtener los animales reales de la BD
-    const respuesta = await fetch("http://127.0.0.1:8000/api/animales/", {
+    const respuesta = await fetch("http://127.0.0.1:8001/api/animales/", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

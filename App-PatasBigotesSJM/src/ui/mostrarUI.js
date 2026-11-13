@@ -64,12 +64,22 @@ export const cambiarMenuAUserLogout = () => {
 
 export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
-    if (!liPanelAdmin) return;
+    const liPersonal = document.querySelector("#li-personal");
 
-    if (rol === "admin") {
-        liPanelAdmin.classList.remove("oculto");
-    } else {
-        liPanelAdmin.classList.add("oculto");
+    if (liPanelAdmin) {
+        if (rol === "admin") {
+            liPanelAdmin.classList.remove("oculto");
+        } else {
+            liPanelAdmin.classList.add("oculto");
+        }
+    }
+
+    if (liPersonal) {
+        if (rol === "admin" || rol === "veterinario" || rol === "personal") {
+            liPersonal.classList.remove("oculto");
+        } else {
+            liPersonal.classList.add("oculto");
+        }
     }
 };
 
@@ -158,6 +168,94 @@ export const pintarTablaUsers = (users) => {
 
         celda.append(btnEditar, btnAccion);
         fila.append(celda);
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
+};
+
+export const pintarTablaTrabajadores = (trabajadores, puedeEditar) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Personal de la empresa";
+    contenedorPrincipal.append(h2);
+
+    if (puedeEditar) {
+        const btnCrear = document.createElement("button");
+        btnCrear.className = "btnCrearTrabajador";
+        btnCrear.textContent = "Añadir trabajador";
+        contenedorPrincipal.append(btnCrear);
+    }
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+    const cabeceras = ["ID", "Nombre", "Email", "Teléfono", "Puesto", "Especialidad", "Disponibilidad", "Estado"];
+
+    if (puedeEditar) {
+        cabeceras.push("Acciones");
+    }
+
+    cabeceras.forEach((texto) => {
+        const th = document.createElement("th");
+        th.textContent = texto;
+        filaCab.append(th);
+    });
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    trabajadores.forEach((trabajador) => {
+        const fila = document.createElement("tr");
+
+        if (trabajador.estado === "inactivo") {
+            fila.className = "filaInactiva";
+        }
+
+        let email = "sin email";
+        if (trabajador.user) {
+            email = trabajador.user.email;
+        }
+
+        let especialidad = "—";
+        if (trabajador.especialidad) {
+            especialidad = trabajador.especialidad;
+        }
+
+        [trabajador.id, trabajador.nombre, email, trabajador.tlf, trabajador.puesto, especialidad, trabajador.disponibilidad, trabajador.estado].forEach((valor) => {
+            const td = document.createElement("td");
+            td.textContent = valor;
+            fila.append(td);
+        });
+
+        if (puedeEditar) {
+            const celda = document.createElement("td");
+
+            const btnEditar = document.createElement("button");
+            btnEditar.className = "btnTrabajadorEditar";
+            btnEditar.name = trabajador.id;
+            btnEditar.textContent = "Editar";
+
+            const btnAccion = document.createElement("button");
+            btnAccion.name = trabajador.id;
+
+            if (trabajador.estado === "inactivo") {
+                btnAccion.className = "btnTrabajadorActivar";
+                btnAccion.textContent = "Activar";
+            } else {
+                btnAccion.className = "btnTrabajadorDesactivar";
+                btnAccion.textContent = "Desactivar";
+            }
+
+            celda.append(btnEditar, btnAccion);
+            fila.append(celda);
+        }
+
         tbody.append(fila);
     });
 

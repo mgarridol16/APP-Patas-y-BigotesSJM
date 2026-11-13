@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Trabajador;
 use Illuminate\Support\Facades\Validator;
 
 
@@ -13,7 +14,7 @@ class AdminController extends Controller
 
     public function obtenerUsers()
     {
-        $usuarios = User::withTrashed()->get();
+        $usuarios = User::withTrashed()->whereIn('rol', ['adoptante', 'admin'])->get();
 
         if (count($usuarios) > 0) {
             return response()->json($usuarios, 200);
@@ -30,6 +31,10 @@ class AdminController extends Controller
 
         if (!$usuario) {
             return response()->json(['Error' => 'El usuario no existe'], 404);
+        }
+
+        if (Trabajador::where('user_id', $usuario->id)->exists()) {
+            return response()->json(['Error' => 'No puedes gestionar a un trabajador desde este panel. Usa el panel de personal.'], 403);
         }
 
         $reglas = [
@@ -73,6 +78,10 @@ class AdminController extends Controller
             return response()->json(['Error' => 'El usuario no existe'], 404);
         }
 
+        if (Trabajador::where('user_id', $usuario->id)->exists()) {
+            return response()->json(['Error' => 'No puedes gestionar a un trabajador desde este panel. Usa el panel de personal.'], 403);
+        }
+
         $reglas = [
             'rol' => 'required|in:adoptante,admin'
         ];
@@ -102,6 +111,10 @@ class AdminController extends Controller
             return response()->json(["Error" => "El usuario no existe"], 404);
         }
 
+        if (Trabajador::where('user_id', $usuario->id)->exists()) {
+            return response()->json(['Error' => 'No puedes gestionar a un trabajador desde este panel. Usa el panel de personal.'], 403);
+        }
+
         if ($usuario->id === auth()->id()) {
             return response()->json(["Error" => "No puedes desactivarte a ti mismo"], 400);
         }
@@ -123,6 +136,10 @@ class AdminController extends Controller
 
         if (!$usuario) {
             return response()->json(["Error" => "El usuario no existe o ya está activo"], 404);
+        }
+
+        if (Trabajador::where('user_id', $usuario->id)->exists()) {
+            return response()->json(['Error' => 'No puedes gestionar a un trabajador desde este panel. Usa el panel de personal.'], 403);
         }
 
         $usuario->restore();

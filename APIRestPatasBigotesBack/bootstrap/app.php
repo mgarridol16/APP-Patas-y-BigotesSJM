@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'adoptante' => \App\Http\Middleware\adoptante::class,
             'admin' => \App\Http\Middleware\admin::class,
             'administrador' => UsuarioAdministradorMiddleware::class,
+            'personal' => \App\Http\Middleware\personal::class,
         ]);
 
         $middleware->redirectGuestsTo(null);

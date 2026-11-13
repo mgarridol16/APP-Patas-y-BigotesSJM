@@ -46,8 +46,8 @@
                         <span>DAR EN ADOPCIÓN</span>
                     </a>
                 </li>
-                <li>
-                    <a href="#">
+                <li id="li-personal" class="oculto">
+                    <a href="#" id="btn-personal">
                         <i class="fa-solid fa-users"></i>
                         <span>PERSONAL</span>
                     </a>
@@ -135,7 +135,7 @@
 
     <dialog id="modalRegister">
         <h2>Registrar Usuario</h2>
-        <form id="formRegister" action="http://127.0.0.1:8000/api/subirImagen" method="post" enctype="multipart/form-data">
+        <form id="formRegister" action="http://127.0.0.1:8001/api/subirImagen" method="post" enctype="multipart/form-data">
             <label for="fotoPerfilInput">Foto de perfil (opcional):</label>
             <input type="file" accept="image/*" id="fotoPerfilInput" name="image">
 
@@ -197,7 +197,7 @@
 
     <dialog id="modalEditFoto">
         <h2>Editar Foto</h2>
-        <form id="formEditarFoto" action="http://127.0.0.1:8000/api/subirImagen" method="post" enctype="multipart/form-data">
+        <form id="formEditarFoto" action="http://127.0.0.1:8001/api/subirImagen" method="post" enctype="multipart/form-data">
             <label for="fotoPerfil">Cambia tu foto de perfil:</label>
             <input type="file" accept="image/*" id="editarFoto" name="image">
 
@@ -247,13 +247,104 @@
 
             <p id="mensajeErrorAdminCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
 
+        <button type="submit" class="btnEditUser">Crear</button>
+        <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalTrabajadorCreate">
+        <h2>Crear Trabajador</h2>
+        <form id="formTrabajadorCreate" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto del trabajador" id="fotoTrabajadorCreate" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoArchivoTrabajadorCreate">Foto (opcional):</label>
+            <input type="file" accept="image/*" id="fotoArchivoTrabajadorCreate" name="image">
+
+            <label for="nombreTrabajadorCreate">Nombre:</label>
+            <input type="text" id="nombreTrabajadorCreate" name="nombre" placeholder="Escribe el nombre">
+
+            <label for="emailTrabajadorCreate">Email:</label>
+            <input type="email" id="emailTrabajadorCreate" name="email" placeholder="Escribe el email">
+
+            <label for="passwordTrabajadorCreate">Contraseña:</label>
+            <input type="password" id="passwordTrabajadorCreate" name="password" placeholder="Escribe la contraseña">
+
+            <label for="tlfTrabajadorCreate">Teléfono:</label>
+            <input type="tel" id="tlfTrabajadorCreate" name="tlf" placeholder="Escribe el teléfono">
+
+            <label for="puestoTrabajadorCreate">Puesto:</label>
+            <select id="puestoTrabajadorCreate" name="puesto">
+                <option value="personal">personal</option>
+                <option value="veterinario">veterinario</option>
+            </select>
+
+            <label for="especialidadTrabajadorCreate">Especialidad (solo veterinarios):</label>
+            <input type="text" id="especialidadTrabajadorCreate" name="especialidad" placeholder="Escribe la especialidad" disabled>
+
+            <label for="disponibilidadTrabajadorCreate">Disponibilidad:</label>
+            <select id="disponibilidadTrabajadorCreate" name="disponibilidad">
+                <option value="disponible">disponible</option>
+                <option value="noDisponible">no disponible</option>
+            </select>
+
+            <label for="estadoTrabajadorCreate">Estado:</label>
+            <select id="estadoTrabajadorCreate" name="estado">
+                <option value="activo">activo</option>
+                <option value="inactivo">inactivo</option>
+            </select>
+
+            <p id="mensajeErrorTrabajadorCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
+
             <button type="submit" class="btnEditUser">Crear</button>
-            <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+            <button type="button" id="btnCancelarTrabajadorCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalTrabajadorEdit">
+        <h2>Editar Trabajador</h2>
+        <form id="formTrabajadorEdit" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto del trabajador" id="fotoTrabajadorEdit" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoArchivoTrabajadorEdit">Cambiar foto:</label>
+            <input type="file" accept="image/*" id="fotoArchivoTrabajadorEdit" name="image">
+
+            <label for="nombreTrabajadorEdit">Nombre:</label>
+            <input type="text" id="nombreTrabajadorEdit" name="nombre" placeholder="Escribe el nombre">
+
+            <label for="tlfTrabajadorEdit">Teléfono:</label>
+            <input type="tel" id="tlfTrabajadorEdit" name="tlf" placeholder="Escribe el teléfono">
+
+            <label for="puestoTrabajadorEdit">Puesto:</label>
+            <select id="puestoTrabajadorEdit" name="puesto">
+                <option value="personal">personal</option>
+                <option value="veterinario">veterinario</option>
+            </select>
+
+            <label for="especialidadTrabajadorEdit">Especialidad (solo veterinarios):</label>
+            <input type="text" id="especialidadTrabajadorEdit" name="especialidad" placeholder="Escribe la especialidad" disabled>
+
+            <label for="disponibilidadTrabajadorEdit">Disponibilidad:</label>
+            <select id="disponibilidadTrabajadorEdit" name="disponibilidad">
+                <option value="disponible">disponible</option>
+                <option value="noDisponible">no disponible</option>
+            </select>
+
+            <label for="estadoTrabajadorEdit">Estado:</label>
+            <select id="estadoTrabajadorEdit" name="estado">
+                <option value="activo">activo</option>
+                <option value="inactivo">inactivo</option>
+            </select>
+
+            <p id="mensajeErrorTrabajadorEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarTrabajadorEdit" class="btnCancelarEdit">Cancelar</button>
         </form>
     </dialog>
 
     <script type="module" src="./src/mainUsers.js"></script>
     <script type="module" src="./src/mainAdmin.js"></script>
+    <script type="module" src="./src/mainTrabajadores.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>
