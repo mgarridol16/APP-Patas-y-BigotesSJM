@@ -97,7 +97,7 @@ if (formDarAdopcion) {
             // console.log("Animal registrado en BD:", resultado);
 
             formDarAdopcion.reset();
-            alert("¡Animal dado de alta correctamente!");
+            // alert("¡Animal dado de alta correctamente!");
             window.location.href = "./adoptar.html";
 
         } catch (error) {

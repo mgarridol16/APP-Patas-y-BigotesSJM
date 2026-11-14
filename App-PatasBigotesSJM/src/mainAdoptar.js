@@ -127,15 +127,15 @@ async function abrirFichaAnimal(animal) {
 
   try {
     const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
-    console.log("1. Datos de sesión recuperados:", datosSesion);
+    // console.log("1. Datos de sesión recuperados:", datosSesion);
 
     if (datosSesion && datosSesion.token) {
       const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
-      console.log("2. Objeto completo recibido de obtenerDatosUserLogueado:", datosUser);
+      // console.log("2. Objeto completo recibido de obtenerDatosUserLogueado:", datosUser);
 
       // Verificamos si el rol viene anidado (ej: datosUser.data.rol) o directo (datosUser.rol)
       const rolUsuario = datosUser?.rol || datosUser?.data?.rol || datosUser?.role;
-      console.log("3. Rol detectado:", rolUsuario);
+      // console.log("3. Rol detectado:", rolUsuario);
 
       if (
         rolUsuario &&
@@ -143,7 +143,7 @@ async function abrirFichaAnimal(animal) {
          rolUsuario.toLowerCase() === "veterinario" ||
          rolUsuario.toLowerCase() === "admin")
       ) {
-        console.log("4. ¡Permiso concedido! Creando botón de edición...");
+        // console.log("4. ¡Permiso concedido! Creando botón de edición...");
         const btnEditar = document.createElement("button");
         btnEditar.type = "button";
         btnEditar.className = "botonEnviarFormulario";
@@ -158,10 +158,10 @@ async function abrirFichaAnimal(animal) {
 
         contenedorBotonEditar.appendChild(btnEditar);
       } else {
-        console.log("5. El usuario está logueado pero su rol no coincide con los permitidos.");
+        // console.log("5. El usuario está logueado pero su rol no coincide con los permitidos.");
       }
     } else {
-      console.log("6. No hay sesión activa o falta el token.");
+      // console.log("6. No hay sesión activa o falta el token.");
     }
   } catch (error) {
     console.error("¡Error crítico en la comprobación de permisos!:", error);
@@ -248,8 +248,8 @@ document.addEventListener("submit", async (e) => {
       fotografia: urlFotografia,
     };
 
-    console.log("Enviando actualización para el animal ID:", animalEnEdicion.id);
-    console.log("Datos enviados:", datosActualizados);
+    // console.log("Enviando actualización para el animal ID:", animalEnEdicion.id);
+    // console.log("Datos enviados:", datosActualizados);
 
     try {
       const respuesta = await fetch(
@@ -270,7 +270,7 @@ document.addEventListener("submit", async (e) => {
         throw new Error("Error en el servidor al actualizar");
       }
 
-      alert("¡Ficha actualizada con éxito!");
+      // alert("¡Ficha actualizada con éxito!");
       document.querySelector("#modalFichaAnimal").close();
       location.reload();
     } catch (err) {
