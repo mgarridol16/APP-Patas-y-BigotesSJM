@@ -34,7 +34,7 @@ export const registrarUser = async (datos, urlFoto = null) => {
       objetoParaEnviar.foto_perfil = urlFoto;
     }
 
-    const respuesta = await fetch("http://127.0.0.1:8001/api/registerUser/", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/registerUser/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -95,7 +95,7 @@ export const loguinUser = async (datos) => {
 
     console.log(JSON.stringify(objetoParaEnviar));
 
-    const respuesta = await fetch("http://127.0.0.1:8001/api/loginUser/", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/loginUser/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -107,9 +107,9 @@ export const loguinUser = async (datos) => {
       throw new Error(`Error HTTP: ${respuesta.status}`);
     }
 
-    console.log(respuesta);
+    // console.log(respuesta);
     const creado = await respuesta.json();
-    console.log("Respuesta servidor:", creado);
+    // console.log("Respuesta servidor:", creado);
 
     const userRecibido = {
       idUser: creado.data.id,
@@ -135,7 +135,7 @@ export const logout = async (datosGuardados) => {
   }
 
   try {
-    const respuesta = await fetch("http://127.0.0.1:8001/api/logout/", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/logout/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -179,7 +179,7 @@ export const obtenerDatosUserLogueado = async (userToken) => {
     }
 
     try {
-    const url = `http://127.0.0.1:8001/api/obtenerUser/${userID}`;
+    const url = `http://127.0.0.1:8000/api/obtenerUser/${userID}`;
     const respuesta = await fetch(url, {
       method: "GET",
       headers: {
@@ -193,7 +193,7 @@ export const obtenerDatosUserLogueado = async (userToken) => {
     }
 
     const userObtenido = await respuesta.json();
-    console.log("Respuesta servidor:", userObtenido);
+    // console.log("Respuesta servidor:", userObtenido);
 
     const userRecibido = {
       idUser: userObtenido.id,
@@ -248,9 +248,9 @@ export const editUser = async (datos, userToken) => {
           email: email || null
         };
 
-        console.log(JSON.stringify(objetoParaEnviar));
+        // console.log(JSON.stringify(objetoParaEnviar));
 
-        const url = `http://127.0.0.1:8001/api/editUser/${idUser}`;
+        const url = `http://127.0.0.1:8000/api/editUser/${idUser}`;
         const respuesta = await fetch(url, {
           method: "PATCH",
           headers: {
@@ -289,7 +289,7 @@ export const cambiarFotoPerfil = async (urlFoto, userToken) => {
           return false;
         }
 
-        const url = `http://127.0.0.1:8001/api/editUser/${idUser}`;
+        const url = `http://127.0.0.1:8000/api/editUser/${idUser}`;
         const respuesta = await fetch(url, {
           method: "PATCH",
           headers: {
@@ -329,7 +329,7 @@ export const cambiarContraseña = async (userToken, datosUser) => {
           }
 
 
-          const url = `http://127.0.0.1:8001/api/resetPassword/${idUser}`;
+          const url = `http://127.0.0.1:8000/api/resetPassword/${idUser}`;
           const respuesta = await fetch(url, {
             method: "POST",
             headers: {

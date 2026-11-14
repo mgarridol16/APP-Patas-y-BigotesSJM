@@ -68,8 +68,25 @@ class AnimalController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $animal = Animal::find($id);
+
+        if (!$animal) {
+            return response()->json([
+                "success" => false,
+                "message" => "Animal no encontrado"
+            ], 404);
+        }
+
+        // Actualiza el registro con todos los datos validados del request
+        $animal->update($request->all());
+
+        return response()->json([
+            "success" => true,
+            "message" => "Ficha del animal actualizada correctamente",
+            "data" => $animal
+        ], 200);
     }
+
 
     /**
      * Remove the specified resource from storage.

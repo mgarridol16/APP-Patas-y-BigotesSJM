@@ -21,6 +21,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('obtenerUser/{id}', [controllerUser::class, 'obtenerUser']);
     Route::post('/resetPassword/{idUser}', [AuthController::class, 'resetPassword'])->whereNumber('idUser');
     Route::post('/animales', [AnimalController::class, 'store']);
+    Route::put('/animales/{id}', [AnimalController::class, 'update']);
 });
 
 Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function () {

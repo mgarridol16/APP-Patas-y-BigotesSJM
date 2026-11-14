@@ -1,3 +1,4 @@
+import * as gestorLoginRegi from "./services/gestorLoginRegi";
 document.addEventListener("DOMContentLoaded", async () => {
   const rejillaAnimales = document.getElementById("rejillaAnimales");
 
@@ -5,7 +6,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     // Petición GET al controlador de Laravel para obtener los animales reales de la BD
-    const respuesta = await fetch("http://127.0.0.1:8001/api/animales/", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/animales/", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -79,7 +80,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             <span class="nombreAnimal">${animal.nombre}</span>
             <div class="badgeSexo ${claseSexo}">${textoSexo}</div>
             <button class="botonFicha" data-id="${animal.id}">
-                Ficha
+                <i class="fas fa-notes-medical"></i>Ficha
             </button>
         </div>
       `;
@@ -94,9 +95,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 });
 
-function abrirFichaAnimal(animal) {
+let animalEnEdicion = null; // Esta forma de controlarlo lo he reciclado del proyecto de Life OS
+
+async function abrirFichaAnimal(animal) {
   const modal = document.querySelector("#modalFichaAnimal");
   if (!modal) return;
+
+  document.querySelector("#vistaLecturaFicha").style.display = "block";
+  document.querySelector("#formEditarAnimal").style.display = "none";
 
   document.querySelector("#fichaNombre").textContent =
     animal.nombre || "No especificado";
@@ -111,9 +117,169 @@ function abrirFichaAnimal(animal) {
     animal.fecha_entrada || "-";
   document.querySelector("#fichaMotivo").textContent =
     animal.motivo_entrada || "Sin especificar";
+  document.querySelector("#fichaPersonalidad").textContent =
+    animal.personalidad || "Sin especificar";
+  // document.querySelector("#fichaFoto") = animal.imagenSrc || "Sin especificar";
+  // fotografia: urlFotografia;
+
+  const contenedorBotonEditar = document.querySelector("#contenedorBotonEditar");
+  contenedorBotonEditar.innerHTML = "";
+
+  try {
+    const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
+    // console.log("1. Datos de sesión recuperados:", datosSesion);
+
+    if (datosSesion && datosSesion.token) {
+      const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
+      // console.log("2. Objeto completo recibido de obtenerDatosUserLogueado:", datosUser);
+
+      // Verificamos si el rol viene anidado (ej: datosUser.data.rol) o directo (datosUser.rol)
+      const rolUsuario = datosUser?.rol || datosUser?.data?.rol || datosUser?.role;
+      // console.log("3. Rol detectado:", rolUsuario);
+
+      if (
+        rolUsuario &&
+        (rolUsuario.toLowerCase() === "personal" ||
+         rolUsuario.toLowerCase() === "veterinario" ||
+         rolUsuario.toLowerCase() === "admin")
+      ) {
+        // console.log("4. ¡Permiso concedido! Creando botón de edición...");
+        const btnEditar = document.createElement("button");
+        btnEditar.type = "button";
+        btnEditar.className = "botonEnviarFormulario";
+        btnEditar.textContent = "Editar Ficha";
+
+        btnEditar.style.width = "100%";
+        btnEditar.style.marginTop = "10px";
+
+        btnEditar.addEventListener("click", () => {
+          iniciarEdicionAnimal(animal);
+        });
+
+        contenedorBotonEditar.appendChild(btnEditar);
+      } else {
+        // console.log("5. El usuario está logueado pero su rol no coincide con los permitidos.");
+      }
+    } else {
+      // console.log("6. No hay sesión activa o falta el token.");
+    }
+  } catch (error) {
+    console.error("¡Error crítico en la comprobación de permisos!:", error);
+  }
 
   modal.showModal();
 }
+// Esta parte es para modificar la ficha, no solo para poder verla, usa de base la anterior
+// pero está ampliada
+
+function iniciarEdicionAnimal(animal) {
+  animalEnEdicion = animal;
+  document.querySelector("#vistaLecturaFicha").style.display = "none";
+  const formEdicion = document.querySelector("#formEditarAnimal");
+  formEdicion.style.display = "block";
+
+  document.querySelector("#nombreAnimalEdit").value = animal.nombre || "";
+  document.querySelector("#pesoAnimalEdit").value = animal.peso || "";
+  document.querySelector("#estadoAnimalEdit").value =
+    animal.estado_actual || "disponible";
+  document.querySelector("#personalidadAnimalEdit").value =
+    animal.personalidad || "";
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target && e.target.id === "btnCancelarEdicionAnimal") {
+    document.querySelector("#formEditarAnimal").style.display = "none";
+    document.querySelector("#vistaLecturaFicha").style.display = "block";
+  }
+});
+
+document.addEventListener("submit", async (e) => {
+  if (e.target && e.target.id === "formEditarAnimal") {
+    e.preventDefault();
+    const errorP = document.querySelector("#mensajeErrorEdicionAnimal");
+    errorP.style.display = "none";
+
+    const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
+    if (!datosSesion || !datosSesion.token) return;
+
+    if (!animalEnEdicion || !animalEnEdicion.id) {
+      console.error("Error: No hay un animal cargado en edición o falta el ID.");
+      errorP.textContent = "Error interno: No se identifica al animal a editar.";
+      errorP.style.display = "block";
+      return;
+    }
+
+    let urlFotografia = animalEnEdicion.fotografia;
+    const inputFoto = document.querySelector("#fotoAnimalEdit");
+
+    if (inputFoto.files && inputFoto.files.length > 0) {
+      const formDataFoto = new FormData();
+      formDataFoto.append("image", inputFoto.files[0]);
+
+      try {
+        const respFoto = await fetch("http://127.0.0.1:8000/api/subirImagen", {
+          method: "POST",
+          body: formDataFoto,
+        });
+        const resJson = await respFoto.json();
+        if (!respFoto.ok)
+          throw new Error(resJson.error || "Error al subir la imagen");
+        urlFotografia = resJson.url;
+      } catch (err) {
+        console.error(err);
+        errorP.textContent = "Error al subir la nueva imagen.";
+        errorP.style.display = "block";
+        return;
+      }
+    }
+
+    // Datos actualizados que enviaremos a Laravel
+    const datosActualizados = {
+      nombre: document.querySelector("#nombreAnimalEdit").value.trim(),
+      especie: animalEnEdicion.especie,
+      raza: animalEnEdicion.raza,
+      edad: animalEnEdicion.edad,
+      sexo: animalEnEdicion.sexo,
+      tamano: animalEnEdicion.tamano,
+      peso: Number(document.querySelector("#pesoAnimalEdit").value),
+      estado_actual: document.querySelector("#estadoAnimalEdit").value,
+      personalidad: document.querySelector("#personalidadAnimalEdit").value.trim(),
+      motivo_entrada: animalEnEdicion.motivo_entrada,
+      fotografia: urlFotografia,
+    };
+
+    // console.log("Enviando actualización para el animal ID:", animalEnEdicion.id);
+    // console.log("Datos enviados:", datosActualizados);
+
+    try {
+      const respuesta = await fetch(
+        `http://127.0.0.1:8000/api/animales/${animalEnEdicion.id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${datosSesion.token}`,
+          },
+          body: JSON.stringify(datosActualizados),
+        },
+      );
+
+      if (!respuesta.ok) {
+        const errorData = await respuesta.json();
+        console.error("Error de validación del servidor en PUT:", errorData);
+        throw new Error("Error en el servidor al actualizar");
+      }
+
+      // alert("¡Ficha actualizada con éxito!");
+      document.querySelector("#modalFichaAnimal").close();
+      location.reload();
+    } catch (err) {
+      console.error(err);
+      errorP.textContent = "No se pudieron guardar los cambios.";
+      errorP.style.display = "block";
+    }
+  }
+});
 
 document.addEventListener("DOMContentLoaded", () => {
   const btnCerrar = document.querySelector("#btnCerrarModalFicha");

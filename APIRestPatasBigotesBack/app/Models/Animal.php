@@ -18,8 +18,9 @@ class Animal extends Model
         'tamano',
         'peso',
         'fecha_entrada',
+        'estado_actual', 
+        'personalidad',
         'motivo_entrada',
-        'estado_actual',
-        'fotografia'
+        'fotografia',
     ];
 }

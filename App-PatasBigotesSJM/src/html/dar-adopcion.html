@@ -7,9 +7,7 @@
     <link rel="stylesheet" href="../../styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-        rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../src/assets/logo.svg">
     <link href="../../src/assets/fontawesome-free-7.3.1-web/css/fontawesome.css" rel="stylesheet" />
     <link href="../../src/assets/fontawesome-free-7.3.1-web/css/solid.css" rel="stylesheet" />
     <title>App Patas y Bigotes - Dar en adopción</title>
@@ -47,13 +45,13 @@
                     </a>
                 </li>
                 <li>
-                    <a href="">
+                    <a href="" class="oculto">
                         <i class="fa-solid fa-users"></i>
                         <span>PERSONAL</span>
                     </a>
                 </li>
                 <li>
-                    <a href="">
+                    <a href="" class="oculto">
                         <i class="fa-solid fa-building"></i>
                         <span>INSTALACIONES</span>
                     </a>
@@ -63,11 +61,11 @@
 
         <div class="auth-buttons" id="botones-invitado">
             <a class="btn-login" id="btn-login">Login</a>
-            <a class="btn-register" id="btn-register">Register</a>
+            <a class="btn-register" id="btn-register">Sign Up</a>
         </div>
 
         <div class="btn-iconos oculto" id="botones-logueado">
-            <button class="btn-logout">
+            <button class="btn-logout" id="btn-editUser">
                 <i class="fa-regular fa-circle-user"></i>
             </button>
             <button class="btn-logout" id="btn-logout">
@@ -120,8 +118,8 @@
                         </div>
                         <div class="campoForm">
                             <label for="edadAnimal">Edad aproximada</label>
-                            <input type="number" name="edadAnimal" id="edadAnimal" min="0" max="30"
-                                placeholder="En años o meses" required>
+                            <input type="number" name="edadAnimal" id="edadAnimal" min="0" max="30" step="0.1"
+                                placeholder="En años" required>
                         </div>
                         <div class="campoForm">
                             <label for="sexoAnimal">Sexo</label>
@@ -140,9 +138,9 @@
                         <div class="campoForm">
                             <label for="tamanoAnimal">Tamaño</label>
                             <select name="tamanoAnimal" id="tamanoAnimal">
-                                <option value="" disabled selected>-- Seleccionar --</option>
+                                <!-- <option value="" disabled selected>-- Seleccionar --</option> -->
                                 <option value="pequeno">Pequeño (menos de 10kg)</option>
-                                <option value="mediano">Mediano (10kg - 25kg)</option>
+                                <option value="mediano" selected>Mediano (10kg - 25kg)</option>
                                 <option value="grande">Grande (más de 25kg)</option>
                             </select>
                         </div>
@@ -184,8 +182,8 @@
                     </div>
 
                     <div class="campoForm">
-                        <label for="personalidadAnimal">Personalidad / Comportamiento*</label>
-                        <textarea id="personalidadAnimal" name="personalidadAnimal" rows="3" required
+                        <label for="personalidadAnimal">Personalidad / Comportamiento</label>
+                        <textarea id="personalidadAnimal" name="personalidadAnimal" rows="3"
                             placeholder="¿Cómo es con otros animales, niños, personas desconocidas? ¿Es activo o tranquilo?"></textarea>
                     </div>
 
@@ -208,7 +206,11 @@
 
     <dialog id="modalRegister">
         <h2>Registrar Usuario</h2>
-        <form id="formRegister">
+        <form id="formRegister" action="http://127.0.0.1:8000/api/subirImagen" method="post"
+            enctype="multipart/form-data">
+            <label for="fotoPerfilInput">Foto de perfil (opcional):</label>
+            <input type="file" accept="image/*" id="fotoPerfilInput" name="image">
+
             <label for="name">Nombre:</label>
             <input type="text" id="name" name="name" placeholder="Escribe tu nombre" required>
 
@@ -241,12 +243,95 @@
             <button type="button" id="btnCancelarLogin" class="btnCancelarLogin">Cancelar</button>
         </form>
     </dialog>
-    
+
+    <dialog id="modalEditUser">
+        <h2>Editar Usuario</h2>
+        <form id="formEditar" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto de perfil usuario" id="fotoPerfilForm" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoPerfil">Cambia tu foto de perfil:</label>
+            <input type="button" id="editFoto" name="editFoto" value="Cambia tu foto de perfil">
+
+            <label for="nameEdit">Nombre:</label>
+            <input type="text" id="nameEdit" name="nameEdit" placeholder="Escribe tu nombre">
+
+            <label for="emailEdit">Email:</label>
+            <input type="email" id="emailEdit" name="emailEdit" placeholder="Escribe tu email">
+
+            <label for="password">Cambiar contraseña (Se te enviara una por email unica):</label>
+            <input type="button" id="btn-passwordNew" name="btn-passwordNew" value="Cambiar contraseña" required>
+
+            <p id="mensajeErrorEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Editar Usuario</button>
+            <button type="button" id="btnCancelarEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalEditFoto">
+        <h2>Editar Foto</h2>
+        <form id="formEditarFoto" action="http://127.0.0.1:8000/api/subirImagen" method="post"
+            enctype="multipart/form-data">
+            <label for="fotoPerfil">Cambia tu foto de perfil:</label>
+            <input type="file" accept="image/*" id="editarFoto" name="image">
+
+            <p id="mensajeErrorEditFoto" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditFoto">Editar Foto</button>
+            <button type="button" id="btnCancelarFoto" class="btnCancelarFoto">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalAdminEdit">
+        <h2>Editar Usuario</h2>
+        <form id="formAdminEdit">
+            <label for="nameAdminEdit">Nombre:</label>
+            <input type="text" id="nameAdminEdit" name="name" placeholder="Escribe el nombre">
+
+            <label for="rolAdminEdit">Rol:</label>
+            <select id="rolAdminEdit" name="rol">
+                <option value="adoptante">adoptante</option>
+                <option value="admin">admin</option>
+            </select>
+
+            <p id="mensajeErrorAdminEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarAdminEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalAdminCreate">
+        <h2>Crear Usuario</h2>
+        <form id="formAdminCreate">
+            <label for="nameAdminCreate">Nombre:</label>
+            <input type="text" id="nameAdminCreate" name="name" placeholder="Escribe el nombre">
+
+            <label for="emailAdminCreate">Email:</label>
+            <input type="email" id="emailAdminCreate" name="email" placeholder="Escribe el email">
+
+            <label for="passwordAdminCreate">Contraseña:</label>
+            <input type="password" id="passwordAdminCreate" name="password" placeholder="Escribe la contraseña">
+
+            <label for="rolAdminCreate">Rol:</label>
+            <select id="rolAdminCreate" name="rol">
+                <option value="adoptante">adoptante</option>
+                <option value="admin">admin</option>
+            </select>
+
+            <p id="mensajeErrorAdminCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Crear</button>
+            <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
     <script type="module" src="../../src/mainDarAdopcion.js"></script>
     <script type="module" src="../../src/mainUsers.js"></script>
     <script type="module" src="../../src/mainRegister.js"></script>
     <script type="module" src="../../src/mainLogin.js"></script>
     <script type="module" src="../../src/mainLogout.js"></script>
+    <script type="module" src="../../src/mainEditUser.js"></script>
 </body>
 
 </html>
