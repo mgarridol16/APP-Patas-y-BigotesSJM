@@ -29,21 +29,21 @@ class TrabajadorController extends Controller
             'password'       => 'required|min:6',
             'tlf'            => 'required|string|min:9|max:15|regex:/^[0-9]+$/',
             'puesto'         => 'required|in:personal,veterinario',
-            'especialidad'   => 'nullable|string|max:255|required_if:puesto,veterinario',
-            'disponibilidad' => 'required|in:disponible,noDisponible',
+            'especialidad'   => 'nullable|string|max:255',
+            'disponibilidad' => 'required|in:disponible,noDisponible,vacaciones,baja',
             'estado'         => 'required|in:activo,inactivo',
             'foto_perfil'    => 'nullable|string|max:2048'
         ];
 
         $messages = [
             'required'            => 'El campo :attribute es obligatorio.',
-            'required_if'         => 'El campo :attribute es obligatorio cuando el puesto es veterinario.',
+
             'unique'              => 'El :attribute ya está registrado en la base de datos.',
             'email'               => 'El campo :attribute debe ser un correo electrónico válido.',
             'max'                 => 'El campo :attribute no debe exceder el tamaño máximo permitido.',
             'min'                 => 'El campo :attribute no debe ser menor del tamaño permitido.',
             'puesto.in'           => 'El campo :attribute solo puede ser personal o veterinario',
-            'disponibilidad.in'   => 'El campo :attribute solo puede ser disponible o noDisponible',
+            'disponibilidad.in'   => 'El campo :attribute solo puede ser disponible, noDisponible, vacaciones o baja',
             'estado.in'           => 'El campo :attribute solo puede ser activo o inactivo',
             'nombre.regex'        => 'El campo :attribute solo puede contener letras y espacios.',
             'tlf.regex'           => 'El campo :attribute solo puede contener números.'
@@ -113,7 +113,7 @@ class TrabajadorController extends Controller
             'tlf'            => 'sometimes|required|string|min:9|max:15|regex:/^[0-9]+$/',
             'puesto'         => 'sometimes|required|in:personal,veterinario',
             'especialidad'   => 'nullable|string|max:255',
-            'disponibilidad' => 'sometimes|required|in:disponible,noDisponible',
+            'disponibilidad' => 'sometimes|required|in:disponible,noDisponible,vacaciones,baja',
             'estado'         => 'sometimes|required|in:activo,inactivo',
             'foto_perfil'    => 'sometimes|nullable|string|max:2048'
         ];
@@ -122,7 +122,7 @@ class TrabajadorController extends Controller
             'max'               => 'El campo :attribute no debe exceder el tamaño máximo permitido.',
             'min'               => 'El campo :attribute no debe ser menor del tamaño permitido.',
             'puesto.in'         => 'El campo :attribute solo puede ser personal o veterinario',
-            'disponibilidad.in' => 'El campo :attribute solo puede ser disponible o noDisponible',
+            'disponibilidad.in' => 'El campo :attribute solo puede ser disponible, noDisponible, vacaciones o baja',
             'estado.in'         => 'El campo :attribute solo puede ser activo o inactivo',
             'nombre.regex'      => 'El campo :attribute solo puede contener letras y espacios.',
             'tlf.regex'         => 'El campo :attribute solo puede contener números.'

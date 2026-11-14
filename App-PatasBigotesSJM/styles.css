@@ -187,7 +187,8 @@ header nav ul li a:hover {
 #modalAdminEdit,
 #modalAdminCreate,
 #modalTrabajadorEdit,
-#modalTrabajadorCreate {
+#modalTrabajadorCreate,
+#modalEditarHorarios {
   border: none;
   border-radius: 8px;
   padding: 24px;
@@ -207,7 +208,8 @@ header nav ul li a:hover {
 #modalAdminEdit::backdrop,
 #modalAdminCreate::backdrop,
 #modalTrabajadorEdit::backdrop,
-#modalTrabajadorCreate::backdrop {
+#modalTrabajadorCreate::backdrop,
+#modalEditarHorarios::backdrop {
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(2px);
 }
@@ -219,7 +221,8 @@ header nav ul li a:hover {
 #modalAdminEdit h2,
 #modalAdminCreate h2,
 #modalTrabajadorEdit h2,
-#modalTrabajadorCreate h2 {
+#modalTrabajadorCreate h2,
+#modalEditarHorarios h2 {
   margin-top: 0;
   margin-bottom: 15px;
   color: #333;
@@ -234,7 +237,8 @@ header nav ul li a:hover {
 #formAdminEdit,
 #formAdminCreate,
 #formTrabajadorEdit,
-#formTrabajadorCreate {
+#formTrabajadorCreate,
+#formEditarHorarios {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -247,7 +251,8 @@ header nav ul li a:hover {
 #formAdminEdit label,
 #formAdminCreate label,
 #formTrabajadorEdit label,
-#formTrabajadorCreate label {
+#formTrabajadorCreate label,
+#formEditarHorarios label {
   font-weight: bold;
   color: #000;
   font-size: 0.9rem;
@@ -1044,6 +1049,62 @@ main {
 
 .filaInactiva {
   opacity: 0.5;
+}
+
+.celdaLibre {
+  color: #999;
+  font-style: italic;
+}
+
+.btnTurnosEditar {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 0;
+  width: auto;
+  background-color: var(--color-secundario);
+  color: var(--color-texto-botones);
+}
+
+.btnTurnosEditar:hover {
+  background-color: var(--color-principal);
+}
+
+#nombreTrabajadorHorarios {
+  text-align: center;
+  font-weight: bold;
+  margin: 0;
+}
+
+.filaDia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filaDia label {
+  width: 75px;
+}
+
+.filaDia select {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  outline: none;
+  background-color: var(--color-fondo);
+}
+
+.filaDia .chkLibre {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: normal;
 }
 
 .btnCrearUser {

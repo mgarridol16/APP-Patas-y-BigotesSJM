@@ -65,6 +65,7 @@ export const cambiarMenuAUserLogout = () => {
 export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
     const liPersonal = document.querySelector("#li-personal");
+    const liTurnos = document.querySelector("#li-turnos");
 
     if (liPanelAdmin) {
         if (rol === "admin") {
@@ -79,6 +80,14 @@ export const mostrarMenuSegunRol = (rol) => {
             liPersonal.classList.remove("oculto");
         } else {
             liPersonal.classList.add("oculto");
+        }
+    }
+
+    if (liTurnos) {
+        if (rol === "admin" || rol === "veterinario" || rol === "personal") {
+            liTurnos.classList.remove("oculto");
+        } else {
+            liTurnos.classList.add("oculto");
         }
     }
 };
@@ -253,6 +262,104 @@ export const pintarTablaTrabajadores = (trabajadores, puedeEditar) => {
             }
 
             celda.append(btnEditar, btnAccion);
+            fila.append(celda);
+        }
+
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
+};
+
+export const pintarTablaTurnos = (trabajadores, puedeEditar) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Turnos semanales";
+    contenedorPrincipal.append(h2);
+
+    const dias = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
+    const nombresDias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+
+    const thNombre = document.createElement("th");
+    thNombre.textContent = "Nombre";
+    filaCab.append(thNombre);
+
+    nombresDias.forEach((nombreDia) => {
+        const th = document.createElement("th");
+        th.textContent = nombreDia;
+        filaCab.append(th);
+    });
+
+    if (puedeEditar) {
+        const thAcciones = document.createElement("th");
+        thAcciones.textContent = "Acciones";
+        filaCab.append(thAcciones);
+    }
+
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    trabajadores.forEach((trabajador) => {
+        const fila = document.createElement("tr");
+
+        const estaEnGris = trabajador.estado !== "activo" || trabajador.disponibilidad !== "disponible";
+        if (estaEnGris) {
+            fila.className = "filaInactiva";
+        }
+
+        const tdNombre = document.createElement("td");
+        tdNombre.textContent = trabajador.nombre + " (" + trabajador.puesto + ")";
+        fila.append(tdNombre);
+
+        dias.forEach((dia) => {
+            const celda = document.createElement("td");
+
+            const turno = trabajador.turnos.find((t) => t.dia_semana === dia);
+
+            if (turno) {
+                celda.textContent = turno.horario_inicio + "-" + turno.horario_fin;
+            } else {
+                celda.textContent = "Libre";
+                celda.classList.add("celdaLibre");
+            }
+
+            fila.append(celda);
+        });
+
+        if (puedeEditar) {
+            const celda = document.createElement("td");
+
+            if (!estaEnGris) {
+                const btnEditar = document.createElement("button");
+                btnEditar.className = "btnTurnosEditar";
+                btnEditar.name = trabajador.id;
+                btnEditar.textContent = "Editar horarios";
+                celda.append(btnEditar);
+            } else {
+                let estadoTexto = "No disponible";
+
+                if (trabajador.estado === "inactivo") {
+                    estadoTexto = "Desactivado";
+                } else if (trabajador.disponibilidad === "vacaciones") {
+                    estadoTexto = "Vacaciones";
+                } else if (trabajador.disponibilidad === "baja") {
+                    estadoTexto = "Baja";
+                }
+
+                celda.textContent = estadoTexto;
+                celda.classList.add("celdaLibre");
+            }
+
             fila.append(celda);
         }
 

@@ -14,4 +14,9 @@ class Trabajador extends Model
     {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public function turnos()
+    {
+        return $this->hasMany(Turno::class, 'personal_id');
+    }
 }

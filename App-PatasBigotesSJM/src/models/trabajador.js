@@ -97,10 +97,10 @@ export class Trabajador {
 
 
     set disponibilidad(valor) {
-        const disponibilidadesValidas = ["disponible", "noDisponible"];
+        const disponibilidadesValidas = ["disponible", "noDisponible", "vacaciones", "baja"];
 
         if (!valor || !disponibilidadesValidas.includes(valor)) {
-            console.error("Error: La disponibilidad solo puede ser disponible o noDisponible.");
+            console.error("Error: La disponibilidad solo puede ser disponible, noDisponible, vacaciones o baja.");
             this.#disponibilidad = "disponible";
         } else {
             this.#disponibilidad = valor;

@@ -1,8 +1,10 @@
 import * as gestorLoginRegi from "./services/gestorLoginRegi";
 import * as gestorTrabajadores from "./services/gestorTrabajadores";
+import * as gestorTurnos from "./services/gestorTurnos";
 import * as mostrarUI from "./ui/mostrarUI";
 
 const btnPersonal = document.querySelector("#btn-personal");
+const btnTurnos = document.querySelector("#btn-turnos");
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
 
 const modalTrabajadorEdit = document.querySelector("#modalTrabajadorEdit");
@@ -20,8 +22,16 @@ const inputFotoTrabajadorCreate = document.querySelector("#fotoArchivoTrabajador
 const imgFotoTrabajadorEdit = document.querySelector("#fotoTrabajadorEdit");
 const inputFotoTrabajadorEdit = document.querySelector("#fotoArchivoTrabajadorEdit");
 
+const modalHorarios = document.querySelector("#modalEditarHorarios");
+const formHorarios = document.querySelector("#formEditarHorarios");
+const btnCancelarHorarios = document.querySelector("#btnCancelarHorarios");
+const errorHorariosP = document.querySelector("#mensajeErrorHorarios");
+const nombreTrabajadorHorarios = document.querySelector("#nombreTrabajadorHorarios");
+
 let idTrabajadorEditar = null;
+let idTrabajadorHorarios = null;
 let trabajadoresCargados = [];
+let trabajadoresTurnosCargados = [];
 let puedeEditar = false;
 
 const recargarTabla = async () => {
@@ -31,6 +41,19 @@ const recargarTabla = async () => {
   if (trabajadores) {
     trabajadoresCargados = trabajadores;
     mostrarUI.pintarTablaTrabajadores(trabajadores, puedeEditar);
+    return true;
+  }
+
+  return false;
+};
+
+const recargarTurnos = async () => {
+  const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+  const turnos = await gestorTurnos.obtenerTurnos(userToken);
+
+  if (turnos) {
+    trabajadoresTurnosCargados = turnos;
+    mostrarUI.pintarTablaTurnos(turnos, puedeEditar);
     return true;
   }
 
@@ -55,6 +78,29 @@ if (btnPersonal) {
       const h2 = document.createElement("h2");
       h2.style.color = "red";
       h2.textContent = "No se han podido cargar los trabajadores.";
+      contenedorPrincipal.append(h2);
+    }
+  });
+}
+
+if (btnTurnos) {
+  btnTurnos.addEventListener("click", async (event) => {
+    event.preventDefault();
+
+    const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+    const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(userToken);
+
+    if (datosUser && datosUser.rol === "admin") {
+      puedeEditar = true;
+    } else {
+      puedeEditar = false;
+    }
+
+    if (!(await recargarTurnos())) {
+      contenedorPrincipal.innerHTML = "";
+      const h2 = document.createElement("h2");
+      h2.style.color = "red";
+      h2.textContent = "No se han podido cargar los turnos.";
       contenedorPrincipal.append(h2);
     }
   });
@@ -121,6 +167,19 @@ if (contenedorPrincipal) {
         await recargarTabla();
       }
     }
+
+    if (elemento.classList.contains("btnTurnosEditar")) {
+      const id = Number(elemento.name);
+      const trabajador = trabajadoresTurnosCargados.find((t) => t.id === id);
+
+      if (trabajador) {
+        idTrabajadorHorarios = id;
+        nombreTrabajadorHorarios.textContent = trabajador.nombre;
+        llenarFormularioHorarios(trabajador);
+        mostrarUI.limpiarErrorModal(errorHorariosP);
+        modalHorarios.showModal();
+      }
+    }
   });
 }
 
@@ -144,6 +203,95 @@ const alternarEspecialidadSegunPuesto = (form) => {
   selectPuesto.onchange = alternar;
   alternar();
 };
+
+const DIAS_SEMANA = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
+
+const nombresDias = {
+  Lunes: "Lunes",
+  Martes: "Martes",
+  Miercoles: "Miércoles",
+  Jueves: "Jueves",
+  Viernes: "Viernes",
+  Sabado: "Sábado",
+  Domingo: "Domingo"
+};
+
+const alternarInputsDia = (dia) => {
+  const chkLibre = formHorarios.querySelector("#libre" + dia);
+  const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
+  const fin = formHorarios.querySelector("#hora" + dia + "Fin");
+
+  if (!chkLibre || !ini || !fin) {
+    return;
+  }
+
+  ini.disabled = chkLibre.checked;
+  fin.disabled = chkLibre.checked;
+
+  if (chkLibre.checked) {
+    ini.value = "";
+    fin.value = "";
+  }
+};
+
+const llenarFormularioHorarios = (trabajador) => {
+  formHorarios.reset();
+
+  DIAS_SEMANA.forEach((dia) => {
+    const turno = trabajador.turnos.find((t) => t.dia_semana === dia);
+    const chkLibre = formHorarios.querySelector("#libre" + dia);
+    const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
+    const fin = formHorarios.querySelector("#hora" + dia + "Fin");
+
+    if (!chkLibre || !ini || !fin) {
+      return;
+    }
+
+    if (turno) {
+      chkLibre.checked = false;
+      ini.value = turno.horario_inicio;
+      fin.value = turno.horario_fin;
+      ini.disabled = false;
+      fin.disabled = false;
+    } else {
+      chkLibre.checked = true;
+      ini.value = "";
+      fin.value = "";
+      ini.disabled = true;
+      fin.disabled = true;
+    }
+  });
+};
+
+DIAS_SEMANA.forEach((dia) => {
+  const chkLibre = formHorarios ? formHorarios.querySelector("#libre" + dia) : null;
+  if (chkLibre) {
+    chkLibre.addEventListener("change", () => {
+      alternarInputsDia(dia);
+    });
+  }
+});
+
+if (btnCancelarHorarios) {
+  btnCancelarHorarios.addEventListener("click", () => {
+    formHorarios.reset();
+
+    DIAS_SEMANA.forEach((dia) => {
+      const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
+      const fin = formHorarios.querySelector("#hora" + dia + "Fin");
+      if (ini) {
+        ini.disabled = false;
+      }
+      if (fin) {
+        fin.disabled = false;
+      }
+    });
+
+    idTrabajadorHorarios = null;
+    mostrarUI.limpiarErrorModal(errorHorariosP);
+    modalHorarios.close();
+  });
+}
 
 if (btnCancelarTrabajadorEdit) {
   btnCancelarTrabajadorEdit.addEventListener("click", () => {
@@ -295,5 +443,107 @@ if (formTrabajadorCreate) {
     modalTrabajadorCreate.close();
 
     await recargarTabla();
+  });
+}
+
+if (formHorarios) {
+  formHorarios.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    mostrarUI.limpiarErrorModal(errorHorariosP);
+
+    const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+    const trabajador = trabajadoresTurnosCargados.find((t) => t.id === idTrabajadorHorarios);
+
+    if (!trabajador) {
+      mostrarUI.pintarErrorModal(errorHorariosP, "No se ha encontrado el trabajador.");
+      return;
+    }
+
+    let hayError = false;
+    let mensajeError = "";
+
+    DIAS_SEMANA.forEach((dia) => {
+      const chkLibre = formHorarios.querySelector("#libre" + dia);
+
+      if (!chkLibre || chkLibre.checked) {
+        return;
+      }
+
+      const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
+      const fin = formHorarios.querySelector("#hora" + dia + "Fin");
+
+      if (!ini.value || !fin.value) {
+        if (!hayError) {
+          hayError = true;
+          mensajeError = "Indica la hora de inicio y de fin de " + nombresDias[dia] + " o márcalo como libre.";
+        }
+        return;
+      }
+
+      if (ini.value >= fin.value) {
+        if (!hayError) {
+          hayError = true;
+          mensajeError = "En " + nombresDias[dia] + " la hora de inicio debe ser anterior a la de fin.";
+        }
+      }
+    });
+
+    if (hayError) {
+      mostrarUI.pintarErrorModal(errorHorariosP, mensajeError);
+      return;
+    }
+
+    for (const dia of DIAS_SEMANA) {
+      const chkLibre = formHorarios.querySelector("#libre" + dia);
+      const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
+      const fin = formHorarios.querySelector("#hora" + dia + "Fin");
+
+      const turnoExistente = trabajador.turnos.find((t) => t.dia_semana === dia);
+
+      if (chkLibre.checked) {
+        if (turnoExistente) {
+          const eliminado = await gestorTurnos.eliminarTurno(turnoExistente.id, userToken);
+
+          if (!eliminado) {
+            mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
+            return;
+          }
+        }
+        continue;
+      }
+
+      if (!ini.value || !fin.value) {
+        continue;
+      }
+
+      if (turnoExistente) {
+        const editado = await gestorTurnos.editarTurno(
+          turnoExistente.id,
+          { dia_semana: dia, horario_inicio: ini.value, horario_fin: fin.value },
+          userToken
+        );
+
+        if (!editado) {
+          mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
+          return;
+        }
+      } else {
+        const asignado = await gestorTurnos.asignarTurno(
+          { personal_id: trabajador.id, dia_semana: dia, horario_inicio: ini.value, horario_fin: fin.value },
+          userToken
+        );
+
+        if (!asignado) {
+          mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
+          return;
+        }
+      }
+    }
+
+    formHorarios.reset();
+    idTrabajadorHorarios = null;
+    modalHorarios.close();
+
+    await recargarTurnos();
   });
 }

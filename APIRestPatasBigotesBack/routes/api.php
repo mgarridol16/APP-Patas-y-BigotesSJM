@@ -8,6 +8,7 @@ use App\Http\Controllers\CloudinaryController;
 use App\Http\Controllers\API\AnimalController;
 use App\Http\Controllers\API\AdminController;
 use App\Http\Controllers\API\TrabajadorController;
+use App\Http\Controllers\API\TurnoController;
 use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
@@ -24,6 +25,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
 Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function () {
     Route::get('obtenerTrabajadores', [TrabajadorController::class, 'obtenerTrabajadores']);
+    Route::get('obtenerTurnos', [TurnoController::class, 'obtenerTurnos']);
 });
 
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);
@@ -39,6 +41,9 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
     Route::patch('editarTrabajador/{idTrabajador}', [TrabajadorController::class, 'editarTrabajador']);
     Route::post('activarTrabajador/{idTrabajador}', [TrabajadorController::class, 'activarTrabajador']);
     Route::delete('desactivarTrabajador/{idTrabajador}', [TrabajadorController::class, 'desactivarTrabajador']);
+    Route::post('asignarTurno', [TurnoController::class, 'asignarTurno']);
+    Route::patch('editarTurno/{idTurno}', [TurnoController::class, 'editarTurno']);
+    Route::delete('eliminarTurno/{idTurno}', [TurnoController::class, 'eliminarTurno']);
 });
 
 Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
