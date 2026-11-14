@@ -7,7 +7,7 @@ export const obtenerUsuarios = async (userToken) => {
       return false;
     }
 
-    const respuesta = await fetch("http://127.0.0.1:8001/api/admin/obtenerUsers", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/admin/obtenerUsers", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -40,7 +40,7 @@ export const editarUserAdmin = async (idUser, datos, userToken) => {
       rol: datos.rol,
     };
 
-    const respuesta = await fetch(`http://127.0.0.1:8001/api/admin/editarUser/${idUser}`, {
+    const respuesta = await fetch(`http://127.0.0.1:8000/api/admin/editarUser/${idUser}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -69,7 +69,7 @@ export const activarUser = async (idUser, userToken) => {
       return false;
     }
 
-    const respuesta = await fetch(`http://127.0.0.1:8001/api/admin/darAlta/${idUser}`, {
+    const respuesta = await fetch(`http://127.0.0.1:8000/api/admin/darAlta/${idUser}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -104,7 +104,7 @@ export const crearUser = async (datos, userToken) => {
       rol: datos.rol,
     };
 
-    const respuesta = await fetch("http://127.0.0.1:8001/api/admin/crearUser", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/admin/crearUser", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -133,7 +133,7 @@ export const desactivarUser = async (idUser, userToken) => {
       return false;
     }
 
-    const respuesta = await fetch(`http://127.0.0.1:8001/api/admin/desactivarUser/${idUser}`, {
+    const respuesta = await fetch(`http://127.0.0.1:8000/api/admin/desactivarUser/${idUser}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",

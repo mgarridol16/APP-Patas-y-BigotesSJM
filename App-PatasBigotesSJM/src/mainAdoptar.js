@@ -1,3 +1,4 @@
+import * as gestorLoginRegi from "./services/gestorLoginRegi";
 document.addEventListener("DOMContentLoaded", async () => {
   const rejillaAnimales = document.getElementById("rejillaAnimales");
 
@@ -5,7 +6,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   try {
     // Petición GET al controlador de Laravel para obtener los animales reales de la BD
-    const respuesta = await fetch("http://127.0.0.1:8001/api/animales/", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/animales/", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -121,39 +122,49 @@ async function abrirFichaAnimal(animal) {
   // document.querySelector("#fichaFoto") = animal.imagenSrc || "Sin especificar";
   // fotografia: urlFotografia;
 
-  const contenedorBotonEditar = document.querySelector(
-    "#contenedorBotonEditar",
-  );
+  const contenedorBotonEditar = document.querySelector("#contenedorBotonEditar");
   contenedorBotonEditar.innerHTML = "";
 
   try {
     const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
+    console.log("1. Datos de sesión recuperados:", datosSesion);
 
     if (datosSesion && datosSesion.token) {
-      const datosUser =
-        await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
+      const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
+      console.log("2. Objeto completo recibido de obtenerDatosUserLogueado:", datosUser);
+
+      // Verificamos si el rol viene anidado (ej: datosUser.data.rol) o directo (datosUser.rol)
+      const rolUsuario = datosUser?.rol || datosUser?.data?.rol || datosUser?.role;
+      console.log("3. Rol detectado:", rolUsuario);
 
       if (
-        datosUser &&
-        (datosUser.rol === "administrador" ||
-          datosUser.rol === "personal" ||
-          datosUser.rol === "veterinario" ||
-          datosUser.rol === "admin")
+        rolUsuario &&
+        (rolUsuario.toLowerCase() === "personal" ||
+         rolUsuario.toLowerCase() === "veterinario" ||
+         rolUsuario.toLowerCase() === "admin")
       ) {
+        console.log("4. ¡Permiso concedido! Creando botón de edición...");
         const btnEditar = document.createElement("button");
         btnEditar.type = "button";
         btnEditar.className = "botonEnviarFormulario";
         btnEditar.textContent = "Editar Ficha";
+
+        btnEditar.style.width = "100%";
+        btnEditar.style.marginTop = "10px";
 
         btnEditar.addEventListener("click", () => {
           iniciarEdicionAnimal(animal);
         });
 
         contenedorBotonEditar.appendChild(btnEditar);
+      } else {
+        console.log("5. El usuario está logueado pero su rol no coincide con los permitidos.");
       }
+    } else {
+      console.log("6. No hay sesión activa o falta el token.");
     }
   } catch (error) {
-    console.error("No se pudo verificar el rol del usuario:", error);
+    console.error("¡Error crítico en la comprobación de permisos!:", error);
   }
 
   modal.showModal();
@@ -164,7 +175,8 @@ async function abrirFichaAnimal(animal) {
 function iniciarEdicionAnimal(animal) {
   animalEnEdicion = animal;
   document.querySelector("#vistaLecturaFicha").style.display = "none";
-  document.querySelector("#formEditarAnimal").style.display = "flex";
+  const formEdicion = document.querySelector("#formEditarAnimal");
+  formEdicion.style.display = "block";
 
   document.querySelector("#nombreAnimalEdit").value = animal.nombre || "";
   document.querySelector("#pesoAnimalEdit").value = animal.peso || "";
@@ -190,6 +202,13 @@ document.addEventListener("submit", async (e) => {
     const datosSesion = gestorLoginRegi.recuperarTokenYidDeStorage();
     if (!datosSesion || !datosSesion.token) return;
 
+    if (!animalEnEdicion || !animalEnEdicion.id) {
+      console.error("Error: No hay un animal cargado en edición o falta el ID.");
+      errorP.textContent = "Error interno: No se identifica al animal a editar.";
+      errorP.style.display = "block";
+      return;
+    }
+
     let urlFotografia = animalEnEdicion.fotografia;
     const inputFoto = document.querySelector("#fotoAnimalEdit");
 
@@ -214,6 +233,7 @@ document.addEventListener("submit", async (e) => {
       }
     }
 
+    // Datos actualizados que enviaremos a Laravel
     const datosActualizados = {
       nombre: document.querySelector("#nombreAnimalEdit").value.trim(),
       especie: animalEnEdicion.especie,
@@ -223,12 +243,13 @@ document.addEventListener("submit", async (e) => {
       tamano: animalEnEdicion.tamano,
       peso: Number(document.querySelector("#pesoAnimalEdit").value),
       estado_actual: document.querySelector("#estadoAnimalEdit").value,
-      personalidad: document
-        .querySelector("#personalidadAnimalEdit")
-        .value.trim(),
+      personalidad: document.querySelector("#personalidadAnimalEdit").value.trim(),
       motivo_entrada: animalEnEdicion.motivo_entrada,
       fotografia: urlFotografia,
     };
+
+    console.log("Enviando actualización para el animal ID:", animalEnEdicion.id);
+    console.log("Datos enviados:", datosActualizados);
 
     try {
       const respuesta = await fetch(
@@ -243,7 +264,11 @@ document.addEventListener("submit", async (e) => {
         },
       );
 
-      if (!respuesta.ok) throw new Error("Error en el servidor al actualizar");
+      if (!respuesta.ok) {
+        const errorData = await respuesta.json();
+        console.error("Error de validación del servidor en PUT:", errorData);
+        throw new Error("Error en el servidor al actualizar");
+      }
 
       alert("¡Ficha actualizada con éxito!");
       document.querySelector("#modalFichaAnimal").close();

@@ -78,7 +78,7 @@ if (formDarAdopcion) {
         };
 
         try {
-            const respuesta = await fetch("http://127.0.0.1:8001/api/animales/", {
+            const respuesta = await fetch("http://127.0.0.1:8000/api/animales/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('tamano')->nullable();
             $table->decimal('peso', 5, 2)->nullable();
             $table->date('fecha_entrada');
+            $table->text('personalidad')->nullable();
             $table->text('motivo_entrada');
             $table->string('estado_actual')->default('disponible');
             $table->string('fotografia')->nullable();
