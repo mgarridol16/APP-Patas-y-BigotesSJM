@@ -17,6 +17,7 @@ class Animal extends Model
         'sexo',
         'tamano',
         'peso',
+        'fecha_entrada',
         'estado_actual', 
         'personalidad',
         'motivo_entrada',
