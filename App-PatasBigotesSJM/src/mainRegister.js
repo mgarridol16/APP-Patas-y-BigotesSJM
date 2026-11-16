@@ -62,7 +62,7 @@ if (formRegister) {
 
         if (user) {
             mostrarUI.cambiarMenuAUserLogueado();
-            mostrarUI.limpiarPrincipal();
+            window.dispatchEvent(new CustomEvent("sesion:iniciada"));
         } else {
             mostrarUI.pintarError();
         }

@@ -29,13 +29,13 @@
         <nav>
             <ul>
                 <li>
-                    <a href="#">
+                    <a href="#" id="btn-home">
                         <i class="fa-solid fa-home"></i>
                         <span>HOME</span>
                     </a>
                 </li>
                 <li>
-                    <a href="#">
+                    <a href="./src/html/adoptar.html">
                         <i class="fa-solid fa-heart-circle-plus"></i>
                         <span>MATCH</span>
                     </a>
@@ -58,18 +58,22 @@
                         <span>INSTALACIONES</span>
                     </a>
                 </li>
+                <li id="li-panelAdmin" class="oculto">
+                    <a href="#" id="btn-panelAdmin">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>PANEL DE CONTROL</span>
+                    </a>
+                </li>
             </ul>
         </nav>
-
 
         <div class="auth-buttons" id="botones-invitado">
             <a class="btn-login" id="btn-login">Login</a>
             <a class="btn-register" id="btn-register">Register</a>
         </div>
 
-
         <div class="btn-iconos oculto" id="botones-logueado">
-            <button class="btn-logout">
+            <button class="btn-editUser btn-logout" id="btn-editUser">
                 <i class="fa-regular fa-circle-user"></i>
             </button>
             <button class="btn-logout" id="btn-logout">
@@ -79,12 +83,62 @@
     </header>
 
     <main id="contenedorPrincipal" class="contenedorPrincipal">
+        <section class="seccionHero">
+            <div class="contenidoHero">
+                <h1>Protectora de Animales <span class="resaltado">Patas y Bigotes</span></h1>
+                <p class="subtituloHero">
+                    Damos una segunda oportunidad a los animales que más lo necesitan.
+                    Rescatamos, rehabilitamos y encontramos hogares responsables donde reine el amor incondicional.
+                </p>
+                <div class="accionesHero">
+                    <a href="./src/html/adoptar.html" class="botonHeroPrimario">
+                        <i class="fa-solid fa-heart-circle-plus"></i> Conoce a nuestros animales
+                    </a>
+                    <a href="./src/html/dar-adopcion.html" class="botonHeroSecundario">
+                        <i class="fa-solid fa-hand-holding-heart"></i> ¿Cómo colaborar?
+                    </a>
+                </div>
+            </div>
+        </section>
 
+        <section class="seccionNosotros">
+            <h2>Nuestra Labor</h2>
+            <div class="rejillaTarjetas">
+                <div class="tarjetaCaracteristica">
+                    <i class="fa-solid fa-shield-cat"></i>
+                    <h3>Rescate y Salud</h3>
+                    <p>Brindamos atención veterinaria integral, refugio seguro y rehabilitación física y emocional a cada rescate.</p>
+                </div>
+                <div class="tarjetaCaracteristica">
+                    <i class="fa-solid fa-handshake"></i>
+                    <h3>Adopciones Seguras</h3>
+                    <p>Estudiamos cada proceso de compatibilidad para garantizar un match perfecto y duradero entre familia y mascota.</p>
+                </div>
+                <div class="tarjetaCaracteristica">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Comunidad Activa</h3>
+                    <p>Un espacio gestionado por personal, voluntarios y administradores unidos por el bienestar animal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="seccionImpacto">
+            <div class="cajaImpacto">
+                <h3>¿Quieres formar parte de nuestra familia?</h3>
+                <p>Regístrate en nuestra plataforma para gestionar tus solicitudes de adopción, hacer seguimiento o colaborar como voluntario.</p>
+                <button class="botonImpactoRegistro" onclick="document.getElementById('modalRegister').showModal()">
+                    Únete a Patas y Bigotes
+                </button>
+            </div>
+        </section>
     </main>
 
     <dialog id="modalRegister">
         <h2>Registrar Usuario</h2>
-        <form id="formRegister">
+        <form id="formRegister" action="http://127.0.0.1:8000/api/subirImagen" method="post" enctype="multipart/form-data">
+            <label for="fotoPerfilInput">Foto de perfil (opcional):</label>
+            <input type="file" accept="image/*" id="fotoPerfilInput" name="image">
+
             <label for="name">Nombre:</label>
             <input type="text" id="name" name="name" placeholder="Escribe tu nombre" required>
 
@@ -94,14 +148,12 @@
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" placeholder="Escribe tu contraseña" required>
 
-
             <p id="mensajeErrorRegister" style="color: red; font-size: 0.85rem; display: none;"></p>
 
             <button type="submit" class="btnSubmitRegister">Registrar Usuario</button>
             <button type="button" id="btnCancelarRegister" class="btnCancelarRegister">Cancelar</button>
         </form>
     </dialog>
-
 
     <dialog id="modalLogin">
         <h2>Login Usuario</h2>
@@ -112,19 +164,100 @@
             <label for="password">Password:</label>
             <input type="password" id="password" name="password" placeholder="Escribe tu contraseña" required>
 
-            <p id="mensajeErrorLogin" class="mensajeError"
-                style="color: red; font-size: 0.85rem; display: none; margin-top: 5px;"></p>
+            <p id="mensajeErrorLogin" class="mensajeError" style="color: red; font-size: 0.85rem; display: none; margin-top: 5px;"></p>
 
             <button type="submit" class="btnSubmiLogin">Iniciar sesión</button>
             <button type="button" id="btnCancelarLogin" class="btnCancelarLogin">Cancelar</button>
         </form>
     </dialog>
 
+    <dialog id="modalEditUser">
+        <h2>Editar Usuario</h2>
+        <form id="formEditar" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto de perfil usuario" id="fotoPerfilForm" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoPerfil">Cambia tu foto de perfil:</label>
+            <input type="button" id="editFoto" name="editFoto" value="cambia tu foto de perfil">
+
+            <label for="nameEdit">Nombre:</label>
+            <input type="text" id="nameEdit" name="nameEdit" placeholder="Escribe tu nombre">
+
+            <label for="emailEdit">Email:</label>
+            <input type="email" id="emailEdit" name="emailEdit" placeholder="Escribe tu email">
+
+            <label for="password">cambiar contraseña (Se te enviara una por email unica):</label>
+            <input type="button" id="btn-passwordNew" name="btn-passwordNew" value="change password" required>
+
+            <p id="mensajeErrorEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Editar Usuario</button>
+            <button type="button" id="btnCancelarEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalEditFoto">
+        <h2>Editar Foto</h2>
+        <form id="formEditarFoto" action="http://127.0.0.1:8000/api/subirImagen" method="post" enctype="multipart/form-data">
+            <label for="fotoPerfil">Cambia tu foto de perfil:</label>
+            <input type="file" accept="image/*" id="editarFoto" name="image">
+
+            <p id="mensajeErrorEditFoto" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditFoto">Editar Foto</button>
+            <button type="button" id="btnCancelarFoto" class="btnCancelarFoto">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalAdminEdit">
+        <h2>Editar Usuario</h2>
+        <form id="formAdminEdit">
+            <label for="nameAdminEdit">Nombre:</label>
+            <input type="text" id="nameAdminEdit" name="name" placeholder="Escribe el nombre">
+
+            <label for="rolAdminEdit">Rol:</label>
+            <select id="rolAdminEdit" name="rol">
+                <option value="adoptante">adoptante</option>
+                <option value="admin">admin</option>
+            </select>
+
+            <p id="mensajeErrorAdminEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarAdminEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalAdminCreate">
+        <h2>Crear Usuario</h2>
+        <form id="formAdminCreate">
+            <label for="nameAdminCreate">Nombre:</label>
+            <input type="text" id="nameAdminCreate" name="name" placeholder="Escribe el nombre">
+
+            <label for="emailAdminCreate">Email:</label>
+            <input type="email" id="emailAdminCreate" name="email" placeholder="Escribe el email">
+
+            <label for="passwordAdminCreate">Contraseña:</label>
+            <input type="password" id="passwordAdminCreate" name="password" placeholder="Escribe la contraseña">
+
+            <label for="rolAdminCreate">Rol:</label>
+            <select id="rolAdminCreate" name="rol">
+                <option value="adoptante">adoptante</option>
+                <option value="admin">admin</option>
+            </select>
+
+            <p id="mensajeErrorAdminCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Crear</button>
+            <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
 
     <script type="module" src="./src/mainUsers.js"></script>
+    <script type="module" src="./src/mainAdmin.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>
+    <script type="module" src="./src/mainEditUser.js"></script>
 </body>
 
 </html>
