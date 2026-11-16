@@ -519,24 +519,24 @@ export const actualizarFotosEnPagina = (url) => {
 };
 
 export const iniciarMenuResponsive = () => {
-    const btnHamburguesa = document.querySelector("#btn-hamburguesa");
+    const btnHamburguesa = document.querySelector("#btnHamburguesa");
     const menuNav = document.querySelector("#menuNav");
-    const menuOverlay = document.querySelector("overlayOverlay");
+    const fondoMenuMovil = document.querySelector("#fondoMenuMovil");
 
-    if (!btnHamburguesa || !menuNav || !menuOverlay) return;
+    if (!btnHamburguesa || !menuNav || !fondoMenuMovil) return;
 
     const alternarMenu = () => {
         menuNav.classList.toggle("abierto");
-        menuOverlay.classList.toggle("abierto");
+        fondoMenuMovil.classList.toggle("abierto");
     };
 
     const cerrarMenu = () => {
         menuNav.classList.remove("abierto");
-        menuOverlay.classList.remove("abierto");
+        fondoMenuMovil.classList.remove("abierto");
     };
 
     btnHamburguesa.addEventListener("click", alternarMenu);
-    menuOverlay.addEventListener("click", cerrarMenu);
+    fondoMenuMovil.addEventListener("click", cerrarMenu);
 
     menuNav.querySelectorAll("a, button").forEach((elemento) => {
         elemento.addEventListener("click", () => {

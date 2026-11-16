@@ -14,18 +14,17 @@
 </head>
 
 <body>
-    <div class="mobile-header">
-        <button class="btn-hamburguesa" id="btn-hamburguesa" aria-label="Abrir menú">
+    <div class="cabeceraMovil">
+        <button class="btnHamburguesa" id="btnHamburguesa">
             <i class="fa-solid fa-bars"></i>
         </button>
-        <div class="mobile-logo">
+        <div class="logoMovil">
             <img src="../../src/assets/logo.png" alt="logo de la app">
             <span>Patas y Bigotes</span>
         </div>
     </div>
 
-    <div class="menu-overlay" id="menu-overlay"></div>
-
+    <div class="fondoMenuMovil" id="fondoMenuMovil"></div>
     <header class="menuNav" id="menuNav">
         <div class="conLogo">
             <div class="imgLogo">
@@ -196,7 +195,7 @@
 
             <form id="formEditarAnimal" class="oculto" style="display: none;">
                 <h3>Editar Ficha del Animal</h3>
-                
+
                 <div class="grupoFormulario">
                     <div class="campoForm">
                         <label for="nombreAnimalEdit">Nombre:</label>
@@ -231,10 +230,13 @@
                 </div>
 
                 <p id="mensajeErrorEdicionAnimal" style="color: red; font-size: 0.85rem; display: none;"></p>
-                
-                <div class="accionesFormulario" style="display: flex; flex-direction: row; gap: 10px; margin-top: 15px; width: 100%;">
-                    <button type="submit" class="botonEnviarFormulario" style="flex: 1; margin: 0;">Guardar Cambios</button>
-                    <button type="button" id="btnCancelarEdicionAnimal" class="btnCancelarRegister" style="flex: 1; margin: 0;">Cancelar</button>
+
+                <div class="accionesFormulario"
+                    style="display: flex; flex-direction: row; gap: 10px; margin-top: 15px; width: 100%;">
+                    <button type="submit" class="botonEnviarFormulario" style="flex: 1; margin: 0;">Guardar
+                        Cambios</button>
+                    <button type="button" id="btnCancelarEdicionAnimal" class="btnCancelarRegister"
+                        style="flex: 1; margin: 0;">Cancelar</button>
                 </div>
             </form>
         </div>

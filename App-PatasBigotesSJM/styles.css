@@ -1249,7 +1249,7 @@ input:disabled {
     object-fit: cover;
   }
 
-  .btn-hamburguesa {
+  .btnHamburguesa {
     background: none;
     border: none;
     color: var(--color-texto-botones);
@@ -1369,6 +1369,6 @@ input:disabled {
   }
 
   header.menuNav nav ul {
-    margin-top: 10px; 
+    margin-top: 10px;
   }
 }
