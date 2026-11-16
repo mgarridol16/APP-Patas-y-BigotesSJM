@@ -521,7 +521,7 @@ export const actualizarFotosEnPagina = (url) => {
 export const iniciarMenuResponsive = () => {
     const btnHamburguesa = document.querySelector("#btn-hamburguesa");
     const menuNav = document.querySelector("#menuNav");
-    const menuOverlay = document.querySelector("#menu-overlay");
+    const menuOverlay = document.querySelector("overlayOverlay");
 
     if (!btnHamburguesa || !menuNav || !menuOverlay) return;
 

@@ -1207,8 +1207,8 @@ input:disabled {
   cursor: not-allowed;
 }
 
-.mobile-header,
-.menu-overlay {
+.cabeceraMovil,
+.overlayMenu {
   display: none;
 }
 
@@ -1218,7 +1218,7 @@ input:disabled {
     flex-direction: column;
   }
 
-  .mobile-header {
+  .cabeceraMovil {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1233,7 +1233,7 @@ input:disabled {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
   }
 
-  .mobile-logo {
+  .logoMovil {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -1242,7 +1242,7 @@ input:disabled {
     font-size: 1.15rem;
   }
 
-  .mobile-logo img {
+  .logoMovil img {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -1258,7 +1258,6 @@ input:disabled {
     padding: 5px;
   }
 
-  /* Transformación del header en menú deslizable */
   header.menuNav {
     position: fixed;
     top: 0;
@@ -1266,7 +1265,7 @@ input:disabled {
     width: 280px;
     min-width: 280px;
     max-width: 80vw;
-    height: 100dvh; /* Se adapta a la barra de navegación del navegador móvil */
+    height: 100dvh;
     padding: 25px 20px;
     transform: translateX(-100%);
     transition: transform 0.3s ease-in-out;
@@ -1278,8 +1277,7 @@ input:disabled {
     transform: translateX(0);
   }
 
-  /* Fondo oscuro al abrir el menú */
-  .menu-overlay.abierto {
+  .overlayMenu.abierto {
     display: block;
     position: fixed;
     inset: 0;
@@ -1288,27 +1286,23 @@ input:disabled {
     backdrop-filter: blur(2px);
   }
 
-  /* El contenido principal ocupa el 100% del ancho */
   main {
     width: 100%;
     min-height: calc(100vh - 65px);
     padding: 15px;
   }
 
-  /* Ajuste de rejilla de animales (de 2 columnas a 1 en pantallas medianas/pequeñas) */
   .rejillaAnimales {
     grid-template-columns: 1fr;
     gap: 20px;
     padding: 10px 0;
   }
 
-  /* Ajuste de filas en formularios (dar-adopcion.html) */
   .filaDoble {
     grid-template-columns: 1fr;
     gap: 15px;
   }
 
-  /* Tablas del panel de control y turnos con scroll horizontal */
   .tablaAdmin {
     display: block;
     overflow-x: auto;
@@ -1316,11 +1310,8 @@ input:disabled {
   }
 }
 
-/* =========================================================
-   MÓVILES PEQUEÑOS (Menor a 600px)
-   ========================================================= */
+/* Móviles pequeños */
 @media (max-width: 600px) {
-  /* Hero principal */
   .seccionHero {
     padding: 35px 20px;
   }
@@ -1341,7 +1332,6 @@ input:disabled {
     width: 100%;
   }
 
-  /* Formulario de adopción */
   .formDarAdopcion {
     padding: 20px 15px;
   }
@@ -1350,7 +1340,6 @@ input:disabled {
     width: 100%;
   }
 
-  /* Modales adaptados al ancho móvil */
   #modalRegister,
   #modalLogin,
   #modalEditUser,
@@ -1365,7 +1354,6 @@ input:disabled {
     padding: 18px;
   }
 
-  /* Filas de horarios en modalEditarHorarios */
   .filaDia {
     flex-wrap: wrap;
     border-bottom: 1px solid #eee;
