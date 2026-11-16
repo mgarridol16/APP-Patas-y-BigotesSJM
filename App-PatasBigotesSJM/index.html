@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<head>
+<link>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-        rel="stylesheet">
+    <link rel="icon" type="image/png" href="./src/assets/logo.svg">
     <link href="./src/assets/fontawesome-free-7.3.1-web/css/fontawesome.css" rel="stylesheet" />
     <link href="./src/assets/fontawesome-free-7.3.1-web/css/solid.css" rel="stylesheet" />
     <title>App Patas y Bigotes</title>
@@ -46,14 +44,20 @@
                         <span>DAR EN ADOPCIÓN</span>
                     </a>
                 </li>
-                <li>
-                    <a href="#">
+                <li id="li-personal" class="oculto">
+                    <a href="#" id="btn-personal">
                         <i class="fa-solid fa-users"></i>
                         <span>PERSONAL</span>
                     </a>
                 </li>
+                <li id="li-turnos" class="oculto">
+                    <a href="#" id="btn-turnos">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>TURNOS</span>
+                    </a>
+                </li>
                 <li>
-                    <a href="#">
+                    <a href="#" class="oculto">
                         <i class="fa-solid fa-building"></i>
                         <span>INSTALACIONES</span>
                     </a>
@@ -69,7 +73,7 @@
 
         <div class="auth-buttons" id="botones-invitado">
             <a class="btn-login" id="btn-login">Login</a>
-            <a class="btn-register" id="btn-register">Register</a>
+            <a class="btn-register" id="btn-register">Sign Up</a>
         </div>
 
         <div class="btn-iconos oculto" id="botones-logueado">
@@ -177,7 +181,7 @@
             <img src="sin.url" alt="foto de perfil usuario" id="fotoPerfilForm" class="fotoPerfil fotoPerfilForm">
             <br>
             <label for="fotoPerfil">Cambia tu foto de perfil:</label>
-            <input type="button" id="editFoto" name="editFoto" value="cambia tu foto de perfil">
+            <input type="button" id="editFoto" name="editFoto" value="Cambia tu foto de perfil">
 
             <label for="nameEdit">Nombre:</label>
             <input type="text" id="nameEdit" name="nameEdit" placeholder="Escribe tu nombre">
@@ -185,8 +189,8 @@
             <label for="emailEdit">Email:</label>
             <input type="email" id="emailEdit" name="emailEdit" placeholder="Escribe tu email">
 
-            <label for="password">cambiar contraseña (Se te enviara una por email unica):</label>
-            <input type="button" id="btn-passwordNew" name="btn-passwordNew" value="change password" required>
+            <label for="password">Cambiar contraseña (Se te enviara una por email unica):</label>
+            <input type="button" id="btn-passwordNew" name="btn-passwordNew" value="Cambiar contraseña" required>
 
             <p id="mensajeErrorEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
 
@@ -247,13 +251,548 @@
 
             <p id="mensajeErrorAdminCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
 
+        <button type="submit" class="btnEditUser">Crear</button>
+        <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalTrabajadorCreate">
+        <h2>Crear Trabajador</h2>
+        <form id="formTrabajadorCreate" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto del trabajador" id="fotoTrabajadorCreate" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoArchivoTrabajadorCreate">Foto (opcional):</label>
+            <input type="file" accept="image/*" id="fotoArchivoTrabajadorCreate" name="image">
+
+            <label for="nombreTrabajadorCreate">Nombre:</label>
+            <input type="text" id="nombreTrabajadorCreate" name="nombre" placeholder="Escribe el nombre">
+
+            <label for="emailTrabajadorCreate">Email:</label>
+            <input type="email" id="emailTrabajadorCreate" name="email" placeholder="Escribe el email">
+
+            <label for="passwordTrabajadorCreate">Contraseña:</label>
+            <input type="password" id="passwordTrabajadorCreate" name="password" placeholder="Escribe la contraseña">
+
+            <label for="tlfTrabajadorCreate">Teléfono:</label>
+            <input type="tel" id="tlfTrabajadorCreate" name="tlf" placeholder="Escribe el teléfono">
+
+            <label for="puestoTrabajadorCreate">Puesto:</label>
+            <select id="puestoTrabajadorCreate" name="puesto">
+                <option value="personal">personal</option>
+                <option value="veterinario">veterinario</option>
+            </select>
+
+            <label for="especialidadTrabajadorCreate">Especialidad (solo veterinarios):</label>
+            <input type="text" id="especialidadTrabajadorCreate" name="especialidad" placeholder="Escribe la especialidad" disabled>
+
+            <label for="disponibilidadTrabajadorCreate">Disponibilidad:</label>
+            <select id="disponibilidadTrabajadorCreate" name="disponibilidad">
+                <option value="disponible">disponible</option>
+                <option value="noDisponible">no disponible</option>
+                <option value="vacaciones">vacaciones</option>
+                <option value="baja">baja</option>
+            </select>
+
+            <label for="estadoTrabajadorCreate">Estado:</label>
+            <select id="estadoTrabajadorCreate" name="estado">
+                <option value="activo">activo</option>
+                <option value="inactivo">inactivo</option>
+            </select>
+
+            <p id="mensajeErrorTrabajadorCreate" style="color: red; font-size: 0.85rem; display: none;"></p>
+
             <button type="submit" class="btnEditUser">Crear</button>
-            <button type="button" id="btnCancelarAdminCreate" class="btnCancelarEdit">Cancelar</button>
+            <button type="button" id="btnCancelarTrabajadorCreate" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalTrabajadorEdit">
+        <h2>Editar Trabajador</h2>
+        <form id="formTrabajadorEdit" method="post" enctype="multipart/form-data">
+            <img src="sin.url" alt="foto del trabajador" id="fotoTrabajadorEdit" class="fotoPerfil fotoPerfilForm">
+            <br>
+            <label for="fotoArchivoTrabajadorEdit">Cambiar foto:</label>
+            <input type="file" accept="image/*" id="fotoArchivoTrabajadorEdit" name="image">
+
+            <label for="nombreTrabajadorEdit">Nombre:</label>
+            <input type="text" id="nombreTrabajadorEdit" name="nombre" placeholder="Escribe el nombre">
+
+            <label for="tlfTrabajadorEdit">Teléfono:</label>
+            <input type="tel" id="tlfTrabajadorEdit" name="tlf" placeholder="Escribe el teléfono">
+
+            <label for="puestoTrabajadorEdit">Puesto:</label>
+            <select id="puestoTrabajadorEdit" name="puesto">
+                <option value="personal">personal</option>
+                <option value="veterinario">veterinario</option>
+            </select>
+
+            <label for="especialidadTrabajadorEdit">Especialidad (solo veterinarios):</label>
+            <input type="text" id="especialidadTrabajadorEdit" name="especialidad" placeholder="Escribe la especialidad" disabled>
+
+            <label for="disponibilidadTrabajadorEdit">Disponibilidad:</label>
+            <select id="disponibilidadTrabajadorEdit" name="disponibilidad">
+                <option value="disponible">disponible</option>
+                <option value="noDisponible">no disponible</option>
+                <option value="vacaciones">vacaciones</option>
+                <option value="baja">baja</option>
+            </select>
+
+            <label for="estadoTrabajadorEdit">Estado:</label>
+            <select id="estadoTrabajadorEdit" name="estado">
+                <option value="activo">activo</option>
+                <option value="inactivo">inactivo</option>
+            </select>
+
+            <p id="mensajeErrorTrabajadorEdit" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarTrabajadorEdit" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+        <dialog id="modalEditarHorarios">
+        <h2>Editar horarios</h2>
+        <form id="formEditarHorarios">
+            <p id="nombreTrabajadorHorarios"></p>
+
+
+            <div class="filaDia">
+                <label for="horaLunesInicio">Lunes:</label>
+                <select id="horaLunesInicio" name="horaLunesInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaLunesFin" name="horaLunesFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreLunes" name="libreLunes">Libre</label>
+            </div>
+
+            <div class="filaDia">
+                <label for="horaMartesInicio">Martes:</label>
+                <select id="horaMartesInicio" name="horaMartesInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaMartesFin" name="horaMartesFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreMartes" name="libreMartes">Libre</label>
+            </div>
+
+            <div class="filaDia">
+                <label for="horaMiercolesInicio">Miércoles:</label>
+                <select id="horaMiercolesInicio" name="horaMiercolesInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaMiercolesFin" name="horaMiercolesFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreMiercoles" name="libreMiercoles">Libre</label>
+            </div>
+
+            <div class="filaDia">
+                <label for="horaJuevesInicio">Jueves:</label>
+                <select id="horaJuevesInicio" name="horaJuevesInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaJuevesFin" name="horaJuevesFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreJueves" name="libreJueves">Libre</label>
+            </div>
+
+            <div class="filaDia">
+                <label for="horaViernesInicio">Viernes:</label>
+                <select id="horaViernesInicio" name="horaViernesInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaViernesFin" name="horaViernesFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreViernes" name="libreViernes">Libre</label>
+            </div>
+
+            <div class="filaDia">
+                <label for="horaSabadoInicio">Sábado:</label>
+                <select id="horaSabadoInicio" name="horaSabadoInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaSabadoFin" name="horaSabadoFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreSabado" name="libreSabado">Libre</label>
+            </div>
+
+            <div class="filaDia">
+                <label for="horaDomingoInicio">Domingo:</label>
+                <select id="horaDomingoInicio" name="horaDomingoInicio">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <select id="horaDomingoFin" name="horaDomingoFin">
+                <option value="08:00">08:00</option>
+                <option value="08:30">08:30</option>
+                <option value="09:00">09:00</option>
+                <option value="09:30">09:30</option>
+                <option value="10:00">10:00</option>
+                <option value="10:30">10:30</option>
+                <option value="11:00">11:00</option>
+                <option value="11:30">11:30</option>
+                <option value="12:00">12:00</option>
+                <option value="12:30">12:30</option>
+                <option value="13:00">13:00</option>
+                <option value="13:30">13:30</option>
+                <option value="14:00">14:00</option>
+                <option value="14:30">14:30</option>
+                <option value="15:00">15:00</option>
+                <option value="15:30">15:30</option>
+                <option value="16:00">16:00</option>
+                <option value="16:30">16:30</option>
+                <option value="17:00">17:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:00">18:00</option>
+                <option value="18:30">18:30</option>
+                <option value="19:00">19:00</option>
+                <option value="19:30">19:30</option>
+                <option value="20:00">20:00</option>
+                <option value="20:30">20:30</option>
+                </select>
+                <label class="chkLibre"><input type="checkbox" id="libreDomingo" name="libreDomingo">Libre</label>
+            </div>
+
+            <p id="mensajeErrorHorarios" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarHorarios" class="btnCancelarEdit">Cancelar</button>
         </form>
     </dialog>
 
     <script type="module" src="./src/mainUsers.js"></script>
     <script type="module" src="./src/mainAdmin.js"></script>
+    <script type="module" src="./src/mainTrabajadores.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>

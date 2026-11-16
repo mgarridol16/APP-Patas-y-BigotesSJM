@@ -40,4 +40,7 @@ return [
     'mail_from' => env('MAIL_FROM_ADDRESS'),
     ],
 
+    'cloudinary' => [
+    'url' => env('CLOUDINARY_URL'),
+    ],
 ];

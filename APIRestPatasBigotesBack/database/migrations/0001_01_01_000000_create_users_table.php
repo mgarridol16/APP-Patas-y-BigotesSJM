@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('rol');
             $table->string('password');
             $table->rememberToken();
+            $table->softDeletes();
             $table->timestamps();
         });
 

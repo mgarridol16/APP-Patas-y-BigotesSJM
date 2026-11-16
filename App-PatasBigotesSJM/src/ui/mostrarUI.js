@@ -1,12 +1,30 @@
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
 
-export const pintarCargando = () => {
-    contenedorPrincipal.innerHTML = "";
 
-    const h2 = document.createElement("h2");
-    h2.innerText = "Cargando..."
-    contenedorPrincipal.append(h2);
-}
+export const pintarCargando = () => {
+    const mensajeError = document.querySelector("#mensajeErrorDarAdopcion");
+    if (mensajeError) {
+        mensajeError.textContent = "Guardando animal en el servidor...";
+        mensajeError.style.color = "red";
+        mensajeError.style = "font-weight:bold";
+        mensajeError.style.display = "block";
+    }
+};
+
+export const pintarCargandoEnBoton = (boton, textoCargando) => {
+    if (boton) {
+        boton.disabled = true;
+        boton.dataset.textoOriginal = boton.innerText;
+        boton.innerText = textoCargando;
+    }
+};
+
+export const restaurarBoton = (boton) => {
+    if (boton && boton.dataset.textoOriginal) {
+        boton.disabled = false;
+        boton.innerText = boton.dataset.textoOriginal;
+    }
+};
 
 export const pintarError = () => {
     contenedorPrincipal.innerHTML = "";
@@ -17,10 +35,11 @@ export const pintarError = () => {
     contenedorPrincipal.appendChild(h2);
 }
 
-export const limpiarPrincipal = () => {
-    contenedorPrincipal.innerHTML = "";
-}
 
+
+export const limpiarPrincipal = () => {
+    window.location.reload();
+}
 
 export const cambiarMenuAUserLogueado = () => {
     const divInvitado = document.querySelector("#botones-invitado");
@@ -42,17 +61,460 @@ export const cambiarMenuAUserLogout = () => {
     }
 };
 
+
+export const mostrarMenuSegunRol = (rol) => {
+    const liPanelAdmin = document.querySelector("#li-panelAdmin");
+    const liPersonal = document.querySelector("#li-personal");
+    const liTurnos = document.querySelector("#li-turnos");
+
+    if (liPanelAdmin) {
+        if (rol === "admin") {
+            liPanelAdmin.classList.remove("oculto");
+        } else {
+            liPanelAdmin.classList.add("oculto");
+        }
+    }
+
+    if (liPersonal) {
+        if (rol === "admin" || rol === "veterinario" || rol === "personal") {
+            liPersonal.classList.remove("oculto");
+        } else {
+            liPersonal.classList.add("oculto");
+        }
+    }
+
+    if (liTurnos) {
+        if (rol === "admin" || rol === "veterinario" || rol === "personal") {
+            liTurnos.classList.remove("oculto");
+        } else {
+            liTurnos.classList.add("oculto");
+        }
+    }
+};
+
 export const pintarErrorModal = (elementoError, mensaje) => {
     if (elementoError) {
         elementoError.textContent = mensaje;
+        elementoError.style.color = "red";
         elementoError.style.display = "block";
+    }
+};
+
+export const pintarMensajeModal = (elemento, mensaje, exito) => {
+    if (elemento) {
+        elemento.textContent = mensaje;
+        elemento.style.color = exito ? "green" : "red";
+        elemento.style.display = "block";
     }
 };
 
 export const limpiarErrorModal = (elementoError) => {
     if (elementoError) {
         elementoError.textContent = "";
+        elementoError.style.color = "red";
         elementoError.style.display = "none";
+    }
+};
+
+
+export const pintarTablaUsers = (users) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Panel de control - Usuarios";
+    contenedorPrincipal.append(h2);
+
+    const btnCrear = document.createElement("button");
+    btnCrear.className = "btnCrearUser";
+    btnCrear.textContent = "Crear usuario";
+    contenedorPrincipal.append(btnCrear);
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+    ["ID", "Nombre", "Email", "Rol", "Acciones"].forEach((texto) => {
+        const th = document.createElement("th");
+        th.textContent = texto;
+        filaCab.append(th);
+    });
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    users.forEach((user) => {
+        const fila = document.createElement("tr");
+
+        if (user.deleted_at) {
+            fila.className = "filaInactiva";
+        }
+
+        [user.id, user.name, user.email, user.rol].forEach((valor) => {
+            const td = document.createElement("td");
+            td.textContent = valor;
+            fila.append(td);
+        });
+
+        const celda = document.createElement("td");
+
+        const btnEditar = document.createElement("button");
+        btnEditar.className = "btnAdminEditar";
+        btnEditar.name = user.id;
+        btnEditar.textContent = "Editar";
+
+        const btnAccion = document.createElement("button");
+        btnAccion.name = user.id;
+
+        if (user.deleted_at) {
+            btnAccion.className = "btnAdminActivar";
+            btnAccion.textContent = "Activar";
+        } else {
+            btnAccion.className = "btnAdminEliminar";
+            btnAccion.textContent = "Eliminar";
+        }
+
+        celda.append(btnEditar, btnAccion);
+        fila.append(celda);
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
+};
+
+export const pintarTablaTrabajadores = (trabajadores, puedeEditar) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Personal de la empresa";
+    contenedorPrincipal.append(h2);
+
+    if (puedeEditar) {
+        const btnCrear = document.createElement("button");
+        btnCrear.className = "btnCrearTrabajador";
+        btnCrear.textContent = "Añadir trabajador";
+        contenedorPrincipal.append(btnCrear);
+    }
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+    const cabeceras = ["ID", "Nombre", "Email", "Teléfono", "Puesto", "Especialidad", "Disponibilidad", "Estado"];
+
+    if (puedeEditar) {
+        cabeceras.push("Acciones");
+    }
+
+    cabeceras.forEach((texto) => {
+        const th = document.createElement("th");
+        th.textContent = texto;
+        filaCab.append(th);
+    });
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    trabajadores.forEach((trabajador) => {
+        const fila = document.createElement("tr");
+
+        if (trabajador.estado === "inactivo") {
+            fila.className = "filaInactiva";
+        }
+
+        let email = "sin email";
+        if (trabajador.user) {
+            email = trabajador.user.email;
+        }
+
+        let especialidad = "—";
+        if (trabajador.especialidad) {
+            especialidad = trabajador.especialidad;
+        }
+
+        [trabajador.id, trabajador.nombre, email, trabajador.tlf, trabajador.puesto, especialidad, trabajador.disponibilidad, trabajador.estado].forEach((valor) => {
+            const td = document.createElement("td");
+            td.textContent = valor;
+            fila.append(td);
+        });
+
+        if (puedeEditar) {
+            const celda = document.createElement("td");
+
+            const btnEditar = document.createElement("button");
+            btnEditar.className = "btnTrabajadorEditar";
+            btnEditar.name = trabajador.id;
+            btnEditar.textContent = "Editar";
+
+            const btnAccion = document.createElement("button");
+            btnAccion.name = trabajador.id;
+
+            if (trabajador.estado === "inactivo") {
+                btnAccion.className = "btnTrabajadorActivar";
+                btnAccion.textContent = "Activar";
+            } else {
+                btnAccion.className = "btnTrabajadorDesactivar";
+                btnAccion.textContent = "Desactivar";
+            }
+
+            celda.append(btnEditar, btnAccion);
+            fila.append(celda);
+        }
+
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
+};
+
+export const pintarTablaTurnos = (trabajadores, puedeEditar) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Turnos semanales";
+    contenedorPrincipal.append(h2);
+
+    const dias = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
+    const nombresDias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+
+    const thNombre = document.createElement("th");
+    thNombre.textContent = "Nombre";
+    filaCab.append(thNombre);
+
+    nombresDias.forEach((nombreDia) => {
+        const th = document.createElement("th");
+        th.textContent = nombreDia;
+        filaCab.append(th);
+    });
+
+    if (puedeEditar) {
+        const thAcciones = document.createElement("th");
+        thAcciones.textContent = "Acciones";
+        filaCab.append(thAcciones);
+    }
+
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    trabajadores.forEach((trabajador) => {
+        const fila = document.createElement("tr");
+
+        const estaEnGris = trabajador.estado !== "activo" || trabajador.disponibilidad !== "disponible";
+        if (estaEnGris) {
+            fila.className = "filaInactiva";
+        }
+
+        const tdNombre = document.createElement("td");
+        tdNombre.textContent = trabajador.nombre + " (" + trabajador.puesto + ")";
+        fila.append(tdNombre);
+
+        dias.forEach((dia) => {
+            const celda = document.createElement("td");
+
+            const turno = trabajador.turnos.find((t) => t.dia_semana === dia);
+
+            if (turno) {
+                celda.textContent = turno.horario_inicio + "-" + turno.horario_fin;
+            } else {
+                celda.textContent = "Libre";
+                celda.classList.add("celdaLibre");
+            }
+
+            fila.append(celda);
+        });
+
+        if (puedeEditar) {
+            const celda = document.createElement("td");
+
+            if (!estaEnGris) {
+                const btnEditar = document.createElement("button");
+                btnEditar.className = "btnTurnosEditar";
+                btnEditar.name = trabajador.id;
+                btnEditar.textContent = "Editar horarios";
+                celda.append(btnEditar);
+            } else {
+                let estadoTexto = "No disponible";
+
+                if (trabajador.estado === "inactivo") {
+                    estadoTexto = "Desactivado";
+                } else if (trabajador.disponibilidad === "vacaciones") {
+                    estadoTexto = "Vacaciones";
+                } else if (trabajador.disponibilidad === "baja") {
+                    estadoTexto = "Baja";
+                }
+
+                celda.textContent = estadoTexto;
+                celda.classList.add("celdaLibre");
+            }
+
+            fila.append(celda);
+        }
+
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
+};
+
+export const pintarHome = () => {
+    contenedorPrincipal.innerHTML = "";
+
+    const hero = document.createElement("section");
+    hero.className = "seccionHero";
+
+    const contenidoHero = document.createElement("div");
+    contenidoHero.className = "contenidoHero";
+
+    const h1 = document.createElement("h1");
+    h1.textContent = "Protectora de Animales ";
+
+    const resaltado = document.createElement("span");
+    resaltado.className = "resaltado";
+    resaltado.textContent = "Patas y Bigotes";
+
+    h1.append(resaltado);
+
+    const subtitulo = document.createElement("p");
+    subtitulo.className = "subtituloHero";
+    subtitulo.textContent = "Damos una segunda oportunidad a los animales que más lo necesitan. Rescatamos, rehabilitamos y encontramos hogares responsables donde reine el amor incondicional.";
+
+    const acciones = document.createElement("div");
+    acciones.className = "accionesHero";
+
+    const botonMatch = document.createElement("a");
+    botonMatch.href = "./src/html/adoptar.html";
+    botonMatch.className = "botonHeroPrimario";
+
+    const iconoMatch = document.createElement("i");
+    iconoMatch.className = "fa-solid fa-heart-circle-plus";
+    botonMatch.append(iconoMatch);
+    botonMatch.append(" Conoce a nuestros animales");
+
+    const botonColaborar = document.createElement("a");
+    botonColaborar.href = "./src/html/dar-adopcion.html";
+    botonColaborar.className = "botonHeroSecundario";
+
+    const iconoColaborar = document.createElement("i");
+    iconoColaborar.className = "fa-solid fa-hand-holding-heart";
+    botonColaborar.append(iconoColaborar);
+    botonColaborar.append(" ¿Cómo colaborar?");
+
+    acciones.append(botonMatch, botonColaborar);
+    contenidoHero.append(h1, subtitulo, acciones);
+    hero.append(contenidoHero);
+
+    const nosotros = document.createElement("section");
+    nosotros.className = "seccionNosotros";
+
+    const h2Nosotros = document.createElement("h2");
+    h2Nosotros.textContent = "Nuestra Labor";
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "rejillaTarjetas";
+
+    const tarjetas = [
+        { icono: "fa-solid fa-shield-cat", titulo: "Rescate y Salud", texto: "Brindamos atención veterinaria integral, refugio seguro y rehabilitación física y emocional a cada rescate." },
+        { icono: "fa-solid fa-handshake", titulo: "Adopciones Seguras", texto: "Estudiamos cada proceso de compatibilidad para garantizar un match perfecto y duradero entre familia y mascota." },
+        { icono: "fa-solid fa-users", titulo: "Comunidad Activa", texto: "Un espacio gestionado por personal, voluntarios y administradores unidos por el bienestar animal." }
+    ];
+
+    tarjetas.forEach((datos) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjetaCaracteristica";
+
+        const icono = document.createElement("i");
+        icono.className = datos.icono;
+
+        const h3 = document.createElement("h3");
+        h3.textContent = datos.titulo;
+
+        const p = document.createElement("p");
+        p.textContent = datos.texto;
+
+        tarjeta.append(icono, h3, p);
+        rejilla.append(tarjeta);
+    });
+
+    nosotros.append(h2Nosotros, rejilla);
+
+    const impacto = document.createElement("section");
+    impacto.className = "seccionImpacto";
+
+    const caja = document.createElement("div");
+    caja.className = "cajaImpacto";
+
+    const h3Impacto = document.createElement("h3");
+    h3Impacto.textContent = "¿Quieres formar parte de nuestra familia?";
+
+    const pImpacto = document.createElement("p");
+    pImpacto.textContent = "Regístrate en nuestra plataforma para gestionar tus solicitudes de adopción, hacer seguimiento o colaborar como voluntario.";
+
+    const botonRegistro = document.createElement("button");
+    botonRegistro.className = "botonImpactoRegistro";
+    botonRegistro.textContent = "Únete a Patas y Bigotes";
+
+    botonRegistro.addEventListener("click", () => {
+        const modal = document.querySelector("#modalRegister");
+        if (modal) {
+            modal.showModal();
+        }
+    });
+
+    caja.append(h3Impacto, pImpacto, botonRegistro);
+    impacto.append(caja);
+
+    contenedorPrincipal.append(hero, nosotros, impacto);
+};
+
+
+export const actualizarFotosEnPagina = (url) => {
+    document.querySelectorAll(".fotoPerfil").forEach((img) => {
+        if (url) {
+            img.src = url;
+        }
+    });
+
+    const boton = document.querySelector("#btn-editUser");
+    if (!boton) return;
+
+    let icono = boton.querySelector("i");
+    let img = boton.querySelector("img");
+
+    if (url) {
+        if (icono) {
+            icono.remove();
+        }
+        if (!img) {
+            img = document.createElement("img");
+            img.id = "fotoPerfilMenu";
+            img.className = "fotoPerfil fotoPerfilMenu";
+            img.alt = "foto de perfil";
+            boton.append(img);
+        }
+        img.src = url;
+    } else {
+        if (img) {
+            img.remove();
+        }
+        if (!icono) {
+            icono = document.createElement("i");
+            icono.className = "fa-regular fa-circle-user";
+            boton.append(icono);
+        }
     }
 };
 

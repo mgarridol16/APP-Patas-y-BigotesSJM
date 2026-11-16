@@ -1,56 +1,95 @@
 import * as gestorLoginRegi from "./services/gestorLoginRegi";
 import * as mostrarUI from "./ui/mostrarUI";
 
-const modalLogin = document.querySelector("#modalLogin");
-const formLogin = document.querySelector("#formLogin");
-const btnLogin = document.querySelector("#btn-login");
-const btnCancelarLogin = document.querySelector("#btnCancelarLogin");
-const mensajeErrorLogin = document.querySelector("#mensajeErrorLogin");
+document.addEventListener("DOMContentLoaded", () => {
+  const modalLogin = document.querySelector("#modalLogin");
+  const formLogin = document.querySelector("#formLogin");
+  const btnLogin = document.querySelector("#btn-login");
+  const btnCancelarLogin = document.querySelector("#btnCancelarLogin");
+  const mensajeErrorLogin = document.querySelector("#mensajeErrorLogin");
 
-btnLogin.addEventListener("click", () => {
-    formLogin.reset();
-    mostrarUI.limpiarErrorModal(mensajeErrorLogin);
-    modalLogin.showModal();
-});
+  if (btnLogin && modalLogin) {
+    btnLogin.addEventListener("click", () => {
+      formLogin.reset();
+      if (mensajeErrorLogin) mostrarUI.limpiarErrorModal(mensajeErrorLogin);
+      modalLogin.showModal();
+    });
+  }
 
-btnCancelarLogin.addEventListener("click", () => {
-    formLogin.reset();
-    mostrarUI.limpiarErrorModal(mensajeErrorLogin);
-    modalLogin.close();
-});
+  if (btnCancelarLogin && modalLogin) {
+    btnCancelarLogin.addEventListener("click", () => {
+      formLogin.reset();
+      if (mensajeErrorLogin) mostrarUI.limpiarErrorModal(mensajeErrorLogin);
+      modalLogin.close();
+    });
+  }
 
-formLogin.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    mostrarUI.limpiarErrorModal(mensajeErrorLogin);
+  if (formLogin) {
+    formLogin.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (mensajeErrorLogin) mostrarUI.limpiarErrorModal(mensajeErrorLogin);
 
-    const datos = new FormData(formLogin);
-    const email = datos.get("email").trim();
-    const password = datos.get("password").trim();
+      const datos = new FormData(formLogin);
+      const email = datos.get("email")?.trim();
+      const password = datos.get("password")?.trim();
 
-
-    if (!email || !password) {
-        mostrarUI.pintarErrorModal(mensajeErrorLogin, "Por favor, introduce tu email y contraseña.");
+      if (!email || !password) {
+        if (mensajeErrorLogin)
+          mostrarUI.pintarErrorModal(
+            mensajeErrorLogin,
+            "Por favor, introduce tu email y contraseña.",
+          );
         return;
-    }
+      }
 
-    if (password.length < 6) {
-        mostrarUI.pintarErrorModal(mensajeErrorLogin, "La contraseña debe tener al menos 6 caracteres.");
+      if (password.length < 6) {
+        if (mensajeErrorLogin)
+          mostrarUI.pintarErrorModal(
+            mensajeErrorLogin,
+            "La contraseña debe tener al menos 6 caracteres.",
+          );
         return;
-    }
+      }
 
-    mostrarUI.pintarCargando();
+      const btnSubmit = formLogin.querySelector("button[type='submit']");
+      if (btnSubmit)
+        mostrarUI.pintarCargandoEnBoton(btnSubmit, "Iniciando sesión...");
 
-    const user = await gestorLoginRegi.loguinUser(datos);
+      const user = await gestorLoginRegi.loguinUser(datos);
 
-    console.log(user);
-    formLogin.reset();
-    modalLogin.close();
+      if (btnSubmit) mostrarUI.restaurarBoton(btnSubmit);
 
-    if (user) {
+      // Comprobamos si el login fue exitoso
+      if (user) {
         console.log("Usuario logueado con éxito:", user);
+        formLogin.reset();
+        modalLogin.close(); // Se cierra SOLO si el login es correcto
+
         mostrarUI.cambiarMenuAUserLogueado();
-        window.dispatchEvent(new CustomEvent("sesion:iniciada"));
-    } else {
-        mostrarUI.pintarError();
-    }
+
+        const contenedorPrincipal = document.querySelector(
+          "#contenedorPrincipal",
+        );
+        if (contenedorPrincipal) {
+          mostrarUI.limpiarPrincipal();
+        }
+
+        const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
+        const datosUser =
+          await gestorLoginRegi.obtenerDatosUserLogueado(userToken);
+        if (datosUser) {
+          mostrarUI.actualizarFotosEnPagina(datosUser.fotoPerfil);
+          mostrarUI.mostrarMenuSegunRol(datosUser.rol);
+        }
+      } else {
+        // Si falla (credenciales incorrectas), el modal NO se cierra y pintamos el error dentro
+        if (mensajeErrorLogin) {
+          mostrarUI.pintarErrorModal(
+            mensajeErrorLogin,
+            "Credenciales incorrectas. Comprueba tu email y contraseña.",
+          );
+        }
+      }
+    });
+  }
 });

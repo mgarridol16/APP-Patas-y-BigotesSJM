@@ -57,21 +57,6 @@ class InstalacionController extends Controller
         ], 200);
     }
 
-    public function desactivarInstalacion(Request $request)
-    {
-        $validated = $request->validate([
-            'id' => 'required|integer|exists:instalaciones,id',
-        ]);
-
-        $instalacion = Instalacion::findOrFail($validated['id']);
-        $instalacion->delete();
-
-        return response()->json([
-            'message' => 'Instalación desactivada con éxito.',
-        ], 200);
-    }
-
-    
     public function comprobarCompatibilidad(Request $request)
     {
         $validated = $request->validate([
