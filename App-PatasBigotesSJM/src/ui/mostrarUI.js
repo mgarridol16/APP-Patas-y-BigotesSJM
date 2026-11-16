@@ -518,4 +518,31 @@ export const actualizarFotosEnPagina = (url) => {
     }
 };
 
+export const iniciarMenuResponsive = () => {
+    const btnHamburguesa = document.querySelector("#btn-hamburguesa");
+    const menuNav = document.querySelector("#menuNav");
+    const menuOverlay = document.querySelector("#menu-overlay");
 
+    if (!btnHamburguesa || !menuNav || !menuOverlay) return;
+
+    const alternarMenu = () => {
+        menuNav.classList.toggle("abierto");
+        menuOverlay.classList.toggle("abierto");
+    };
+
+    const cerrarMenu = () => {
+        menuNav.classList.remove("abierto");
+        menuOverlay.classList.remove("abierto");
+    };
+
+    btnHamburguesa.addEventListener("click", alternarMenu);
+    menuOverlay.addEventListener("click", cerrarMenu);
+
+    menuNav.querySelectorAll("a, button").forEach((elemento) => {
+        elemento.addEventListener("click", () => {
+            if (window.innerWidth <= 900) {
+                cerrarMenu();
+            }
+        });
+    });
+};

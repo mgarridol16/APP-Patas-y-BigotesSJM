@@ -24,3 +24,4 @@ const iniciarAppSegunUser = async () => {
 };
 
 iniciarAppSegunUser();
+mostrarUI.iniciarMenuResponsive();
