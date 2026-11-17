@@ -9,7 +9,7 @@ export const obtenerTurnos = async (userToken) => {
       return false;
     }
 
-    const respuesta = await fetch("http://127.0.0.1:8001/api/admin/obtenerTurnos", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/admin/obtenerTurnos", {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -57,7 +57,7 @@ export const asignarTurno = async (datosTurno, userToken) => {
       horario_fin: turno.horarioFin,
     });
 
-    const respuesta = await fetch("http://127.0.0.1:8001/api/admin/asignarTurno", {
+    const respuesta = await fetch("http://127.0.0.1:8000/api/admin/asignarTurno", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -99,7 +99,7 @@ export const editarTurno = async (idTurno, datosTurno, userToken) => {
       horario_fin: turno.horarioFin,
     });
 
-    const respuesta = await fetch(`http://127.0.0.1:8001/api/admin/editarTurno/${idTurno}`, {
+    const respuesta = await fetch(`http://127.0.0.1:8000/api/admin/editarTurno/${idTurno}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -128,7 +128,7 @@ export const eliminarTurno = async (idTurno, userToken) => {
       return false;
     }
 
-    const respuesta = await fetch(`http://127.0.0.1:8001/api/admin/eliminarTurno/${idTurno}`, {
+    const respuesta = await fetch(`http://127.0.0.1:8000/api/admin/eliminarTurno/${idTurno}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",

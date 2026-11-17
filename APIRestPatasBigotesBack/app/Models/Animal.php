@@ -23,4 +23,14 @@ class Animal extends Model
         'motivo_entrada',
         'fotografia',
     ];
+
+    public function veterinarios()
+    {
+        return $this->belongsToMany(
+            Trabajador::class,
+            'animal_trabajador',
+            'idAnimal',
+            'idTrabajador'
+        );
+    }
 }

@@ -9,6 +9,7 @@ use App\Http\Controllers\API\AnimalController;
 use App\Http\Controllers\API\AdminController;
 use App\Http\Controllers\API\TrabajadorController;
 use App\Http\Controllers\API\TurnoController;
+use App\Http\Controllers\API\GestionAnimalController;
 use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
@@ -27,6 +28,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
 Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function () {
     Route::get('obtenerTrabajadores', [TrabajadorController::class, 'obtenerTrabajadores']);
     Route::get('obtenerTurnos', [TurnoController::class, 'obtenerTurnos']);
+    Route::get('obtenerAnimales', [GestionAnimalController::class, 'obtenerAnimales']);
+    Route::delete('desasociarVeterinariano/{idAnimal}/{idTrabajador}', [GestionAnimalController::class, 'desasociarVeterinariano']);
+    Route::put('cambiarEstadoAnimal/{idAnimal}', [GestionAnimalController::class, 'cambiarEstadoAnimal']);
 });
 
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);
@@ -45,6 +49,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
     Route::post('asignarTurno', [TurnoController::class, 'asignarTurno']);
     Route::patch('editarTurno/{idTurno}', [TurnoController::class, 'editarTurno']);
     Route::delete('eliminarTurno/{idTurno}', [TurnoController::class, 'eliminarTurno']);
+    Route::post('asociarVeterinarios/{idAnimal}', [GestionAnimalController::class, 'asociarVeterinarios']);
 });
 
 Route::middleware(['auth:sanctum', 'administrador'])->group(function () {

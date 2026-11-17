@@ -19,4 +19,14 @@ class Trabajador extends Model
     {
         return $this->hasMany(Turno::class, 'personal_id');
     }
+
+    public function animales()
+    {
+        return $this->belongsToMany(
+            Animal::class,
+            'animal_trabajador',
+            'idTrabajador',
+            'idAnimal'
+        );
+    }
 }

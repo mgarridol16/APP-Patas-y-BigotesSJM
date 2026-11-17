@@ -189,7 +189,9 @@ header nav ul li a:active {
 #modalAdminCreate,
 #modalTrabajadorEdit,
 #modalTrabajadorCreate,
-#modalEditarHorarios {
+#modalEditarHorarios,
+#modalAsociarVets,
+#modalFichaAnimalGestion {
   border: none;
   border-radius: 8px;
   padding: 24px;
@@ -210,9 +212,10 @@ header nav ul li a:active {
 #modalAdminCreate::backdrop,
 #modalTrabajadorEdit::backdrop,
 #modalTrabajadorCreate::backdrop,
-#modalEditarHorarios::backdrop {
+#modalEditarHorarios::backdrop,
+#modalAsociarVets::backdrop,
+#modalFichaAnimalGestion::backdrop {
   background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
 }
 
 #modalRegister h2,
@@ -223,7 +226,9 @@ header nav ul li a:active {
 #modalAdminCreate h2,
 #modalTrabajadorEdit h2,
 #modalTrabajadorCreate h2,
-#modalEditarHorarios h2 {
+#modalEditarHorarios h2,
+#modalAsociarVets h2,
+#modalFichaAnimalGestion h2 {
   margin-top: 0;
   margin-bottom: 15px;
   color: #333;
@@ -239,7 +244,8 @@ header nav ul li a:active {
 #formAdminCreate,
 #formTrabajadorEdit,
 #formTrabajadorCreate,
-#formEditarHorarios {
+#formEditarHorarios,
+#formAsociarVets {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -253,7 +259,8 @@ header nav ul li a:active {
 #formAdminCreate label,
 #formTrabajadorEdit label,
 #formTrabajadorCreate label,
-#formEditarHorarios label {
+#formEditarHorarios label,
+#formAsociarVets label {
   font-weight: bold;
   color: #000;
   font-size: 0.9rem;
@@ -968,6 +975,138 @@ main {
   background-color: var(--color-secundario);
 }
 
+.botonesTarjetaAnimal {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.btnAsociarVets,
+.btnDesasociarVet {
+  font-family: var(--fuente-titulos);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btnAsociarVets {
+  background-color: #e8f8f5;
+  color: #117864;
+  border: 1px solid #117864;
+}
+
+.btnAsociarVets:hover {
+  background-color: #117864;
+  color: #fff;
+}
+
+.btnDesasociarVet {
+  background-color: #fdedec;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+}
+
+.btnDesasociarVet:hover {
+  background-color: #c0392b;
+  color: #fff;
+}
+
+#contenedorCheckVets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 45vh;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.filaCheckVet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.filaCheckVet input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.campoFicha {
+  margin-bottom: 10px;
+}
+
+.campoFicha label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.campoFicha p {
+  margin: 4px 0 0 0;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+#fichaGestionVeterinarios {
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 0;
+}
+
+#fichaGestionVeterinarios li {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background-color: #e8f8f5;
+  border: 1px solid #117864;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #117864;
+}
+
+#bloqueEstadoFicha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+
+#bloqueEstadoFicha.oculto {
+  display: none;
+}
+
+#bloqueEstadoFicha label {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+#bloqueEstadoFicha select {
+  padding: 10px 12px;
+  border: 1px solid var(--color-suave);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background-color: var(--color-fondo);
+  color: #333;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#bloqueEstadoFicha select:focus {
+  border: 1.5px solid var(--color-principal);
+}
+
 #modalFichaAnimal {
   border: none;
   border-radius: 12px;
@@ -983,7 +1122,6 @@ main {
 
 #modalFichaAnimal::backdrop {
   background-color: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
 }
 
 .textoDatoFicha {

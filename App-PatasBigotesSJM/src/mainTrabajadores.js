@@ -116,7 +116,6 @@ if (contenedorPrincipal) {
       if (imgFotoTrabajadorCreate) {
         imgFotoTrabajadorCreate.src = "sin.url";
       }
-      alternarEspecialidadSegunPuesto(formTrabajadorCreate);
       modalTrabajadorCreate.showModal();
     }
 
@@ -142,7 +141,6 @@ if (contenedorPrincipal) {
         }
 
         mostrarUI.limpiarErrorModal(errorTrabajadorEditP);
-        alternarEspecialidadSegunPuesto(formTrabajadorEdit);
         modalTrabajadorEdit.showModal();
       }
     }
@@ -182,27 +180,6 @@ if (contenedorPrincipal) {
     }
   });
 }
-
-const alternarEspecialidadSegunPuesto = (form) => {
-  const selectPuesto = form.querySelector("#puestoTrabajadorCreate, #puestoTrabajadorEdit");
-  const inputEspecialidad = form.querySelector("#especialidadTrabajadorCreate, #especialidadTrabajadorEdit");
-
-  if (!selectPuesto || !inputEspecialidad) {
-    return;
-  }
-
-  const alternar = () => {
-    const esVeterinario = selectPuesto.value === "veterinario";
-    inputEspecialidad.disabled = !esVeterinario;
-
-    if (!esVeterinario) {
-      inputEspecialidad.value = "";
-    }
-  };
-
-  selectPuesto.onchange = alternar;
-  alternar();
-};
 
 const DIAS_SEMANA = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
 
@@ -547,3 +524,5 @@ if (formHorarios) {
     await recargarTurnos();
   });
 }
+
+
