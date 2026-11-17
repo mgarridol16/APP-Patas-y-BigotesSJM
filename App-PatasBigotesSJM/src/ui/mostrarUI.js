@@ -628,7 +628,7 @@ export const pintarAdopcion = () => {
         </section>
 
         <section class="panelFiltrosAnimales" id="panelFiltrosAnimales">
-            <button type="button" id="btnToggleFiltros" class="btnToggleFiltros" aria-expanded="false">
+            <button type="button" id="btnToggleFiltros" class="btnToggleFiltros">
                 <span><i class="fa-solid fa-sliders"></i> Filtros</span>
                 <i class="fa-solid fa-chevron-down"></i>
             </button>
@@ -653,7 +653,7 @@ export const pintarAdopcion = () => {
                 <fieldset class="grupoFiltro">
                     <legend>Estado</legend>
                     <label><input type="checkbox" name="filtroEstado" value="disponible"> Disponible</label>
-                    <label><input type="checkbox" name="filtroEstado" value="tratamiento"> En tratamiento / Proceso</label>
+                    <label><input type="checkbox" name="filtroEstado" value="tratamiento">Proceso de adopcion</label>
                     <label><input type="checkbox" name="filtroEstado" value="adoptado"> Adoptado</label>
                     <label><input type="checkbox" name="filtroEstado" value="enfermo"> Enfermo</label>
                 </fieldset>
@@ -677,11 +677,11 @@ export const pintarDarAdopcion = () => {
                     <h3>1. Información Básica</h3>
                     <div class="filaDoble">
                         <div class="campoForm">
-                            <label for="nombreAnimal">Nombre del animal</label>
+                            <label for="nombreAnimal">Nombre del animal *</label>
                             <input type="text" id="nombreAnimal" name="nombreAnimal" placeholder="Ej. Luna" required>
                         </div>
                         <div class="campoForm">
-                            <label for="especieAnimal">Especie</label>
+                            <label for="especieAnimal">Especie *</label>
                             <select name="especieAnimal" id="especieAnimal" required>
                                 <option value="" disabled selected>-- Seleccione una especie --</option>
                                 <option value="perro">Perro</option>
@@ -699,12 +699,12 @@ export const pintarDarAdopcion = () => {
                                 placeholder="Ej. Mestizo / Común europeo">
                         </div>
                         <div class="campoForm">
-                            <label for="edadAnimal">Edad aproximada</label>
+                            <label for="edadAnimal">Edad aproximada *</label>
                             <input type="number" name="edadAnimal" id="edadAnimal" min="0" max="30" step="0.1"
                                 placeholder="En años" required>
                         </div>
                         <div class="campoForm">
-                            <label for="sexoAnimal">Sexo</label>
+                            <label for="sexoAnimal">Sexo *</label>
                             <select name="sexoAnimal" id="sexoAnimal" required>
                                 <option value="" disabled selected>-- Seleccionar --</option>
                                 <option value="macho">Macho</option>
