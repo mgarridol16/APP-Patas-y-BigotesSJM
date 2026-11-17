@@ -1,8 +1,16 @@
 import * as gestorLoginRegi from "./services/gestorLoginRegi";
-document.addEventListener("DOMContentLoaded", async () => {
-  const rejillaAnimales = document.getElementById("rejillaAnimales");
+import * as mostrarUI from "./ui/mostrarUI";
 
+let animalesCargados = [];
+let animalEnEdicion = null; // Esta forma de controlarlo lo he reciclado del proyecto de Life OS
+
+export async function cargarVistaAdopcion() {
+  mostrarUI.pintarAdopcion();
+
+  const rejillaAnimales = document.getElementById("rejillaAnimales");
   if (!rejillaAnimales) return;
+
+  configurarEventosFiltros();
 
   try {
     // Petición GET al controlador de Laravel para obtener los animales reales de la BD
@@ -18,84 +26,146 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const resultado = await respuesta.json();
-    const animales = resultado.data || [];
+    animalesCargados = resultado.data || [];
 
-    renderizarTarjetas(animales);
+    aplicarFiltros();
   } catch (error) {
     console.error("Error al cargar los animales:", error);
     rejillaAnimales.innerHTML =
       "<p>No se han podido cargar los animales desde el servidor.</p>";
   }
+}
 
-  function renderizarTarjetas(lista) {
-    rejillaAnimales.innerHTML = "";
-
-    if (lista.length === 0) {
-      rejillaAnimales.innerHTML =
-        "<p>No hay animales dados de alta actualmente.</p>";
-      return;
-    }
-
-    lista.forEach((animal) => {
-      const tarjeta = document.createElement("div");
-      tarjeta.className = "tarjetaAnimal";
-
-      // Comprobar si es macho o hembra
-      const esMacho = animal.sexo && animal.sexo.toLowerCase() === "macho";
-      const iconoSexo = esMacho
-        ? '<i class="fa-solid fa-mars"></i>'
-        : '<i class="fa-solid fa-venus"></i>';
-      const textoSexo = esMacho ? `Macho ${iconoSexo}` : `Hembra ${iconoSexo}`;
-      const claseSexo = esMacho ? "badgeMacho" : "badgeHembra";
-
-      // Determinar estado
-      let claseEstado = "estadoDisponible";
-      let textoEstado = "Disponible";
-
-      if (animal.estado_actual === "adoptado") {
-        claseEstado = "estadoAdoptado";
-        textoEstado = "Adoptado";
-      } else if (
-        animal.estado_actual === "tratamiento" ||
-        animal.estado_actual === "proceso"
-      ) {
-        claseEstado = "estadoTratamiento";
-        textoEstado = "Proceso de adopción";
-      } else if (animal.estado_actual === "enfermo") {
-        claseEstado = "estadoEnfermo";
-        textoEstado = "En tratamiento";
+function configurarEventosFiltros() {
+  const panelFiltros = document.getElementById("panelFiltrosAnimales");
+  if (panelFiltros) {
+    panelFiltros.addEventListener("change", (event) => {
+      if (event.target && event.target.type === "checkbox") {
+        aplicarFiltros();
       }
-
-      const imagenSrc = animal.fotografia || "../../src/assets/logo.png";
-
-      tarjeta.innerHTML = `
-        <div class="contenedorImagenAnimal">
-            <img src="${imagenSrc}" alt="${animal.nombre}">
-            <div class="badgeEstadoFlotante ${claseEstado}">
-                <span class="puntoIndicador"></span>
-                <span class="textoBadge">${textoEstado}</span>
-            </div>
-        </div>
-        <div class="pieTarjeta">
-            <span class="nombreAnimal">${animal.nombre}</span>
-            <div class="badgeSexo ${claseSexo}">${textoSexo}</div>
-            <button class="botonFicha" data-id="${animal.id}">
-                <i class="fas fa-notes-medical"></i>Ficha
-            </button>
-        </div>
-      `;
-
-      const botonFicha = tarjeta.querySelector(".botonFicha");
-      botonFicha.addEventListener("click", () => {
-        abrirFichaAnimal(animal);
-      });
-
-      rejillaAnimales.appendChild(tarjeta);
     });
   }
-});
 
-let animalEnEdicion = null; // Esta forma de controlarlo lo he reciclado del proyecto de Life OS
+  const btnLimpiarFiltros = document.getElementById("btnLimpiarFiltros");
+  if (btnLimpiarFiltros) {
+    btnLimpiarFiltros.addEventListener("click", () => {
+      document
+        .querySelectorAll(
+          '#panelFiltrosAnimales input[type="checkbox"]:checked',
+        )
+        .forEach((chk) => {
+          chk.checked = false;
+        });
+      aplicarFiltros();
+    });
+  }
+}
+
+function aplicarFiltros() {
+  const especiesSeleccionadas = [
+    ...document.querySelectorAll('input[name="filtroEspecie"]:checked'),
+  ].map((chk) => chk.value.toLowerCase().trim());
+
+  const tamanosSeleccionados = [
+    ...document.querySelectorAll('input[name="filtroTamano"]:checked'),
+  ].map((chk) => chk.value.toLowerCase().trim());
+
+  const estadosSeleccionados = [
+    ...document.querySelectorAll('input[name="filtroEstado"]:checked'),
+  ].map((chk) => chk.value.toLowerCase().trim());
+
+  const animalesFiltrados = animalesCargados.filter((animal) => {
+    const especieAnimal = (animal.especie || "").toLowerCase().trim();
+    const tamanoAnimal = (animal.tamano || "").toLowerCase().trim();
+    const estadoAnimal = (animal.estado_actual || "").toLowerCase().trim();
+
+    const cumpleEspecie =
+      especiesSeleccionadas.length === 0 ||
+      especiesSeleccionadas.includes(especieAnimal);
+
+    const cumpleTamano =
+      tamanosSeleccionados.length === 0 ||
+      tamanosSeleccionados.includes(tamanoAnimal);
+
+    const cumpleEstado =
+      estadosSeleccionados.length === 0 ||
+      estadosSeleccionados.includes(estadoAnimal);
+
+    return cumpleEspecie && cumpleTamano && cumpleEstado;
+  });
+
+  renderizarTarjetas(animalesFiltrados);
+}
+
+function renderizarTarjetas(lista) {
+  const rejillaAnimales = document.getElementById("rejillaAnimales");
+  if (!rejillaAnimales) return;
+
+  rejillaAnimales.innerHTML = "";
+
+  if (lista.length === 0) {
+    rejillaAnimales.innerHTML =
+      "<p>No hay animales que coincidan con los filtros seleccionados.</p>";
+    return;
+  }
+
+  lista.forEach((animal) => {
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "tarjetaAnimal";
+
+    // Comprobar si es macho o hembra
+    const esMacho = animal.sexo && animal.sexo.toLowerCase() === "macho";
+    const iconoSexo = esMacho
+      ? '<i class="fa-solid fa-mars"></i>'
+      : '<i class="fa-solid fa-venus"></i>';
+    const textoSexo = esMacho ? `Macho ${iconoSexo}` : `Hembra ${iconoSexo}`;
+    const claseSexo = esMacho ? "badgeMacho" : "badgeHembra";
+
+    // Determinar estado
+    let claseEstado = "estadoDisponible";
+    let textoEstado = "Disponible";
+
+    if (animal.estado_actual === "adoptado") {
+      claseEstado = "estadoAdoptado";
+      textoEstado = "Adoptado";
+    } else if (
+      animal.estado_actual === "tratamiento" ||
+      animal.estado_actual === "proceso"
+    ) {
+      claseEstado = "estadoTratamiento";
+      textoEstado = "Proceso de adopción";
+    } else if (animal.estado_actual === "enfermo") {
+      claseEstado = "estadoEnfermo";
+      textoEstado = "En tratamiento";
+    }
+
+    const imagenSrc = animal.fotografia || "./src/assets/logo.png";
+
+    tarjeta.innerHTML = `
+      <div class="contenedorImagenAnimal">
+          <img src="${imagenSrc}" alt="${animal.nombre}">
+          <div class="badgeEstadoFlotante ${claseEstado}">
+              <span class="puntoIndicador"></span>
+              <span class="textoBadge">${textoEstado}</span>
+          </div>
+      </div>
+      <div class="pieTarjeta">
+          <span class="nombreAnimal">${animal.nombre}</span>
+          <div class="badgeSexo ${claseSexo}">${textoSexo}</div>
+          <button class="botonFicha" data-id="${animal.id}">
+              <i class="fas fa-notes-medical"></i>Ficha
+          </button>
+      </div>
+    `;
+
+    const botonFicha = tarjeta.querySelector(".botonFicha");
+    botonFicha.addEventListener("click", () => {
+      abrirFichaAnimal(animal);
+    });
+
+    rejillaAnimales.appendChild(tarjeta);
+  });
+}
 
 async function abrirFichaAnimal(animal) {
   const modal = document.querySelector("#modalFichaAnimal");
@@ -119,8 +189,6 @@ async function abrirFichaAnimal(animal) {
     animal.motivo_entrada || "Sin especificar";
   document.querySelector("#fichaPersonalidad").textContent =
     animal.personalidad || "Sin especificar";
-  // document.querySelector("#fichaFoto") = animal.imagenSrc || "Sin especificar";
-  // fotografia: urlFotografia;
 
   const contenedorBotonEditar = document.querySelector("#contenedorBotonEditar");
   contenedorBotonEditar.innerHTML = "";
@@ -130,18 +198,20 @@ async function abrirFichaAnimal(animal) {
     // console.log("1. Datos de sesión recuperados:", datosSesion);
 
     if (datosSesion && datosSesion.token) {
-      const datosUser = await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
+      const datosUser =
+        await gestorLoginRegi.obtenerDatosUserLogueado(datosSesion);
       // console.log("2. Objeto completo recibido de obtenerDatosUserLogueado:", datosUser);
 
       // Verificamos si el rol viene anidado (ej: datosUser.data.rol) o directo (datosUser.rol)
-      const rolUsuario = datosUser?.rol || datosUser?.data?.rol || datosUser?.role;
+      const rolUsuario =
+        datosUser?.rol || datosUser?.data?.rol || datosUser?.role;
       // console.log("3. Rol detectado:", rolUsuario);
 
       if (
         rolUsuario &&
         (rolUsuario.toLowerCase() === "personal" ||
-         rolUsuario.toLowerCase() === "veterinario" ||
-         rolUsuario.toLowerCase() === "admin")
+          rolUsuario.toLowerCase() === "veterinario" ||
+          rolUsuario.toLowerCase() === "admin")
       ) {
         // console.log("4. ¡Permiso concedido! Creando botón de edición...");
         const btnEditar = document.createElement("button");
@@ -169,9 +239,9 @@ async function abrirFichaAnimal(animal) {
 
   modal.showModal();
 }
+
 // Esta parte es para modificar la ficha, no solo para poder verla, usa de base la anterior
 // pero está ampliada
-
 function iniciarEdicionAnimal(animal) {
   animalEnEdicion = animal;
   document.querySelector("#vistaLecturaFicha").style.display = "none";
@@ -190,6 +260,26 @@ document.addEventListener("click", (e) => {
   if (e.target && e.target.id === "btnCancelarEdicionAnimal") {
     document.querySelector("#formEditarAnimal").style.display = "none";
     document.querySelector("#vistaLecturaFicha").style.display = "block";
+  }
+
+  if (
+    e.target &&
+    (e.target.id === "btn-match" || e.target.closest("#btn-match"))
+  ) {
+    e.preventDefault();
+    cargarVistaAdopcion();
+  }
+
+  if (
+    e.target &&
+    (e.target.id === "btn-hero-match" || e.target.closest("#btn-hero-match"))
+  ) {
+    e.preventDefault();
+    cargarVistaAdopcion();
+  }
+
+  if (e.target && e.target.id === "btnCerrarModalFicha") {
+    document.querySelector("#modalFichaAnimal").close();
   }
 });
 
@@ -270,22 +360,23 @@ document.addEventListener("submit", async (e) => {
         throw new Error("Error en el servidor al actualizar");
       }
 
-      // alert("¡Ficha actualizada con éxito!");
+      const resultadoPut = await respuesta.json();
+      const animalActualizado = resultadoPut.data || {
+        ...animalEnEdicion,
+        ...datosActualizados,
+      };
+
+      animalesCargados = animalesCargados.map((item) =>
+        item.id === animalActualizado.id ? animalActualizado : item,
+      );
+
       document.querySelector("#modalFichaAnimal").close();
-      location.reload();
+      animalEnEdicion = null;
+      aplicarFiltros();
     } catch (err) {
       console.error(err);
       errorP.textContent = "No se pudieron guardar los cambios.";
       errorP.style.display = "block";
     }
-  }
-});
-
-document.addEventListener("DOMContentLoaded", () => {
-  const btnCerrar = document.querySelector("#btnCerrarModalFicha");
-  if (btnCerrar) {
-    btnCerrar.addEventListener("click", () => {
-      document.querySelector("#modalFichaAnimal").close();
-    });
   }
 });

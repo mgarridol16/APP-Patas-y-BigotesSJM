@@ -44,13 +44,13 @@
                     </a>
                 </li>
                 <li>
-                    <a href="./src/html/adoptar.html">
+                    <a href="#" id="btn-match">
                         <i class="fa-solid fa-heart-circle-plus"></i>
                         <span>MATCH</span>
                     </a>
                 </li>
                 <li>
-                    <a href="./src/html/dar-adopcion.html">
+                    <a href="#" id="btn-dar-adopcion">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                         <span>DAR EN ADOPCIÓN</span>
                     </a>
@@ -106,10 +106,10 @@
                     Rescatamos, rehabilitamos y encontramos hogares responsables donde reine el amor incondicional.
                 </p>
                 <div class="accionesHero">
-                    <a href="./src/html/adoptar.html" class="botonHeroPrimario">
+                    <a href="#" id="btn-hero-match" class="botonHeroPrimario">
                         <i class="fa-solid fa-heart-circle-plus"></i> Conoce a nuestros animales
                     </a>
-                    <a href="./src/html/dar-adopcion.html" class="botonHeroSecundario">
+                    <a href="#" id="btn-hero-dar-adopcion" class="botonHeroSecundario">
                         <i class="fa-solid fa-hand-holding-heart"></i> ¿Cómo colaborar?
                     </a>
                 </div>
@@ -151,6 +151,111 @@
             </div>
         </section>
     </main>
+
+    <dialog id="modalFichaAnimal" class="modal-ficha">
+        <div class="contenidoModalFicha">
+            <h2>Ficha del Animal</h2>
+            <div id="vistaLecturaFicha">
+                <div class="grupoFormulario">
+                    <div class="campoForm">
+                        <label>Nombre:</label>
+                        <p id="fichaNombre" class="textoDatoFicha"></p>
+                    </div>
+                    <div class="filaDoble">
+                        <div class="campoForm">
+                            <label>Especie:</label>
+                            <p id="fichaEspecie" class="textoDatoFicha"></p>
+                        </div>
+                        <div class="campoForm">
+                            <label>Raza:</label>
+                            <p id="fichaRaza" class="textoDatoFicha"></p>
+                        </div>
+                    </div>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label>Edad (años):</label>
+                            <p id="fichaEdad" class="textoDatoFicha"></p>
+                        </div>
+                        <div class="campoForm">
+                            <label>Sexo:</label>
+                            <p id="fichaSexo" class="textoDatoFicha"></p>
+                        </div>
+                        <div class="campoForm">
+                            <label>Tamaño:</label>
+                            <p id="fichaTamano" class="textoDatoFicha"></p>
+                        </div>
+                    </div>
+                    <div class="filaDoble">
+                        <div class="campoForm">
+                            <label>Peso (kg):</label>
+                            <p id="fichaPeso" class="textoDatoFicha"></p>
+                        </div>
+                        <div class="campoForm">
+                            <label>Fecha de Entrada:</label>
+                            <p id="fichaFecha" class="textoDatoFicha"></p>
+                        </div>
+                    </div>
+                    <div class="campoForm">
+                        <label>Motivo de Entrada:</label>
+                        <p id="fichaMotivo" class="textoDatoFicha"></p>
+                    </div>
+                    <div class="campoForm">
+                        <label>Personalidad / Comportamiento:</label>
+                        <p id="fichaPersonalidad" class="textoDatoFicha"></p>
+                    </div>
+                </div>
+                <div id="contenedorBotonEditar" class="accionesFormulario"></div>
+                <div class="accionesFormulario">
+                    <button type="button" id="btnCerrarModalFicha" class="btnCancelarRegister">Cerrar</button>
+                </div>
+            </div>
+
+            <form id="formEditarAnimal" class="oculto" style="display: none;">
+                <h3>Editar Ficha del Animal</h3>
+
+                <div class="grupoFormulario">
+                    <div class="campoForm">
+                        <label for="nombreAnimalEdit">Nombre:</label>
+                        <input type="text" id="nombreAnimalEdit" required>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="pesoAnimalEdit">Peso (kg):</label>
+                        <input type="number" step="0.1" id="pesoAnimalEdit">
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="estadoAnimalEdit">Estado actual:</label>
+                        <select id="estadoAnimalEdit">
+                            <option value="disponible">Disponible</option>
+                            <option value="tratamiento">En tratamiento</option>
+                            <option value="adoptado">Adoptado</option>
+                        </select>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="personalidadAnimalEdit">Personalidad / Comportamiento:</label>
+                        <textarea id="personalidadAnimalEdit" rows="3"></textarea>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="fotoAnimalEdit">Fotografía:</label>
+                        <input type="file" id="fotoAnimalEdit" accept="image/*">
+                    </div>
+
+                    <p id="mensajeErrorEdicionAnimal" style="color: red; font-size: 0.85rem; display: none;"></p>
+                </div>
+
+                <div class="accionesFormulario"
+                    style="display: flex; flex-direction: row; gap: 10px; margin-top: 15px; width: 100%;">
+                    <button type="submit" class="botonEnviarFormulario" style="flex: 1; margin: 0;">Guardar
+                        Cambios</button>
+                    <button type="button" id="btnCancelarEdicionAnimal" class="btnCancelarRegister"
+                        style="flex: 1; margin: 0;">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
 
     <dialog id="modalRegister">
         <h2>Registrar Usuario</h2>
@@ -374,7 +479,6 @@
         <h2>Editar horarios</h2>
         <form id="formEditarHorarios">
             <p id="nombreTrabajadorHorarios"></p>
-
 
             <div class="filaDia">
                 <label for="horaLunesInicio">Lunes:</label>
@@ -817,6 +921,8 @@
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>
     <script type="module" src="./src/mainEditUser.js"></script>
+    <script type="module" src="./src/mainAdoptar.js"></script>
+    <script type="module" src="./src/mainDarAdopcion.js"></script>
 </body>
 
 </html>
