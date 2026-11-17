@@ -1652,3 +1652,241 @@ input:disabled {
     width: min(280px, calc(100vw - 24px));
   }
 }
+
+/* instalaciones.html: todos los estilos de la página de instalaciones se agrupan debajo de este marcador. */
+/* Ocupa el ancho disponible y separa el título de la rejilla de tarjetas. */
+.seccionInstalaciones {
+    width: 100%;
+}
+
+.cabeceraInstalaciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.seccionInstalaciones h1 {
+    margin-bottom: 16px;
+    color: #000000;
+    font-size: 1.3rem;
+}
+
+.btnCrearInstalacion,
+.btnCancelarInstalacion,
+.btnEliminarInstalacion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    color: #ffffff;
+    background-color: var(--color-principal);
+    cursor: pointer;
+}
+
+.btnCrearInstalacion:hover {
+    background-color: var(--color-secundario);
+}
+
+.btnCrearInstalacion.oculto {
+    display: none;
+}
+
+.btnCrearInstalacion:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.modalInstalacion {
+    width: min(520px, calc(100% - 32px));
+    max-height: 90vh;
+    margin: auto;
+    padding: 24px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.modalInstalacion::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modalInstalacion h2 {
+    margin-bottom: 18px;
+    color: var(--color-principal);
+}
+
+.modalInstalacion label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 600;
+}
+
+.modalInstalacion input,
+.modalInstalacion select,
+.modalInstalacion textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #a6a6a6;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.modalInstalacion textarea {
+    resize: vertical;
+}
+
+.mensajeFormularioInstalacion {
+    margin-top: 12px;
+    color: #a32020;
+}
+
+.accionesFormularioInstalacion {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btnCancelarInstalacion {
+    background-color: #666666;
+}
+
+.btnCancelarInstalacion:hover {
+    background-color: #4a4a4a;
+}
+
+.btnEliminarInstalacion {
+    margin-right: auto;
+    background-color: #a32020;
+}
+
+.btnEliminarInstalacion:hover {
+    background-color: #7d1717;
+}
+
+.btnEliminarInstalacion:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.accionesTarjetaInstalacion {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.btnEditarInstalacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 5px;
+    color: #ffffff;
+    background-color: var(--color-principal);
+    cursor: pointer;
+}
+
+.btnEditarInstalacion:hover {
+    background-color: var(--color-secundario);
+}
+
+/* Organiza las instalaciones en dos columnas con separación uniforme. */
+.rejillaInstalaciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 48px;
+    width: 100%;
+    padding: 4px;
+}
+
+/* Apariencia común y distribución interna de cada tarjeta de instalación. */
+.tarjetaInstalacion {
+    width: 100%;
+    min-height: 108px;
+    padding: 8px;
+    border: 1px solid #a6a6a6;
+    border-radius: 6px;
+    background-color: #f2e3d0;
+    text-align: left;
+}
+
+.tarjetaInstalacionInactiva {
+    opacity: 0.7;
+}
+
+.tarjetaInstalacion h2 {
+    margin-bottom: 6px;
+    color: #000000;
+    font-size: 0.75rem;
+    font-weight: normal;
+}
+
+.contenidoTarjetaInstalacion {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Reserva un cuadro fijo para el icono sin reducirlo si falta espacio. */
+.imagenInstalacion {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #a6a6a6;
+    border-radius: 6px;
+    background-color: #ffffff;
+}
+
+.imagenInstalacion i {
+    color: #a85d2a;
+    font-size: 2.5rem;
+}
+
+/* Coloca los datos y el indicador de ocupación en una columna flexible. */
+.datosInstalacion {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #000000;
+    font-size: 0.7rem;
+}
+
+.campoInstalacion {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* Mantiene los valores alineados y evita que textos largos desborden la tarjeta. */
+.campoInstalacion span:last-child {
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+/* Fondo de la barra; el elemento interior representa el porcentaje ocupado. */
+.barraProgresoInstalacion {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: #d9d9d9;
+}
+
+.barraProgresoInstalacion span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background-color: #32ee00;
+}

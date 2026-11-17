@@ -53,6 +53,9 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 });
 
 Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
+    Route::delete('instalaciones/{id}', [InstalacionController::class, 'eliminarInstalacion'])->whereNumber('id');
+    Route::patch('instalaciones/{id}', [InstalacionController::class, 'editarInstalacion'])->whereNumber('id');
+    Route::post('instalaciones/desactivar', [InstalacionController::class, 'desactivarInstalacion']);
     Route::post('instalaciones', [InstalacionController::class, 'registrarInstalacion']);
     Route::get('instalaciones', [InstalacionController::class, 'planoInstalaciones']);
     Route::post('instalaciones/consultar-capacidad', [InstalacionController::class, 'consultarCapacidad']);
