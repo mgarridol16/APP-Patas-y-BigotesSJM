@@ -32,6 +32,7 @@ class InstalacionApiTest extends TestCase
             'zona',
             'capacidadMax',
             'animalesAlojados',
+            'activa',
             'estadoLimpieza',
             'estadoManteniemiento',
             'observaciones',
@@ -53,6 +54,7 @@ class InstalacionApiTest extends TestCase
             ->assertJsonPath('data.zona', 'perros')
             ->assertJsonPath('data.capacidadMax', 4)
             ->assertJsonPath('data.animalesAlojados', 0)
+            ->assertJsonPath('data.activa', true)
             ->assertJsonPath('data.estadoManteniemiento', 'Óptimo')
             ->assertJsonPath('data.fechaUltimaLimpieza', '2026-06-01')
             ->assertJsonMissingPath('data.identificador')
@@ -65,6 +67,61 @@ class InstalacionApiTest extends TestCase
             'capacidadMax' => 4,
             'animalesAlojados' => 0,
             'estadoManteniemiento' => 'Óptimo',
+        ]);
+    }
+
+    public function test_a_non_administrator_cannot_create_an_installation(): void
+    {
+        Sanctum::actingAs(User::create([
+            'name' => 'Adoptante',
+            'email' => 'adoptante@example.com',
+            'password' => 'password',
+            'rol' => 'adoptante',
+        ]));
+
+        $this->postJson('/api/instalaciones', [
+            'zona' => 'perros',
+            'capacidadMax' => 4,
+        ])->assertForbidden();
+
+        $this->assertDatabaseCount('instalaciones', 0);
+    }
+
+    public function test_an_administrator_can_delete_an_installation(): void
+    {
+        $instalacion = Instalacion::create([
+            'zona' => 'perros',
+            'capacidadMax' => 4,
+        ]);
+
+        $this->deleteJson('/api/instalaciones/'.$instalacion->id)
+            ->assertOk()
+            ->assertJsonPath('message', 'Instalación eliminada con éxito.');
+
+        $this->assertDatabaseMissing('instalaciones', [
+            'id' => $instalacion->id,
+        ]);
+    }
+
+    public function test_a_non_administrator_cannot_delete_an_installation(): void
+    {
+        $instalacion = Instalacion::create([
+            'zona' => 'perros',
+            'capacidadMax' => 4,
+        ]);
+
+        Sanctum::actingAs(User::create([
+            'name' => 'Adoptante',
+            'email' => 'adoptante-delete@example.com',
+            'password' => 'password',
+            'rol' => 'adoptante',
+        ]));
+
+        $this->deleteJson('/api/instalaciones/'.$instalacion->id)
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('instalaciones', [
+            'id' => $instalacion->id,
         ]);
     }
 
@@ -84,6 +141,76 @@ class InstalacionApiTest extends TestCase
             'capacidadMax' => 4,
         ])->assertUnprocessable()
             ->assertJsonValidationErrors('zona');
+    }
+
+    public function test_it_updates_installation_fields(): void
+    {
+        $instalacion = Instalacion::create([
+            'zona' => 'perros',
+            'capacidadMax' => 4,
+            'animalesAlojados' => 2,
+        ]);
+
+        $this->patchJson('/api/instalaciones/'.$instalacion->id, [
+            'zona' => 'enfermeria',
+            'capacidadMax' => 5,
+            'animalesAlojados' => 3,
+            'estadoLimpieza' => 'limpia',
+            'estadoManteniemiento' => 'optimo',
+            'observaciones' => 'Actualización de prueba',
+            'fechaUltimaLimpieza' => '2026-11-16',
+            'fechaProximaLimpieza' => '2026-11-23',
+        ])->assertOk()
+            ->assertJsonPath('data.zona', 'enfermeria')
+            ->assertJsonPath('data.capacidadMax', 5)
+            ->assertJsonPath('data.animalesAlojados', 3)
+            ->assertJsonPath('data.estadoLimpieza', 'limpia')
+            ->assertJsonPath('data.estadoManteniemiento', 'optimo')
+            ->assertJsonPath('data.observaciones', 'Actualización de prueba');
+
+        $this->assertDatabaseHas('instalaciones', [
+            'id' => $instalacion->id,
+            'fechaUltimaLimpieza' => '2026-11-16',
+            'fechaProximaLimpieza' => '2026-11-23',
+        ]);
+    }
+
+    public function test_it_can_activate_and_deactivate_an_installation_when_editing_it(): void
+    {
+        $instalacion = Instalacion::create([
+            'zona' => 'perros',
+            'capacidadMax' => 4,
+        ]);
+
+        $this->patchJson('/api/instalaciones/'.$instalacion->id, [
+            'activa' => false,
+        ])->assertOk()
+            ->assertJsonPath('data.activa', false);
+
+        $this->getJson('/api/instalaciones')
+            ->assertOk()
+            ->assertJsonPath('data.0.activa', false);
+
+        $this->patchJson('/api/instalaciones/'.$instalacion->id, [
+            'activa' => true,
+        ])->assertOk()
+            ->assertJsonPath('data.activa', true);
+    }
+
+    public function test_it_rejects_an_update_that_sets_capacity_below_current_occupancy(): void
+    {
+        $instalacion = Instalacion::create([
+            'zona' => 'perros',
+            'capacidadMax' => 4,
+            'animalesAlojados' => 3,
+        ]);
+
+        $this->patchJson('/api/instalaciones/'.$instalacion->id, [
+            'capacidadMax' => 2,
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('animalesAlojados');
+
+        $this->assertSame(4, $instalacion->fresh()->capacidadMax);
     }
 
     public function test_it_returns_installation_capacity_and_available_spaces(): void
@@ -124,6 +251,24 @@ class InstalacionApiTest extends TestCase
             'zona' => 'Perro',
         ])->assertUnprocessable()
             ->assertJsonValidationErrors('zona');
+
+        $this->assertSame(0, $installation->fresh()->animalesAlojados);
+    }
+
+    public function test_it_does_not_allow_animals_in_a_deactivated_installation(): void
+    {
+        $installation = Instalacion::create([
+            'zona' => 'Perro',
+            'capacidadMax' => 4,
+            'activa' => false,
+        ]);
+
+        $this->postJson('/api/instalaciones/comprobar-compatibilidad', [
+            'id' => $installation->id,
+            'zona' => 'Perro',
+        ])->assertUnprocessable()
+            ->assertJsonPath('message', 'La instalación está desactivada y no se pueden alojar animales.')
+            ->assertJsonValidationErrors('id');
 
         $this->assertSame(0, $installation->fresh()->animalesAlojados);
     }
@@ -209,5 +354,33 @@ class InstalacionApiTest extends TestCase
         $this->getJson('/api/instalaciones')
             ->assertOk()
             ->assertJsonPath('data.0.capacidadMax', 4);
+    }
+
+    public function test_it_deactivates_without_deleting_and_keeps_the_installation_in_the_admin_list(): void
+    {
+        $deactivated = Instalacion::create([
+            'zona' => 'gatos',
+            'capacidadMax' => 4,
+        ]);
+        $active = Instalacion::create([
+            'zona' => 'perros',
+            'capacidadMax' => 6,
+        ]);
+
+        $this->postJson('/api/instalaciones/desactivar', [
+            'id' => $deactivated->id,
+        ])->assertOk()
+            ->assertJsonPath('message', 'Instalación desactivada con éxito.');
+
+        $this->assertDatabaseHas('instalaciones', [
+            'id' => $deactivated->id,
+            'activa' => false,
+        ]);
+
+        $this->getJson('/api/instalaciones')
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonPath('data.0.activa', false)
+            ->assertJsonPath('data.1.id', $active->id);
     }
 }

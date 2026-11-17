@@ -17,6 +17,7 @@ class Instalacion extends Model
         'zona',
         'capacidadMax',
         'animalesAlojados',
+        'activa',
         'estadoLimpieza',
         'estadoManteniemiento',
         'observaciones',
@@ -24,9 +25,14 @@ class Instalacion extends Model
         'fechaProximaLimpieza',
     ];
 
+    protected $attributes = [
+        'activa' => true,
+    ];
+
     protected $casts = [
         'capacidadMax' => 'integer',
         'animalesAlojados' => 'integer',
+        'activa' => 'boolean',
         'fechaUltimaLimpieza' => 'date:Y-m-d',
         'fechaProximaLimpieza' => 'date:Y-m-d',
     ];

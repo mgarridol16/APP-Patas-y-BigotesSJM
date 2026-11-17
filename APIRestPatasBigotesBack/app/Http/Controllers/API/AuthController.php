@@ -35,6 +35,7 @@ public function register(Request $request)
     $success = [
     'id' => $user->id,
     'name' => $user->name,
+    'rol' => $user->rol,
     'token' => $tokenResult->plainTextToken,
     'expires_at' => $tokenResult->accessToken->expires_at ==null ? null: $tokenResult->accessToken->expires_at->toDateTimeString()
     ];

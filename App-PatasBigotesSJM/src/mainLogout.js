@@ -11,6 +11,7 @@ if (btnLogout) {
             const logoutExitoso = await gestorLoginRegi.logout(datosSesion);
             if (logoutExitoso) {
                 mostrarUI.cambiarMenuAUserLogout();
+                window.dispatchEvent(new CustomEvent("sesion:cerrada"));
             }
         }
     });
