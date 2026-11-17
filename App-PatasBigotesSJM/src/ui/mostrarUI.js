@@ -66,6 +66,7 @@ export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
     const liPersonal = document.querySelector("#li-personal");
     const liTurnos = document.querySelector("#li-turnos");
+    const liGestionAnimales = document.querySelector("#li-gestionAnimales");
 
     if (liPanelAdmin) {
         if (rol === "admin") {
@@ -88,6 +89,14 @@ export const mostrarMenuSegunRol = (rol) => {
             liTurnos.classList.remove("oculto");
         } else {
             liTurnos.classList.add("oculto");
+        }
+    }
+
+    if (liGestionAnimales) {
+        if (rol === "admin" || rol === "veterinario" || rol === "personal") {
+            liGestionAnimales.classList.remove("oculto");
+        } else {
+            liGestionAnimales.classList.add("oculto");
         }
     }
 };
@@ -368,6 +377,137 @@ export const pintarTablaTurnos = (trabajadores, puedeEditar) => {
 
     tabla.append(tbody);
     contenedorPrincipal.append(tabla);
+};
+
+export const pintarTarjetasAnimales = (animales, rol, miTrabajadorId) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Gestión de animales";
+    contenedorPrincipal.append(h2);
+
+    const rejilla = document.createElement("div");
+    rejilla.className = "rejillaAnimales";
+
+    if (animales.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "No hay animales en este momento.";
+        rejilla.append(p);
+        contenedorPrincipal.append(rejilla);
+        return;
+    }
+
+    animales.forEach((animal) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjetaAnimal";
+
+        const esMacho = animal.sexo && animal.sexo.toLowerCase() === "macho";
+        const iconoSexo = esMacho ? "fa-solid fa-mars" : "fa-solid fa-venus";
+        const textoSexo = esMacho ? "Macho" : "Hembra";
+        const claseSexo = esMacho ? "badgeMacho" : "badgeHembra";
+
+        let claseEstado = "estadoDisponible";
+        let textoEstado = "Disponible";
+
+        if (animal.estado_actual === "adoptado") {
+            claseEstado = "estadoAdoptado";
+            textoEstado = "Adoptado";
+        } else if (animal.estado_actual === "tratamiento" || animal.estado_actual === "proceso") {
+            claseEstado = "estadoTratamiento";
+            textoEstado = "Proceso de adopción";
+        } else if (animal.estado_actual === "enfermo") {
+            claseEstado = "estadoEnfermo";
+            textoEstado = "En tratamiento";
+        }
+
+        const imagenSrc = animal.fotografia || "./src/assets/logo.png";
+
+        const contenedorImagen = document.createElement("div");
+        contenedorImagen.className = "contenedorImagenAnimal";
+
+        const img = document.createElement("img");
+        img.src = imagenSrc;
+        img.alt = animal.nombre;
+        contenedorImagen.append(img);
+
+        const badgeEstado = document.createElement("div");
+        badgeEstado.className = "badgeEstadoFlotante " + claseEstado;
+
+        const punto = document.createElement("span");
+        punto.className = "puntoIndicador";
+
+        const textoBadge = document.createElement("span");
+        textoBadge.className = "textoBadge";
+        textoBadge.textContent = textoEstado;
+
+        badgeEstado.append(punto, textoBadge);
+        contenedorImagen.append(badgeEstado);
+        tarjeta.append(contenedorImagen);
+
+        const pie = document.createElement("div");
+        pie.className = "pieTarjeta";
+
+        const nombre = document.createElement("span");
+        nombre.className = "nombreAnimal";
+        nombre.textContent = animal.nombre;
+        pie.append(nombre);
+
+        const badgeSexo = document.createElement("div");
+        badgeSexo.className = "badgeSexo " + claseSexo;
+
+        const icono = document.createElement("i");
+        icono.className = iconoSexo;
+
+        badgeSexo.append(icono);
+        badgeSexo.append(" " + textoSexo);
+        pie.append(badgeSexo);
+
+        const botones = document.createElement("div");
+        botones.className = "botonesTarjetaAnimal";
+
+        const btnFicha = document.createElement("button");
+        btnFicha.className = "botonFicha btnFichaGestion";
+        btnFicha.name = animal.id;
+        btnFicha.textContent = "Ficha";
+        botones.append(btnFicha);
+
+        if (rol === "admin") {
+            const btnAsociar = document.createElement("button");
+            btnAsociar.className = "btnAsociarVets";
+            btnAsociar.name = animal.id;
+            btnAsociar.textContent = "Asociar vets";
+            botones.append(btnAsociar);
+
+            animal.veterinarios.forEach((vet) => {
+                const btnQuitar = document.createElement("button");
+                btnQuitar.className = "btnDesasociarVet";
+                btnQuitar.name = animal.id;
+                btnQuitar.dataset.vetId = vet.id;
+                btnQuitar.title = "Quitar a " + vet.nombre;
+                btnQuitar.textContent = "Desvincular";
+                botones.append(btnQuitar);
+            });
+        }
+
+        if (rol === "veterinario" && miTrabajadorId) {
+            const estaAsociado = animal.veterinarios.some((v) => v.id === miTrabajadorId);
+
+            if (estaAsociado) {
+                const btnDesasociar = document.createElement("button");
+                btnDesasociar.className = "btnDesasociarVet";
+                btnDesasociar.name = animal.id;
+                btnDesasociar.dataset.vetId = miTrabajadorId;
+                btnDesasociar.textContent = "Desvincularme";
+                botones.append(btnDesasociar);
+            }
+        }
+
+        pie.append(botones);
+        tarjeta.append(pie);
+        rejilla.append(tarjeta);
+    });
+
+    contenedorPrincipal.append(rejilla);
 };
 
 export const pintarHome = () => {

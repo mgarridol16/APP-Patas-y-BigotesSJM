@@ -56,8 +56,14 @@
                         <span>TURNOS</span>
                     </a>
                 </li>
-                <li>
-                    <a href="#" class="oculto">
+                <li id="li-gestionAnimales" class="oculto">
+                    <a href="#" id="btn-gestionAnimales">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>GESTIÓN ANIMALES</span>
+                    </a>
+                </li>
+                <li id="li-instalaciones" class="oculto">
+                    <a href="#">
                         <i class="fa-solid fa-building"></i>
                         <span>INSTALACIONES</span>
                     </a>
@@ -282,8 +288,8 @@
                 <option value="veterinario">veterinario</option>
             </select>
 
-            <label for="especialidadTrabajadorCreate">Especialidad (solo veterinarios):</label>
-            <input type="text" id="especialidadTrabajadorCreate" name="especialidad" placeholder="Escribe la especialidad" disabled>
+            <label for="especialidadTrabajadorCreate">Especialidad:</label>
+            <input type="text" id="especialidadTrabajadorCreate" name="especialidad" placeholder="Escribe la especialidad">
 
             <label for="disponibilidadTrabajadorCreate">Disponibilidad:</label>
             <select id="disponibilidadTrabajadorCreate" name="disponibilidad">
@@ -326,8 +332,8 @@
                 <option value="veterinario">veterinario</option>
             </select>
 
-            <label for="especialidadTrabajadorEdit">Especialidad (solo veterinarios):</label>
-            <input type="text" id="especialidadTrabajadorEdit" name="especialidad" placeholder="Escribe la especialidad" disabled>
+            <label for="especialidadTrabajadorEdit">Especialidad:</label>
+            <input type="text" id="especialidadTrabajadorEdit" name="especialidad" placeholder="Escribe la especialidad">
 
             <label for="disponibilidadTrabajadorEdit">Disponibilidad:</label>
             <select id="disponibilidadTrabajadorEdit" name="disponibilidad">
@@ -790,6 +796,83 @@
         </form>
     </dialog>
 
+    <dialog id="modalAsociarVets">
+        <h2>Asociar veterinarios a <span id="nombreAnimalAsociar"></span></h2>
+        <form id="formAsociarVets">
+            <div id="contenedorCheckVets"></div>
+
+            <p id="mensajeErrorAsociar" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+            <button type="submit" class="btnEditUser">Guardar</button>
+            <button type="button" id="btnCancelarAsociar" class="btnCancelarEdit">Cancelar</button>
+        </form>
+    </dialog>
+
+    <dialog id="modalFichaAnimalGestion">
+        <h2>Ficha del animal</h2>
+        <div id="vistaLecturaFichaGestion">
+            <div class="campoFicha">
+                <label>Nombre:</label>
+                <p id="fichaGestionNombre"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Especie:</label>
+                <p id="fichaGestionEspecie"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Raza:</label>
+                <p id="fichaGestionRaza"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Edad:</label>
+                <p id="fichaGestionEdad"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Sexo:</label>
+                <p id="fichaGestionSexo"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Tamaño:</label>
+                <p id="fichaGestionTamano"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Peso:</label>
+                <p id="fichaGestionPeso"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Fecha de entrada:</label>
+                <p id="fichaGestionFecha"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Motivo de entrada:</label>
+                <p id="fichaGestionMotivo"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Personalidad:</label>
+                <p id="fichaGestionPersonalidad"></p>
+            </div>
+            <div class="campoFicha">
+                <label>Veterinarios asignados:</label>
+                <ul id="fichaGestionVeterinarios"></ul>
+            </div>
+        </div>
+
+        <div id="bloqueEstadoFicha" class="oculto">
+            <label for="selectEstadoFicha">Estado del animal:</label>
+            <select id="selectEstadoFicha">
+                <option value="disponible">Disponible</option>
+                <option value="enfermo">Enfermo</option>
+                <option value="tratamiento">En tratamiento</option>
+                <option value="adoptado">Adoptado</option>
+            </select>
+            <button type="button" id="btnGuardarEstado" class="btnCancelarEdit">Guardar estado</button>
+            <p id="mensajeErrorEstado" style="color: red; font-size: 0.85rem; display: none;"></p>
+        </div>
+
+        <button type="button" id="btnCerrarFichaGestion" class="btnCancelarEdit">Cerrar</button>
+    </dialog>
+
+    <script type="module" src="./src/mainGestionAnimales.js"></script>
     <script type="module" src="./src/mainUsers.js"></script>
     <script type="module" src="./src/mainAdmin.js"></script>
     <script type="module" src="./src/mainTrabajadores.js"></script>
