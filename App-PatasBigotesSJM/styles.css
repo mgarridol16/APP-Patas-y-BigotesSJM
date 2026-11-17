@@ -1346,8 +1346,128 @@ input:disabled {
 }
 
 .cabeceraMovil,
-.overlayMenu {
+.fondoMenuMovil {
   display: none;
+}
+
+.panelFiltrosAnimales {
+  position: fixed;
+  top: 220px;
+  right: 24px;
+  left: auto;
+  margin: 0;
+  padding: 0;
+  z-index: 60;
+}
+
+.btnToggleFiltros {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-fondo);
+  background-color: var(--color-principal);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.contenidoFiltros {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  width: 270px;
+  max-height: 70vh;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-acento);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  z-index: 70;
+}
+
+.contenidoFiltros.abierto {
+  display: flex;
+}
+
+.grupoFiltro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-acento);
+  border-radius: 10px;
+  background-color: var(--color-gris-claro);
+}
+
+.grupoFiltro legend {
+  padding: 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-principal);
+  font-family: var(--fuente-titulos);
+}
+
+.grupoFiltro label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  font-size: 0.86rem;
+  color: #2f2c2a;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-acento);
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+}
+
+.grupoFiltro input[type="checkbox"] {
+  accent-color: var(--color-principal);
+  margin: 0;
+}
+
+.grupoFiltro label:hover {
+  border-color: var(--color-principal);
+  background-color: #eef5f6;
+}
+
+.grupoFiltro input[type="checkbox"] {
+  accent-color: var(--color-principal);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.grupoFiltro label:has(input[type="checkbox"]:checked) {
+  background-color: var(--color-principal);
+  border-color: var(--color-principal);
+  color: var(--color-fondo);
+  font-weight: bold;
+}
+
+.btnToggleFiltros:hover {
+  background-color: var(--color-secundario);
+}
+
+#btnLimpiarFiltros {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 /* Tablet y móvil */
@@ -1415,7 +1535,7 @@ input:disabled {
     transform: translateX(0);
   }
 
-  .overlayMenu.abierto {
+  .fondoMenuMovil.abierto {
     display: block;
     position: fixed;
     inset: 0;
@@ -1445,6 +1565,17 @@ input:disabled {
     display: block;
     overflow-x: auto;
     white-space: nowrap;
+  }
+
+  .panelFiltrosAnimales {
+    top: 235px;
+    right: 16px;
+    left: auto;
+    margin: 0;
+  }
+
+  .contenidoFiltros {
+    width: 250px;
   }
 }
 
@@ -1508,5 +1639,16 @@ input:disabled {
 
   header.menuNav nav ul {
     margin-top: 10px;
+  }
+
+  .panelFiltrosAnimales {
+    top: 250px;
+    right: 12px;
+    left: auto;
+    margin: 0;
+  }
+
+  .contenidoFiltros {
+    width: min(280px, calc(100vw - 24px));
   }
 }

@@ -1,6 +1,5 @@
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
 
-
 export const pintarCargando = () => {
     const mensajeError = document.querySelector("#mensajeErrorDarAdopcion");
     if (mensajeError) {
@@ -33,13 +32,11 @@ export const pintarError = () => {
     h2.style = "color:red";
     h2.innerText = "No se ha podido registrar el usuario...";
     contenedorPrincipal.appendChild(h2);
-}
-
-
+};
 
 export const limpiarPrincipal = () => {
     window.location.reload();
-}
+};
 
 export const cambiarMenuAUserLogueado = () => {
     const divInvitado = document.querySelector("#botones-invitado");
@@ -60,7 +57,6 @@ export const cambiarMenuAUserLogout = () => {
         divLogueado.classList.add("oculto");
     }
 };
-
 
 export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
@@ -124,7 +120,6 @@ export const limpiarErrorModal = (elementoError) => {
         elementoError.style.display = "none";
     }
 };
-
 
 export const pintarTablaUsers = (users) => {
     contenedorPrincipal.innerHTML = "";
@@ -536,7 +531,8 @@ export const pintarHome = () => {
     acciones.className = "accionesHero";
 
     const botonMatch = document.createElement("a");
-    botonMatch.href = "./src/html/adoptar.html";
+    botonMatch.href = "#";
+    botonMatch.id = "btn-hero-match";
     botonMatch.className = "botonHeroPrimario";
 
     const iconoMatch = document.createElement("i");
@@ -545,7 +541,8 @@ export const pintarHome = () => {
     botonMatch.append(" Conoce a nuestros animales");
 
     const botonColaborar = document.createElement("a");
-    botonColaborar.href = "./src/html/dar-adopcion.html";
+    botonColaborar.href = "#";
+    botonColaborar.id = "btn-hero-dar-adopcion";
     botonColaborar.className = "botonHeroSecundario";
 
     const iconoColaborar = document.createElement("i");
@@ -620,6 +617,173 @@ export const pintarHome = () => {
     contenedorPrincipal.append(hero, nosotros, impacto);
 };
 
+export const pintarAdopcion = () => {
+    if (!contenedorPrincipal) return;
+    contenedorPrincipal.innerHTML = "";
+
+    contenedorPrincipal.innerHTML = `
+        <section class="seccionHeroAdopcion">
+            <h1>Nuestros Animales en Adopción</h1>
+            <p>Conoce a los animales disponibles en nuestra protectora y filtra por especie, tamaño y estado.</p>
+        </section>
+
+        <section class="panelFiltrosAnimales" id="panelFiltrosAnimales">
+            <button type="button" id="btnToggleFiltros" class="btnToggleFiltros" aria-expanded="false">
+                <span><i class="fa-solid fa-sliders"></i> Filtros</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <div class="contenidoFiltros" id="contenidoFiltros">
+                <fieldset class="grupoFiltro">
+                    <legend>Especie</legend>
+                    <label><input type="checkbox" name="filtroEspecie" value="perro"> Perro</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="gato"> Gato</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="conejo"> Conejo</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="ave"> Ave</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="otro"> Otro</label>
+                </fieldset>
+
+                <fieldset class="grupoFiltro">
+                    <legend>Tamaño</legend>
+                    <label><input type="checkbox" name="filtroTamano" value="pequeno"> Pequeño</label>
+                    <label><input type="checkbox" name="filtroTamano" value="mediano"> Mediano</label>
+                    <label><input type="checkbox" name="filtroTamano" value="grande"> Grande</label>
+                </fieldset>
+
+                <fieldset class="grupoFiltro">
+                    <legend>Estado</legend>
+                    <label><input type="checkbox" name="filtroEstado" value="disponible"> Disponible</label>
+                    <label><input type="checkbox" name="filtroEstado" value="tratamiento"> En tratamiento / Proceso</label>
+                    <label><input type="checkbox" name="filtroEstado" value="adoptado"> Adoptado</label>
+                    <label><input type="checkbox" name="filtroEstado" value="enfermo"> Enfermo</label>
+                </fieldset>
+
+                <button type="button" id="btnLimpiarFiltros" class="btnCancelarRegister">Limpiar filtros</button>
+            </div>
+        </section>
+
+        <section class="rejillaAnimales" id="rejillaAnimales"></section>
+    `;
+};
+
+export const pintarDarAdopcion = () => {
+    if (!contenedorPrincipal) return;
+    contenedorPrincipal.innerHTML = "";
+
+    contenedorPrincipal.innerHTML = `
+        <section class="seccionFormularioContenedor">
+            <form action="" class="formDarAdopcion" id="formDarAdopcion">
+                <div class="grupoFormulario">
+                    <h3>1. Información Básica</h3>
+                    <div class="filaDoble">
+                        <div class="campoForm">
+                            <label for="nombreAnimal">Nombre del animal</label>
+                            <input type="text" id="nombreAnimal" name="nombreAnimal" placeholder="Ej. Luna" required>
+                        </div>
+                        <div class="campoForm">
+                            <label for="especieAnimal">Especie</label>
+                            <select name="especieAnimal" id="especieAnimal" required>
+                                <option value="" disabled selected>-- Seleccione una especie --</option>
+                                <option value="perro">Perro</option>
+                                <option value="gato">Gato</option>
+                                <option value="conejo">Conejo</option>
+                                <option value="ave">Ave</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label for="razaAnimal">Raza</label>
+                            <input type="text" id="razaAnimal" name="razaAnimal"
+                                placeholder="Ej. Mestizo / Común europeo">
+                        </div>
+                        <div class="campoForm">
+                            <label for="edadAnimal">Edad aproximada</label>
+                            <input type="number" name="edadAnimal" id="edadAnimal" min="0" max="30" step="0.1"
+                                placeholder="En años" required>
+                        </div>
+                        <div class="campoForm">
+                            <label for="sexoAnimal">Sexo</label>
+                            <select name="sexoAnimal" id="sexoAnimal" required>
+                                <option value="" disabled selected>-- Seleccionar --</option>
+                                <option value="macho">Macho</option>
+                                <option value="hembra">Hembra</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>2. Aspecto Físico y Salud</h3>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label for="tamanoAnimal">Tamaño</label>
+                            <select name="tamanoAnimal" id="tamanoAnimal">
+                                <option value="pequeno">Pequeño (menos de 10kg)</option>
+                                <option value="mediano" selected>Mediano (10kg - 25kg)</option>
+                                <option value="grande">Grande (más de 25kg)</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="pesoAnimal">Peso (kg)</label>
+                            <input type="number" step="0.1" id="pesoAnimal" name="pesoAnimal" placeholder="Ej. 12.5">
+                        </div>
+                        <div class="campoForm">
+                            <label for="vacunadoAnimal">¿Está vacunado?</label>
+                            <select name="vacunadoAnimal" id="vacunadoAnimal">
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+                                <option value="no_sabe">No lo sé</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="esterilizadoAnimal">¿Está esterilizado?</label>
+                            <select name="esterilizadoAnimal" id="esterilizadoAnimal">
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+                                <option value="no_sabe">No lo sé</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>3. Carácter, Historia y Fotografías</h3>
+                    <div class="filaDoble">
+                        <div class="campoForm">
+                            <label for="fechaEntrada">Fecha de entrada *</label>
+                            <input type="date" id="fechaEntrada" name="fechaEntrada" required>
+                        </div>
+                        <div class="campoForm">
+                            <label for="fotosAnimal">Fotografías del animal</label>
+                            <input type="file" id="fotosAnimal" name="fotosAnimal" accept="image/*" multiple>
+                        </div>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="personalidadAnimal">Personalidad / Comportamiento</label>
+                        <textarea id="personalidadAnimal" name="personalidadAnimal" rows="3"
+                            placeholder="¿Cómo es con otros animales, niños, personas desconocidas? ¿Es activo o tranquilo?"></textarea>
+                    </div>
+
+                    <div class="campoForm">
+                        <label for="motivoAdopcion">Motivo por el que se da en adopción / Entrada *</label>
+                        <textarea id="motivoAdopcion" name="motivoAdopcion" rows="2" required
+                            placeholder="Breve explicación de la situación actual del animal..."></textarea>
+                    </div>
+                </div>
+
+                <p id="mensajeErrorDarAdopcion" class="mensajeError oculto"
+                    style="color: red; font-size: 0.85rem; margin-top: 10px;"></p>
+
+                <div class="accionesFormulario">
+                    <button type="submit" class="botonEnviarFormulario">Publicar Solicitud de Adopción</button>
+                </div>
+            </form>
+        </section>
+    `;
+};
 
 export const actualizarFotosEnPagina = (url) => {
     document.querySelectorAll(".fotoPerfil").forEach((img) => {
