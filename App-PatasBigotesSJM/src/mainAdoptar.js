@@ -37,6 +37,16 @@ export async function cargarVistaAdopcion() {
 }
 
 function configurarEventosFiltros() {
+  const btnToggleFiltros = document.getElementById("btnToggleFiltros");
+  const contenidoFiltros = document.getElementById("contenidoFiltros");
+
+  if (btnToggleFiltros && contenidoFiltros) {
+    btnToggleFiltros.addEventListener("click", () => {
+      const estaAbierto = contenidoFiltros.classList.toggle("abierto");
+      btnToggleFiltros.setAttribute("aria-expanded", String(estaAbierto));
+    });
+  }
+
   const panelFiltros = document.getElementById("panelFiltrosAnimales");
   if (panelFiltros) {
     panelFiltros.addEventListener("change", (event) => {

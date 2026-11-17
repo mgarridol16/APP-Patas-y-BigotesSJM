@@ -488,31 +488,38 @@ export const pintarAdopcion = () => {
         </section>
 
         <section class="panelFiltrosAnimales" id="panelFiltrosAnimales">
-            <fieldset class="grupoFiltro">
-                <legend>Especie</legend>
-                <label><input type="checkbox" name="filtroEspecie" value="perro"> Perro</label>
-                <label><input type="checkbox" name="filtroEspecie" value="gato"> Gato</label>
-                <label><input type="checkbox" name="filtroEspecie" value="conejo"> Conejo</label>
-                <label><input type="checkbox" name="filtroEspecie" value="ave"> Ave</label>
-                <label><input type="checkbox" name="filtroEspecie" value="otro"> Otro</label>
-            </fieldset>
+            <button type="button" id="btnToggleFiltros" class="btnToggleFiltros" aria-expanded="false">
+                <span><i class="fa-solid fa-sliders"></i> Filtros</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
 
-            <fieldset class="grupoFiltro">
-                <legend>Tamaño</legend>
-                <label><input type="checkbox" name="filtroTamano" value="pequeno"> Pequeño</label>
-                <label><input type="checkbox" name="filtroTamano" value="mediano"> Mediano</label>
-                <label><input type="checkbox" name="filtroTamano" value="grande"> Grande</label>
-            </fieldset>
+            <div class="contenidoFiltros" id="contenidoFiltros">
+                <fieldset class="grupoFiltro">
+                    <legend>Especie</legend>
+                    <label><input type="checkbox" name="filtroEspecie" value="perro"> Perro</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="gato"> Gato</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="conejo"> Conejo</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="ave"> Ave</label>
+                    <label><input type="checkbox" name="filtroEspecie" value="otro"> Otro</label>
+                </fieldset>
 
-            <fieldset class="grupoFiltro">
-                <legend>Estado</legend>
-                <label><input type="checkbox" name="filtroEstado" value="disponible"> Disponible</label>
-                <label><input type="checkbox" name="filtroEstado" value="tratamiento"> En tratamiento / Proceso</label>
-                <label><input type="checkbox" name="filtroEstado" value="adoptado"> Adoptado</label>
-                <label><input type="checkbox" name="filtroEstado" value="enfermo"> Enfermo</label>
-            </fieldset>
+                <fieldset class="grupoFiltro">
+                    <legend>Tamaño</legend>
+                    <label><input type="checkbox" name="filtroTamano" value="pequeno"> Pequeño</label>
+                    <label><input type="checkbox" name="filtroTamano" value="mediano"> Mediano</label>
+                    <label><input type="checkbox" name="filtroTamano" value="grande"> Grande</label>
+                </fieldset>
 
-            <button type="button" id="btnLimpiarFiltros" class="btnCancelarRegister">Limpiar filtros</button>
+                <fieldset class="grupoFiltro">
+                    <legend>Estado</legend>
+                    <label><input type="checkbox" name="filtroEstado" value="disponible"> Disponible</label>
+                    <label><input type="checkbox" name="filtroEstado" value="tratamiento"> En tratamiento / Proceso</label>
+                    <label><input type="checkbox" name="filtroEstado" value="adoptado"> Adoptado</label>
+                    <label><input type="checkbox" name="filtroEstado" value="enfermo"> Enfermo</label>
+                </fieldset>
+
+                <button type="button" id="btnLimpiarFiltros" class="btnCancelarRegister">Limpiar filtros</button>
+            </div>
         </section>
 
         <section class="rejillaAnimales" id="rejillaAnimales"></section>
