@@ -53,6 +53,10 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 });
 
 Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
+    Route::get('instalaciones/perros-pendientes', [InstalacionController::class, 'perrosPendientes']);
+    Route::get('instalaciones/animales-pendientes', [InstalacionController::class, 'animalesPendientes']);
+    Route::post('instalaciones/{id}/animales', [InstalacionController::class, 'asignarAnimal'])->whereNumber('id');
+    Route::delete('instalaciones/{id}/animales/{animalId}', [InstalacionController::class, 'retirarAnimal'])->whereNumber(['id', 'animalId']);
     Route::delete('instalaciones/{id}', [InstalacionController::class, 'eliminarInstalacion'])->whereNumber('id');
     Route::patch('instalaciones/{id}', [InstalacionController::class, 'editarInstalacion'])->whereNumber('id');
     Route::post('instalaciones/desactivar', [InstalacionController::class, 'desactivarInstalacion']);

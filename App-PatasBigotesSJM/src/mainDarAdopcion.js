@@ -102,11 +102,12 @@ document.addEventListener("submit", async (event) => {
             throw new Error(`Error HTTP: ${respuesta.status}`);
         }
 
-        const resultado = await respuesta.json();
-        // console.log("Animal registrado en BD:", resultado);
-
         formDarAdopcion.reset();
         await cargarVistaAdopcion();
+        const aviso = document.createElement("p");
+        aviso.setAttribute("role", "status");
+        aviso.textContent = "Animal registrado. Está pendiente de asignación a una zona.";
+        document.querySelector("#contenedorPrincipal")?.prepend(aviso);
 
     } catch (error) {
         console.error("No se pudo dar de alta el animal:", error);

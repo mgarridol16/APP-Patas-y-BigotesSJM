@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Instalacion;
+use App\Models\Animal;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Schema;
@@ -30,6 +31,7 @@ class InstalacionApiTest extends TestCase
         $this->assertEqualsCanonicalizing([
             'id',
             'zona',
+            'especie_admitida',
             'capacidadMax',
             'animalesAlojados',
             'activa',
@@ -85,6 +87,139 @@ class InstalacionApiTest extends TestCase
         ])->assertForbidden();
 
         $this->assertDatabaseCount('instalaciones', 0);
+    }
+
+    public function test_an_admin_can_access_installations(): void
+    {
+        Sanctum::actingAs(User::create([
+            'name' => 'Admin',
+            'email' => 'admin-role@example.com',
+            'password' => 'password',
+            'rol' => 'admin',
+        ]));
+
+        $this->getJson('/api/instalaciones')->assertOk();
+    }
+
+    public function test_new_animals_are_pending_without_changing_existing_animals(): void
+    {
+        $existente = Animal::create([
+            'nombre' => 'Anterior', 'especie' => 'perro', 'edad' => 3, 'sexo' => 'macho',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ]);
+        $datos = [
+            'nombre' => 'Luna', 'especie' => 'perro', 'edad' => 2, 'sexo' => 'hembra',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ];
+        $id = $this->postJson('/api/animales', $datos)->assertCreated()->json('data.id');
+        $datos['especie'] = 'gato';
+        $gatoId = $this->postJson('/api/animales', $datos)->assertCreated()->json('data.id');
+
+        $this->getJson('/api/instalaciones/perros-pendientes')
+            ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $id);
+        $this->getJson('/api/instalaciones/animales-pendientes')
+            ->assertOk()->assertJsonCount(2, 'data')
+            ->assertJsonPath('data.0.id', $id)->assertJsonPath('data.1.id', $gatoId);
+        $this->assertDatabaseHas('animals', ['id' => $existente->id, 'pendiente_ubicacion' => false]);
+    }
+
+    public function test_a_cat_can_only_be_assigned_to_a_compatible_zone_and_returned_to_pending(): void
+    {
+        $id = $this->postJson('/api/animales', [
+            'nombre' => 'Mia', 'especie' => 'Gato', 'edad' => 2, 'sexo' => 'hembra',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ])->assertCreated()->json('data.id');
+        $perros = Instalacion::create([
+            'zona' => 'Perrera', 'especie_admitida' => 'perro', 'capacidadMax' => 2,
+        ]);
+        $gatos = Instalacion::create([
+            'zona' => 'Gatera', 'especie_admitida' => 'gato', 'capacidadMax' => 2,
+        ]);
+
+        $this->postJson('/api/instalaciones/'.$perros->id.'/animales', ['animal_id' => $id])->assertUnprocessable();
+        $this->postJson('/api/instalaciones/'.$gatos->id.'/animales', ['animal_id' => $id])->assertOk();
+        $this->getJson('/api/instalaciones/animales-pendientes')->assertJsonCount(0, 'data');
+        $this->deleteJson('/api/instalaciones/'.$gatos->id.'/animales/'.$id)->assertOk();
+        $this->getJson('/api/instalaciones/animales-pendientes')->assertJsonPath('data.0.id', $id);
+    }
+
+    public function test_dog_species_is_case_insensitive_when_creating_editing_and_assigning(): void
+    {
+        $animalId = $this->postJson('/api/animales', [
+            'nombre' => 'Luna', 'especie' => ' Perro ', 'edad' => 2, 'sexo' => 'hembra',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ])->assertCreated()->json('data.id');
+        $this->getJson('/api/instalaciones/perros-pendientes')->assertJsonPath('data.0.id', $animalId);
+
+        $zonaId = $this->postJson('/api/instalaciones', [
+            'zona' => 'Perrera', 'especie_admitida' => ' Perro ', 'capacidadMax' => 2,
+        ])->assertCreated()->assertJsonPath('data.especie_admitida', 'perro')->json('data.id');
+        $this->patchJson('/api/instalaciones/'.$zonaId, ['especie_admitida' => 'PERRO'])
+            ->assertOk()->assertJsonPath('data.especie_admitida', 'perro');
+
+        Instalacion::whereKey($zonaId)->update(['especie_admitida' => 'Perro']);
+        $this->postJson('/api/instalaciones/'.$zonaId.'/animales', ['animal_id' => $animalId])->assertOk();
+        $this->patchJson('/api/instalaciones/'.$zonaId, ['especie_admitida' => 'perro'])->assertOk();
+    }
+
+    public function test_assigning_and_removing_a_dog_preserves_the_existing_occupancy(): void
+    {
+        $id = $this->postJson('/api/animales', [
+            'nombre' => 'Luna', 'especie' => 'perro', 'edad' => 2, 'sexo' => 'hembra',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ])->assertCreated()->json('data.id');
+        $zona = Instalacion::create([
+            'zona' => 'Perrera', 'especie_admitida' => 'perro', 'capacidadMax' => 3, 'animalesAlojados' => 1,
+        ]);
+
+        $url = '/api/instalaciones/'.$zona->id.'/animales';
+        $this->postJson($url, ['animal_id' => $id])->assertOk();
+        $this->postJson($url, ['animal_id' => $id])->assertUnprocessable();
+        $this->assertDatabaseHas('instalaciones', ['id' => $zona->id, 'animalesAlojados' => 2]);
+        $this->getJson('/api/instalaciones/perros-pendientes')->assertJsonCount(0, 'data');
+        $this->getJson('/api/instalaciones')->assertJsonPath('data.0.animales.0.id', $id);
+        $this->deleteJson('/api/instalaciones/'.$zona->id)->assertUnprocessable();
+        $this->patchJson('/api/instalaciones/'.$zona->id, ['animalesAlojados' => 0])->assertUnprocessable();
+        $this->patchJson('/api/instalaciones/'.$zona->id, ['especie_admitida' => 'gato'])->assertUnprocessable();
+        $this->patchJson('/api/instalaciones/'.$zona->id, ['activa' => false])->assertUnprocessable();
+        $this->putJson('/api/animales/'.$id, ['especie' => 'gato'])->assertUnprocessable();
+        $this->deleteJson($url.'/'.$id)->assertOk();
+        $this->assertDatabaseHas('instalaciones', ['id' => $zona->id, 'animalesAlojados' => 1]);
+        $this->getJson('/api/instalaciones/perros-pendientes')->assertJsonPath('data.0.id', $id);
+    }
+
+    public function test_assignment_rejects_incompatible_full_inactive_and_maintenance_zones(): void
+    {
+        $id = $this->postJson('/api/animales', [
+            'nombre' => 'Luna', 'especie' => 'perro', 'edad' => 2, 'sexo' => 'hembra',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ])->assertCreated()->json('data.id');
+        foreach ([
+            ['especie_admitida' => 'gato'],
+            ['especie_admitida' => null],
+            ['especie_admitida' => 'perro', 'animalesAlojados' => 1],
+            ['especie_admitida' => 'perro', 'activa' => false],
+            ['especie_admitida' => 'perro', 'estadoManteniemiento' => 'Revisión'],
+        ] as $datos) {
+            $zona = Instalacion::create(array_merge(['zona' => 'Prueba', 'capacidadMax' => 1, 'animalesAlojados' => 0], $datos));
+            $this->postJson('/api/instalaciones/'.$zona->id.'/animales', ['animal_id' => $id])->assertUnprocessable();
+        }
+        $this->assertDatabaseHas('animals', ['id' => $id, 'pendiente_ubicacion' => true, 'instalacion_id' => null]);
+    }
+
+    public function test_only_an_administrator_can_list_and_assign_pending_dogs(): void
+    {
+        $zona = Instalacion::create(['zona' => 'Perrera', 'especie_admitida' => 'perro', 'capacidadMax' => 2]);
+        Sanctum::actingAs(User::create([
+            'name' => 'Adoptante', 'email' => 'usuario-pendiente@example.com', 'password' => 'password', 'rol' => 'adoptante',
+        ]));
+        $id = $this->postJson('/api/animales', [
+            'nombre' => 'Luna', 'especie' => 'perro', 'edad' => 2, 'sexo' => 'hembra',
+            'fecha_entrada' => '2026-01-01', 'motivo_entrada' => 'Acogida',
+        ])->assertCreated()->json('data.id');
+        $this->getJson('/api/instalaciones/perros-pendientes')->assertForbidden();
+        $this->getJson('/api/instalaciones/animales-pendientes')->assertForbidden();
+        $this->postJson('/api/instalaciones/'.$zona->id.'/animales', ['animal_id' => $id])->assertForbidden();
     }
 
     public function test_an_administrator_can_delete_an_installation(): void

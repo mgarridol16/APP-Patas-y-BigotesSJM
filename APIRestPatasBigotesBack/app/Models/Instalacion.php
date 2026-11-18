@@ -15,6 +15,7 @@ class Instalacion extends Model
 
     protected $fillable = [
         'zona',
+        'especie_admitida',
         'capacidadMax',
         'animalesAlojados',
         'activa',
@@ -36,4 +37,9 @@ class Instalacion extends Model
         'fechaUltimaLimpieza' => 'date:Y-m-d',
         'fechaProximaLimpieza' => 'date:Y-m-d',
     ];
+
+    public function animales()
+    {
+        return $this->hasMany(Animal::class, 'instalacion_id');
+    }
 }

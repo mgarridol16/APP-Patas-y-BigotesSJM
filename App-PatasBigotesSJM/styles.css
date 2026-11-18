@@ -1673,6 +1673,40 @@ input:disabled {
     font-size: 1.3rem;
 }
 
+.panelAnimalesPendientes {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #a6a6a6;
+    border-radius: 6px;
+    background-color: #f2e3d0;
+}
+
+.formAsignarAnimal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.formAsignarAnimal select {
+    min-width: 180px;
+    padding: 8px;
+    font: inherit;
+}
+
+.formAsignarAnimal .mensajeFormularioInstalacion {
+    flex-basis: 100%;
+}
+
+.animalAsignado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+}
+
 .btnCrearInstalacion,
 .btnCancelarInstalacion,
 .btnEliminarInstalacion {

@@ -63,12 +63,21 @@ export const mostrarMenuSegunRol = (rol) => {
     const liPersonal = document.querySelector("#li-personal");
     const liTurnos = document.querySelector("#li-turnos");
     const liGestionAnimales = document.querySelector("#li-gestionAnimales");
+    const liInstalaciones = document.querySelector("#li-instalaciones");
 
     if (liPanelAdmin) {
         if (rol === "admin") {
             liPanelAdmin.classList.remove("oculto");
         } else {
             liPanelAdmin.classList.add("oculto");
+        }
+    }
+
+    if (liInstalaciones) {
+        if (rol === "admin" || rol === "administrador") {
+            liInstalaciones.classList.remove("oculto");
+        } else {
+            liInstalaciones.classList.add("oculto");
         }
     }
 
@@ -663,6 +672,29 @@ export const pintarAdopcion = () => {
         </section>
 
         <section class="rejillaAnimales" id="rejillaAnimales"></section>
+    `;
+};
+
+export const pintarInstalaciones = () => {
+    if (!contenedorPrincipal) return;
+    contenedorPrincipal.innerHTML = `
+        <section class="seccionInstalaciones">
+            <div class="cabeceraInstalaciones">
+                <h1>Instalaciones</h1>
+                <button type="button" class="btnCrearInstalacion oculto" id="btnVerAnimalesPendientes">
+                    <i class="fa-solid fa-plus"></i> Ver animales pendientes
+                </button>
+                <button type="button" class="btnCrearInstalacion oculto" id="btnAbrirFormularioInstalacion">
+                    <i class="fa-solid fa-plus"></i> Crear instalación
+                </button>
+            </div>
+            <p id="mensajeCargaInstalaciones" class="mensajeFormularioInstalacion" role="alert"></p>
+            <section id="panelAnimalesPendientes" class="panelAnimalesPendientes oculto" aria-labelledby="tituloAnimalesPendientes">
+                <h2 id="tituloAnimalesPendientes">Animales pendientes de zona</h2>
+                <div id="listaAnimalesPendientes"></div>
+            </section>
+            <div class="rejillaInstalaciones" id="rejillaInstalaciones"></div>
+        </section>
     `;
 };
 
