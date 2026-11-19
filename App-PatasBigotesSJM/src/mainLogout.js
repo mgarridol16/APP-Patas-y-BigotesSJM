@@ -13,6 +13,7 @@ if (btnLogout) {
                 mostrarUI.cambiarMenuAUserLogout();
                 mostrarUI.limpiarPrincipal();
                 mostrarUI.mostrarMenuSegunRol(null);
+                window.dispatchEvent(new CustomEvent("sesion:cerrada"));
             }
         }
     });

@@ -41,6 +41,52 @@ class InstalacionController extends Controller
         ], 201);
     }
 
+    public function editarInstalacion(Request $request, int $id)
+    {
+        $instalacion = Instalacion::findOrFail($id);
+
+        $validated = $request->validate([
+            'zona' => 'sometimes|required|string|max:255',
+            'capacidadMax' => 'sometimes|required|integer|min:1',
+            'animalesAlojados' => 'sometimes|required|integer|min:0',
+            'activa' => 'sometimes|required|boolean',
+            'estadoLimpieza' => 'sometimes|nullable|string|max:255',
+            'estadoManteniemiento' => 'sometimes|nullable|string|max:255',
+            'observaciones' => 'sometimes|nullable|string',
+            'fechaUltimaLimpieza' => 'sometimes|nullable|date',
+            'fechaProximaLimpieza' => 'sometimes|nullable|date',
+        ]);
+
+        $capacidadMaxima = $validated['capacidadMax'] ?? $instalacion->capacidadMax;
+        $animalesAlojados = $validated['animalesAlojados'] ?? $instalacion->animalesAlojados;
+
+        if ($animalesAlojados > $capacidadMaxima) {
+            return response()->json([
+                'message' => 'La cantidad de animales alojados no puede superar la capacidad máxima.',
+                'errors' => [
+                    'animalesAlojados' => ['La cantidad de animales alojados no puede superar la capacidad máxima.'],
+                ],
+            ], 422);
+        }
+
+        $instalacion->update($validated);
+
+        return response()->json([
+            'data' => $instalacion->fresh(),
+            'message' => 'Instalación actualizada con éxito.',
+        ], 200);
+    }
+
+    public function eliminarInstalacion(int $id)
+    {
+        $instalacion = Instalacion::findOrFail($id);
+        $instalacion->delete();
+
+        return response()->json([
+            'message' => 'Instalación eliminada con éxito.',
+        ], 200);
+    }
+
     public function consultarCapacidad(Request $request)
     {
         $validated = $request->validate([
@@ -56,7 +102,22 @@ class InstalacionController extends Controller
             'espaciosDisponibles' => $instalacion->capacidadMax - $instalacion->animalesAlojados,
         ], 200);
     }
+    
+    public function desactivarInstalacion(Request $request)
+    {
+        $validated = $request->validate([
+            'id' => 'required|integer|exists:instalaciones,id',
+        ]);
 
+        $instalacion = Instalacion::findOrFail($validated['id']);
+        $instalacion->update(['activa' => false]);
+
+        return response()->json([
+            'message' => 'Instalación desactivada con éxito.',
+        ], 200);
+    }
+
+    
     public function comprobarCompatibilidad(Request $request)
     {
         $validated = $request->validate([
@@ -65,6 +126,15 @@ class InstalacionController extends Controller
         ]);
 
         $instalacion = Instalacion::findOrFail($validated['id']);
+        if (!$instalacion->activa) {
+            return response()->json([
+                'message' => 'La instalación está desactivada y no se pueden alojar animales.',
+                'errors' => [
+                    'id' => ['La instalación está desactivada.'],
+                ],
+            ], 422);
+        }
+
         $zonaSolicitada = Str::lower(Str::ascii(trim($validated['zona'])));
         $zona = Str::lower(Str::ascii(trim($instalacion->zona)));
 
@@ -90,11 +160,21 @@ class InstalacionController extends Controller
 
         $animalesAgregados = Instalacion::query()
             ->whereKey($instalacion->id)
+            ->where('activa', true)
             ->whereColumn('animalesAlojados', '<', 'capacidadMax')
             ->increment('animalesAlojados');
 
         if ($animalesAgregados === 0) {
             $instalacion->refresh();
+
+            if (!$instalacion->activa) {
+                return response()->json([
+                    'message' => 'La instalación está desactivada y no se pueden alojar animales.',
+                    'errors' => [
+                        'id' => ['La instalación está desactivada.'],
+                    ],
+                ], 422);
+            }
 
             return response()->json([
                 'message' => "La zona está llena: hay {$instalacion->animalesAlojados} de {$instalacion->capacidadMax} animales.",
