@@ -10,6 +10,7 @@ use App\Http\Controllers\API\AdminController;
 use App\Http\Controllers\API\TrabajadorController;
 use App\Http\Controllers\API\TurnoController;
 use App\Http\Controllers\API\GestionAnimalController;
+use App\Http\Controllers\API\ChatController;
 use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
@@ -60,4 +61,9 @@ Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
     Route::get('instalaciones', [InstalacionController::class, 'planoInstalaciones']);
     Route::post('instalaciones/consultar-capacidad', [InstalacionController::class, 'consultarCapacidad']);
     Route::post('instalaciones/comprobar-compatibilidad', [InstalacionController::class, 'comprobarCompatibilidad']);
+});
+
+Route::prefix('chat')->middleware('auth:sanctum')->group(function () {
+    Route::post('send', [ChatController::class, 'send']);
+    Route::get('obtenerMensajes', [ChatController::class, 'obtenerMensajes']);
 });

@@ -63,6 +63,7 @@ export const mostrarMenuSegunRol = (rol) => {
     const liPersonal = document.querySelector("#li-personal");
     const liTurnos = document.querySelector("#li-turnos");
     const liGestionAnimales = document.querySelector("#li-gestionAnimales");
+    const liChatTeam = document.querySelector("#li-chat");
 
     if (liPanelAdmin) {
         if (rol === "admin") {
@@ -95,7 +96,16 @@ export const mostrarMenuSegunRol = (rol) => {
             liGestionAnimales.classList.add("oculto");
         }
     }
+
+    if (liChatTeam) {
+        if(rol === "admin" || rol === "veterinario" || rol === "personal"){
+            liChatTeam.classList.remove("oculto");
+        }else{
+            liChatTeam.classList.add("oculto");
+        }
+    }
 };
+
 
 export const pintarErrorModal = (elementoError, mensaje) => {
     if (elementoError) {
@@ -850,3 +860,37 @@ export const iniciarMenuResponsive = () => {
         });
     });
 };
+
+
+export const pintarChat = (nombreUser, idUser) => {
+    contenedorPrincipal.innerHTML = "";
+    contenedorPrincipal.innerHTML = `
+    <section class="tarjeta">
+      <h1>Chat de la protectora</h1>
+      <p id="estado" class="estado">Desconectado</p>
+      <label for="salaChat">Sala:</label>
+      <select id="salaChat"></select>
+      <ul id="chat" class="mensajes"></ul>
+      <form id="formularioChat" class="formulario">
+        <span id="usuario"></span>
+        <input id="mensaje" placeholder="Escribe algo...">
+        <button id="enviar" type="submit">Enviar</button>
+      </form>
+    </section>`;
+}
+
+export const pintarMensaje = (autor, texto) => {
+  const chat = document.querySelector("#chat");
+  if (!chat) {
+    return;
+  }
+
+  const li = document.createElement("li");
+
+  const spanAutor = document.createElement("span");
+  spanAutor.className = "autor";
+  spanAutor.textContent = autor + ": ";
+
+  li.append(spanAutor, texto);
+  chat.append(li);
+}

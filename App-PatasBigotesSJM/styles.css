@@ -1890,3 +1890,103 @@ input:disabled {
     border-radius: inherit;
     background-color: #32ee00;
 }
+
+.tarjeta {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0.2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 1.3rem;
+  margin-top: 0;
+}
+
+.tarjeta {
+  border: none;
+  border-radius: 12px;
+  padding: 25px 30px;
+  background-color: var(--color-fondo);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  max-width: 1000px;
+}
+
+.tarjeta label {
+  display: block;
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+
+
+.estado {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.85rem;
+}
+
+.estado.conectado {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.mensajes {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  height: 260px;
+  overflow-y: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.mensajes li {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.mensajes .autor {
+  font-weight: bold;
+}
+
+.formulario {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.formulario input {
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+#usuario {
+  width: 28%;
+  line-height: 2.3rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+#mensaje {
+  flex: 1;
+}
+
+.formulario button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.formulario button:hover {
+  background: #1d4ed8;
+}
