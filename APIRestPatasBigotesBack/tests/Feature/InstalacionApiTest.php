@@ -31,6 +31,7 @@ class InstalacionApiTest extends TestCase
         $this->assertEqualsCanonicalizing([
             'id',
             'zona',
+            'tipo',
             'especie_admitida',
             'capacidadMax',
             'animalesAlojados',

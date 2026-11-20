@@ -88,6 +88,9 @@ function inicializarVista() {
 }
 
 function configurarEventos() {
+  for (const formulario of [formCrearInstalacion, formEditarInstalacion]) {
+    formulario.elements.namedItem("tipo").addEventListener("change", () => actualizarTipoZona(formulario));
+  }
   btnCancelarInstalacion.addEventListener("click", () => {
     modalCrearInstalacion.close();
   });
@@ -113,8 +116,19 @@ if (
 }
 
 function abrirFormularioAlta() {
+  actualizarTipoZona(formCrearInstalacion);
   mostrarError(mensajeErrorInstalacion, "");
   modalCrearInstalacion.showModal();
+}
+
+function actualizarTipoZona(formulario) {
+  const enfermeria = formulario.elements.namedItem("tipo").value === "enfermeria";
+  const especie = formulario.elements.namedItem("especie_admitida");
+  const capacidad = formulario.elements.namedItem("capacidadMax");
+  especie.disabled = enfermeria;
+  especie.required = !enfermeria;
+  capacidad.readOnly = enfermeria;
+  if (enfermeria) capacidad.value = "1";
 }
 
 function iniciarSesion() {
@@ -230,7 +244,8 @@ async function crearInstalacion(evento) {
   const datos = new FormData(formulario);
   const instalacion = {
     zona: datos.get("zona").trim(),
-    especie_admitida: datos.get("especie_admitida"),
+    tipo: datos.get("tipo"),
+    especie_admitida: datos.get("especie_admitida") || null,
     capacidadMax: Number(datos.get("capacidadMax")),
     animalesAlojados: Number(datos.get("animalesAlojados")),
   };
@@ -269,6 +284,7 @@ function abrirFormularioEdicion(instalacion) {
 
   campos.namedItem("id").value = instalacion.id;
   campos.namedItem("zona").value = instalacion.zona;
+  campos.namedItem("tipo").value = instalacion.tipo || "normal";
   campos.namedItem("especie_admitida").value = normalizarEspecie(
     instalacion.especie_admitida,
   );
@@ -284,6 +300,7 @@ function abrirFormularioEdicion(instalacion) {
   campos.namedItem("fechaProximaLimpieza").value =
     instalacion.fechaProximaLimpieza || "";
 
+  actualizarTipoZona(formulario);
   mostrarError(mensajeErrorEditarInstalacion, "");
   modalEditarInstalacion.showModal();
 }
@@ -306,7 +323,8 @@ async function actualizarInstalacion(evento) {
   const id = datos.get("id");
   const instalacion = {
     zona: datos.get("zona").trim(),
-    especie_admitida: datos.get("especie_admitida"),
+    tipo: datos.get("tipo"),
+    especie_admitida: datos.get("especie_admitida") || null,
     capacidadMax: Number(datos.get("capacidadMax")),
     animalesAlojados: Number(datos.get("animalesAlojados")),
     activa: datos.get("activa") === "true",
@@ -442,8 +460,8 @@ function crearErrorApi(estado, resultado) {
   }
 
   return new Error(
-    resultado !== null && typeof resultado.message === "string"
-      ? resultado.message
+    resultado !== null && typeof (resultado.Error || resultado.message) === "string"
+      ? resultado.Error || resultado.message
       : `La petición ha fallado (HTTP ${estado}).`,
   );
 }
@@ -488,12 +506,13 @@ function pintarAnimalesPendientes(animales, instalaciones) {
 
     const especieAnimal = normalizarEspecie(animal.especie);
     const compatibles = instalaciones.filter((instalacion) => {
-      const mantenimiento = normalizarTexto(instalacion.estadoManteniemiento);
+      const mantenimiento = (instalacion.estadoManteniemiento || "").trim().toLowerCase();
       const especieInstalacion = normalizarEspecie(instalacion.especie_admitida);
       return (
         instalacion.activa &&
-        especieInstalacion === especieAnimal &&
+        (instalacion.tipo === "enfermeria" || especieInstalacion === especieAnimal) &&
         mantenimiento !== "revision" &&
+        mantenimiento !== "revisión" &&
         instalacion.animalesAlojados < instalacion.capacidadMax
       );
     });
@@ -586,7 +605,8 @@ function crearTarjetaInstalacion(instalacion) {
   datos.append(
     crearCampoInstalacion("Animales alojados", animalesAlojados),
     barraProgreso,
-    crearCampoInstalacion("Especie admitida", instalacion.especie_admitida || "Sin definir"),
+    crearCampoInstalacion("Tipo", instalacion.tipo === "enfermeria" ? "Enfermería" : "Normal"),
+    crearCampoInstalacion("Especie admitida", instalacion.tipo === "enfermeria" ? "Todas" : instalacion.especie_admitida || "Sin definir"),
     crearCampoInstalacion(
       "Estado de mantenimiento",
       instalacion.estadoManteniemiento,
@@ -705,7 +725,7 @@ function convertirEntero(valor) {
 }
 
 function normalizarEspecie(valor) {
-  const especie = normalizarTexto(valor);
+  const especie = (valor || "").trim().toLowerCase();
   if (especie === "") {
     return "";
   }
@@ -719,12 +739,4 @@ function normalizarEspecie(valor) {
   }
 
   return especie;
-}
-
-function normalizarTexto(valor) {
-  return String(valor || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim()
-    .toLowerCase();
 }

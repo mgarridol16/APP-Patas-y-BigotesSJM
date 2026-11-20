@@ -62,6 +62,7 @@ export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
     const liPersonal = document.querySelector("#li-personal");
     const liTurnos = document.querySelector("#li-turnos");
+    const liTareas = document.querySelector("#li-tareas");
     const liGestionAnimales = document.querySelector("#li-gestionAnimales");
     const liInstalaciones = document.querySelector("#li-instalaciones");
     const liChatTeam = document.querySelector("#li-chat");
@@ -95,6 +96,14 @@ export const mostrarMenuSegunRol = (rol) => {
             liTurnos.classList.remove("oculto");
         } else {
             liTurnos.classList.add("oculto");
+        }
+    }
+
+    if (liTareas) {
+        if (["admin", "administrador", "veterinario", "personal"].includes(rol)) {
+            liTareas.classList.remove("oculto");
+        } else {
+            liTareas.classList.add("oculto");
         }
     }
 
@@ -205,6 +214,80 @@ export const pintarTablaUsers = (users) => {
 
     tabla.append(tbody);
     contenedorPrincipal.append(tabla);
+};
+
+export const pintarTablaTareas = (tareas, puedeCrear, puedeCambiarEstado) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = "Gestión de tareas";
+    contenedorPrincipal.append(titulo);
+
+    if (puedeCrear) {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "btnCrearTarea";
+        boton.id = "btnCrearTarea";
+        boton.textContent = "Añadir tarea";
+        contenedorPrincipal.append(boton);
+    }
+
+    const mensaje = document.createElement("p");
+    mensaje.id = "mensajeTareas";
+    mensaje.setAttribute("role", "alert");
+    contenedorPrincipal.append(mensaje);
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+    const cabecera = document.createElement("thead");
+    const filaCabecera = document.createElement("tr");
+    const columnas = ["ID", "Tipo", "Categoría", "Prioridad", "Animal / instalación", "Trabajadores", "Fecha", "Estado"];
+    if (puedeCambiarEstado) columnas.push("Acciones");
+    columnas.forEach((columna) => {
+        const celda = document.createElement("th");
+        celda.textContent = columna;
+        filaCabecera.append(celda);
+    });
+    cabecera.append(filaCabecera);
+    tabla.append(cabecera);
+
+    const cuerpo = document.createElement("tbody");
+    tareas.forEach((tarea) => {
+        const fila = document.createElement("tr");
+        const trabajadores = [tarea.trabajador_principal?.nombre, tarea.trabajador_secundario?.nombre]
+            .filter(Boolean).join(", ");
+        const destino = tarea.animal?.nombre || tarea.instalacion?.zona || "—";
+        const categoria = tarea.categoria === "limpieza_general" ? "Limpieza" : tarea.categoria;
+        [tarea.id, tarea.tipo_tarea, categoria, tarea.prioridad, destino, trabajadores || "—", tarea.fecha_programada, tarea.estado]
+            .forEach((valor) => {
+                const celda = document.createElement("td");
+                celda.textContent = valor ?? "—";
+                fila.append(celda);
+            });
+        if (puedeCambiarEstado) {
+            const celda = document.createElement("td");
+            const selector = document.createElement("select");
+            selector.className = "estadoTarea";
+            selector.dataset.id = tarea.id;
+            selector.setAttribute("aria-label", `Estado de la tarea ${tarea.id}`);
+            [["pendiente", "Pendiente"], ["en_progreso", "En progreso"], ["finalizada", "Finalizada"]]
+                .forEach(([valor, texto]) => {
+                    const opcion = document.createElement("option");
+                    opcion.value = valor;
+                    opcion.textContent = texto;
+                    opcion.selected = valor === tarea.estado;
+                    if (tarea.tipo_tarea === "veterinario" && tarea.estado === "finalizada" && valor !== "finalizada") opcion.disabled = true;
+                    selector.append(opcion);
+                });
+            selector.dataset.estadoAnterior = tarea.estado;
+            celda.append(selector);
+            fila.append(celda);
+        }
+        cuerpo.append(fila);
+    });
+    tabla.append(cuerpo);
+    contenedorPrincipal.append(tabla);
+    if (tareas.length === 0) mensaje.textContent = "No hay tareas registradas.";
 };
 
 export const pintarTablaTrabajadores = (trabajadores, puedeEditar) => {

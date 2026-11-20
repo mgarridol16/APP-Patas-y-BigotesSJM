@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Instalacion;
 use App\Models\Animal;
+use App\Models\Tarea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Validation\ValidationException;
 
 class InstalacionController extends Controller
 {
@@ -17,6 +17,7 @@ class InstalacionController extends Controller
         $this->normalizarEspecieAdmitida($request);
         $validated = $request->validate([
             'zona' => 'required|string|max:255',
+            'tipo' => 'sometimes|required|in:normal,enfermeria',
             'especie_admitida' => 'nullable|in:perro,gato,conejo,ave,otro',
             'capacidadMax' => 'required|integer|min:1',
             'animalesAlojados' => 'sometimes|integer|min:0',
@@ -28,6 +29,12 @@ class InstalacionController extends Controller
         ]);
 
         $validated['animalesAlojados'] = $validated['animalesAlojados'] ?? 0;
+        if (($validated['tipo'] ?? 'normal') === 'enfermeria') {
+            if ((int) $validated['capacidadMax'] !== 1 || $validated['animalesAlojados'] > 1) {
+                return response()->json(['Error' => 'Una enfermería solo puede tener capacidad para un animal.'], 422);
+            }
+            $validated['especie_admitida'] = null;
+        }
 
         if ($validated['animalesAlojados'] > $validated['capacidadMax']) {
             return response()->json([
@@ -51,6 +58,7 @@ class InstalacionController extends Controller
         $this->normalizarEspecieAdmitida($request);
         $validated = $request->validate([
             'zona' => 'sometimes|required|string|max:255',
+            'tipo' => 'sometimes|required|in:normal,enfermeria',
             'especie_admitida' => 'sometimes|nullable|in:perro,gato,conejo,ave,otro',
             'capacidadMax' => 'sometimes|required|integer|min:1',
             'animalesAlojados' => 'sometimes|required|integer|min:0',
@@ -62,49 +70,89 @@ class InstalacionController extends Controller
             'fechaProximaLimpieza' => 'sometimes|nullable|date',
         ]);
 
-        $instalacion = DB::transaction(function () use ($id, $validated) {
-            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->firstOrFail();
+        $resultado = DB::transaction(function () use ($id, $validated) {
+            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->first();
+            if ($instalacion === null) {
+                return [
+                    'error' => 'Instalación no encontrada.',
+                    'status' => 404,
+                ];
+            }
             $capacidadMaxima = $validated['capacidadMax'] ?? $instalacion->capacidadMax;
             $animalesAlojados = $validated['animalesAlojados'] ?? $instalacion->animalesAlojados;
             $asignados = $instalacion->animales()->count();
+            $tipo = $validated['tipo'] ?? $instalacion->tipo;
+
+            if ($tipo === 'enfermeria') {
+                if ((int) $capacidadMaxima !== 1 || $animalesAlojados > 1) {
+                    return ['error' => 'Una enfermería solo puede tener capacidad para un animal.', 'status' => 422];
+                }
+                $validated['especie_admitida'] = null;
+            }
+
+            if ($asignados > 0 && $tipo !== $instalacion->tipo) {
+                return ['error' => 'No se puede cambiar el tipo de una zona ocupada.', 'status' => 422];
+            }
 
             if ($animalesAlojados > $capacidadMaxima || $animalesAlojados < $asignados) {
-                throw ValidationException::withMessages([
-                    'animalesAlojados' => 'La ocupación debe estar entre los animales asignados y la capacidad máxima.',
-                ]);
+                return [
+                    'error' => 'La ocupación debe estar entre los animales asignados y la capacidad máxima.',
+                    'status' => 422,
+                ];
             }
 
             if ($asignados > 0 && (
                 (array_key_exists('especie_admitida', $validated) && $validated['especie_admitida'] !== ($instalacion->especie_admitida === null ? null : Str::lower(trim($instalacion->especie_admitida))))
                 || (array_key_exists('activa', $validated) && !$validated['activa'])
             )) {
-                throw ValidationException::withMessages([
-                    'instalacion' => 'No se puede desactivar ni cambiar la especie de una zona con animales asignados.',
-                ]);
+                return [
+                    'error' => 'No se puede desactivar ni cambiar la especie de una zona con animales asignados.',
+                    'status' => 422,
+                ];
             }
 
             $instalacion->update($validated);
 
-            return $instalacion->fresh();
+            return [
+                'data' => $instalacion->fresh(),
+            ];
         });
 
+        if (isset($resultado['error'])) {
+            return response()->json(['Error' => $resultado['error']], $resultado['status']);
+        }
+
         return response()->json([
-            'data' => $instalacion,
+            'data' => $resultado['data'],
             'message' => 'Instalación actualizada con éxito.',
         ], 200);
     }
 
     public function eliminarInstalacion(int $id)
     {
-        DB::transaction(function () use ($id) {
-            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->firstOrFail();
+        $resultado = DB::transaction(function () use ($id) {
+            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->first();
+            if ($instalacion === null) {
+                return [
+                    'error' => 'Instalación no encontrada.',
+                    'status' => 404,
+                ];
+            }
+
             if ($instalacion->animales()->exists()) {
-                throw ValidationException::withMessages([
-                    'instalacion' => 'No se puede borrar una zona con animales asignados.',
-                ]);
+                return [
+                    'error' => 'No se puede borrar una zona con animales asignados.',
+                    'status' => 422,
+                ];
             }
             $instalacion->delete();
+
+            return ['ok' => true];
         });
+
+        if (isset($resultado['error'])) {
+            return response()->json(['Error' => $resultado['error']], $resultado['status']);
+        }
 
         return response()->json([
             'message' => 'Instalación eliminada con éxito.',
@@ -117,7 +165,10 @@ class InstalacionController extends Controller
             'id' => 'required|integer|exists:instalaciones,id',
         ]);
 
-        $instalacion = Instalacion::findOrFail($validated['id']);
+        $instalacion = Instalacion::find($validated['id']);
+        if ($instalacion === null) {
+            return response()->json(['Error' => 'Instalación no encontrada.'], 404);
+        }
 
         return response()->json([
             'message' => 'Capacidad de la instalación consultada con éxito.',
@@ -133,15 +184,29 @@ class InstalacionController extends Controller
             'id' => 'required|integer|exists:instalaciones,id',
         ]);
 
-        DB::transaction(function () use ($validated) {
-            $instalacion = Instalacion::whereKey($validated['id'])->lockForUpdate()->firstOrFail();
+        $resultado = DB::transaction(function () use ($validated) {
+            $instalacion = Instalacion::whereKey($validated['id'])->lockForUpdate()->first();
+            if ($instalacion === null) {
+                return [
+                    'error' => 'Instalación no encontrada.',
+                    'status' => 404,
+                ];
+            }
+
             if ($instalacion->animales()->exists()) {
-                throw ValidationException::withMessages([
-                    'instalacion' => 'No se puede desactivar una zona con animales asignados.',
-                ]);
+                return [
+                    'error' => 'No se puede desactivar una zona con animales asignados.',
+                    'status' => 422,
+                ];
             }
             $instalacion->update(['activa' => false]);
+
+            return ['ok' => true];
         });
+
+        if (isset($resultado['error'])) {
+            return response()->json(['Error' => $resultado['error']], $resultado['status']);
+        }
 
         return response()->json([
             'message' => 'Instalación desactivada con éxito.',
@@ -156,7 +221,10 @@ class InstalacionController extends Controller
             'zona' => 'required|string',
         ]);
 
-        $instalacion = Instalacion::findOrFail($validated['id']);
+        $instalacion = Instalacion::find($validated['id']);
+        if ($instalacion === null) {
+            return response()->json(['Error' => 'Instalación no encontrada.'], 404);
+        }
         if (!$instalacion->activa) {
             return response()->json([
                 'message' => 'La instalación está desactivada y no se pueden alojar animales.',
@@ -262,25 +330,45 @@ class InstalacionController extends Controller
             'animal_id' => 'required|integer|exists:animals,id',
         ]);
 
-        $animal = DB::transaction(function () use ($id, $validated) {
-            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->firstOrFail();
-            $animal = Animal::whereKey($validated['animal_id'])->lockForUpdate()->firstOrFail();
+        $resultado = DB::transaction(function () use ($id, $validated) {
+            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->first();
+            if ($instalacion === null) {
+                return [
+                    'error' => 'Instalación no encontrada.',
+                    'status' => 404,
+                ];
+            }
+            $animal = Animal::whereKey($validated['animal_id'])->lockForUpdate()->first();
+            if ($animal === null) {
+                return [
+                    'error' => 'Animal no encontrado.',
+                    'status' => 404,
+                ];
+            }
 
             if (!$animal->pendiente_ubicacion || $animal->instalacion_id !== null) {
-                throw ValidationException::withMessages(['animal_id' => 'El animal ya no está pendiente de asignación.']);
+                return [
+                    'error' => 'El animal ya no está pendiente de asignación.',
+                    'status' => 422,
+                ];
             }
 
             if (!$instalacion->activa) {
-                throw ValidationException::withMessages(['instalacion' => 'La zona está desactivada.']);
+                return ['error' => 'La zona está desactivada.', 'status' => 422];
+            }
+            if ($instalacion->tipo !== 'enfermeria' && Tarea::where('tipo_tarea', 'veterinario')
+                ->where('animal_id', $animal->id)
+                ->whereIn('estado', ['pendiente', 'en_progreso'])->exists()) {
+                return ['error' => 'Un animal con una tarea veterinaria abierta debe estar en enfermería.', 'status' => 422];
             }
             if (Str::lower(Str::ascii(trim($instalacion->estadoManteniemiento ?? ''))) === 'revision') {
-                throw ValidationException::withMessages(['instalacion' => 'La zona está en revisión.']);
+                return ['error' => 'La zona está en revisión.', 'status' => 422];
             }
-            if ($instalacion->especie_admitida === null || Str::lower(trim($instalacion->especie_admitida)) !== Str::lower(trim($animal->especie))) {
-                throw ValidationException::withMessages(['instalacion' => 'La zona no es compatible con la especie del animal.']);
+            if ($instalacion->tipo !== 'enfermeria' && ($instalacion->especie_admitida === null || Str::lower(trim($instalacion->especie_admitida)) !== Str::lower(trim($animal->especie)))) {
+                return ['error' => 'La zona no es compatible con la especie del animal.', 'status' => 422];
             }
             if ($instalacion->animalesAlojados >= $instalacion->capacidadMax) {
-                throw ValidationException::withMessages(['instalacion' => 'La zona ha alcanzado su capacidad máxima.']);
+                return ['error' => 'La zona ha alcanzado su capacidad máxima.', 'status' => 422];
             }
 
             $instalacion->increment('animalesAlojados');
@@ -288,29 +376,60 @@ class InstalacionController extends Controller
             $animal->pendiente_ubicacion = false;
             $animal->save();
 
-            return $animal;
+            return ['data' => $animal];
         });
 
+        if (isset($resultado['error'])) {
+            return response()->json(['Error' => $resultado['error']], $resultado['status']);
+        }
+
         return response()->json([
-            'data' => $animal,
+            'data' => $resultado['data'],
             'message' => 'Animal asignado a la zona correctamente.',
         ]);
     }
 
     public function retirarAnimal(int $id, int $animalId)
     {
-        DB::transaction(function () use ($id, $animalId) {
-            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->firstOrFail();
-            $animal = Animal::whereKey($animalId)->lockForUpdate()->firstOrFail();
+        $resultado = DB::transaction(function () use ($id, $animalId) {
+            $instalacion = Instalacion::whereKey($id)->lockForUpdate()->first();
+            if ($instalacion === null) {
+                return [
+                    'error' => 'Instalación no encontrada.',
+                    'status' => 404,
+                ];
+            }
+            $animal = Animal::whereKey($animalId)->lockForUpdate()->first();
+            if ($animal === null) {
+                return [
+                    'error' => 'Animal no encontrado.',
+                    'status' => 404,
+                ];
+            }
             if ((int) $animal->instalacion_id !== $instalacion->id) {
-                throw ValidationException::withMessages(['animal_id' => 'El animal no está asignado a esta zona.']);
+                return [
+                    'error' => 'El animal no está asignado a esta zona.',
+                    'status' => 422,
+                ];
+            }
+
+            if ($instalacion->tipo === 'enfermeria' && Tarea::where('tipo_tarea', 'veterinario')
+                ->where('animal_id', $animal->id)
+                ->whereIn('estado', ['pendiente', 'en_progreso'])->exists()) {
+                return ['error' => 'Finaliza la tarea veterinaria antes de retirar al animal de enfermería.', 'status' => 422];
             }
 
             $instalacion->decrement('animalesAlojados');
             $animal->instalacion_id = null;
             $animal->pendiente_ubicacion = true;
             $animal->save();
+
+            return ['ok' => true];
         });
+
+        if (isset($resultado['error'])) {
+            return response()->json(['Error' => $resultado['error']], $resultado['status']);
+        }
 
         return response()->json(['message' => 'Animal retirado de la zona y pendiente de asignación.']);
     }

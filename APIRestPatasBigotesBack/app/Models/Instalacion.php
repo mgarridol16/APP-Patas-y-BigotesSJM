@@ -15,6 +15,7 @@ class Instalacion extends Model
 
     protected $fillable = [
         'zona',
+        'tipo',
         'especie_admitida',
         'capacidadMax',
         'animalesAlojados',
@@ -28,6 +29,7 @@ class Instalacion extends Model
 
     protected $attributes = [
         'activa' => true,
+        'tipo' => 'normal',
     ];
 
     protected $casts = [
