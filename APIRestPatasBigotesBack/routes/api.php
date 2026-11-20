@@ -11,6 +11,7 @@ use App\Http\Controllers\API\TrabajadorController;
 use App\Http\Controllers\API\TurnoController;
 use App\Http\Controllers\API\GestionAnimalController;
 use App\Http\Controllers\API\ChatController;
+use App\Http\Controllers\API\PreferenciasController;
 use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
@@ -66,4 +67,9 @@ Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
 Route::prefix('chat')->middleware('auth:sanctum')->group(function () {
     Route::post('send', [ChatController::class, 'send']);
     Route::get('obtenerMensajes', [ChatController::class, 'obtenerMensajes']);
+});
+
+Route::prefix('preferencias')->middleware(['auth:sanctum', 'adoptante'])->group(function () {
+    Route::get('obtenerPreferencias', [PreferenciasController::class, 'obtenerPreferencias']);
+    Route::post('actualizarPreferencias', [PreferenciasController::class, 'actualizarPreferencias']);
 });

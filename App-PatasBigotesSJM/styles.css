@@ -653,6 +653,20 @@ main {
   font-family: var(--fuente-cuerpo);
 }
 
+/* Formulario de preferencias del adoptante */
+.formPreferencias {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-suave);
+  padding: 35px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  font-family: var(--fuente-cuerpo);
+}
+
 /* Grupos internos */
 .grupoFormulario {
   display: flex;
@@ -803,6 +817,63 @@ main {
   font-size: 1rem;
   opacity: 0.95;
   font-family: var(--fuente-cuerpo);
+}
+
+/* Cabecera del formulario de preferencias */
+.seccionHeroPreferencias {
+  background-color: var(--color-principal);
+  color: var(--color-texto-botones);
+  width: 100%;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(30, 78, 89, 0.12);
+  margin-bottom: 20px;
+}
+
+.seccionHeroPreferencias h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  font-family: var(--fuente-titulos);
+}
+
+.seccionHeroPreferencias p {
+  font-size: 1rem;
+  opacity: 0.95;
+  font-family: var(--fuente-cuerpo);
+}
+
+/* Botones del formulario de preferencias */
+.accionesFormularioPreferencias {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.botonPreferencias {
+  background-color: var(--color-secundario);
+  color: var(--color-texto-botones);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.botonPreferencias:hover {
+  background-color: var(--color-principal);
+}
+
+.botonReiniciarPreferencias {
+  background-color: #dc3545;
+}
+
+.botonReiniciarPreferencias:hover {
+  background-color: #c82333;
 }
 
 .rejillaAnimales {
@@ -1586,7 +1657,8 @@ input:disabled {
   }
 
   .contenidoHero h1,
-  .seccionHeroAdopcion h1 {
+  .seccionHeroAdopcion h1,
+  .seccionHeroPreferencias h1 {
     font-size: 1.65rem;
   }
 
@@ -1601,8 +1673,17 @@ input:disabled {
     width: 100%;
   }
 
-  .formDarAdopcion {
+  .formDarAdopcion,
+  .formPreferencias {
     padding: 20px 15px;
+  }
+
+  .accionesFormularioPreferencias {
+    flex-direction: column;
+  }
+
+  .botonPreferencias {
+    width: 100%;
   }
 
   .botonEnviarFormulario {
