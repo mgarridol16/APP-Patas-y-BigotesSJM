@@ -470,58 +470,66 @@ if (formHorarios) {
       return;
     }
 
-    for (const dia of DIAS_SEMANA) {
-      const chkLibre = formHorarios.querySelector("#libre" + dia);
-      const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
-      const fin = formHorarios.querySelector("#hora" + dia + "Fin");
+    let hayFallo = false;
 
-      const turnoExistente = trabajador.turnos.find((t) => t.dia_semana === dia);
+    for (let i = 0; i < DIAS_SEMANA.length; i++) {
+      if (!hayFallo) {
+        const dia = DIAS_SEMANA[i];
 
-      if (chkLibre.checked) {
-        if (turnoExistente) {
-          const eliminado = await gestorTurnos.eliminarTurno(turnoExistente.id, userToken);
+        const chkLibre = formHorarios.querySelector("#libre" + dia);
+        const ini = formHorarios.querySelector("#hora" + dia + "Inicio");
+        const fin = formHorarios.querySelector("#hora" + dia + "Fin");
 
-          if (!eliminado) {
-            mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
-            return;
+        let turnoExistente = null;
+        for (let j = 0; j < trabajador.turnos.length; j++) {
+          if (trabajador.turnos[j].dia_semana === dia) {
+            turnoExistente = trabajador.turnos[j];
           }
         }
-        continue;
-      }
 
-      if (!ini.value || !fin.value) {
-        continue;
-      }
+        if (chkLibre.checked) {
+          if (turnoExistente !== null) {
+            const eliminado = await gestorTurnos.eliminarTurno(turnoExistente.id, userToken);
 
-      if (turnoExistente) {
-        const editado = await gestorTurnos.editarTurno(
-          turnoExistente.id,
-          { dia_semana: dia, horario_inicio: ini.value, horario_fin: fin.value },
-          userToken
-        );
+            if (!eliminado) {
+              mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
+              hayFallo = true;
+            }
+          }
+        } else if (ini.value !== "" && fin.value !== "") {
+          if (turnoExistente !== null) {
+            const editado = await gestorTurnos.editarTurno(
+              turnoExistente.id,
+              { dia_semana: dia, horario_inicio: ini.value, horario_fin: fin.value },
+              userToken
+            );
 
-        if (!editado) {
-          mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
-          return;
-        }
-      } else {
-        const asignado = await gestorTurnos.asignarTurno(
-          { personal_id: trabajador.id, dia_semana: dia, horario_inicio: ini.value, horario_fin: fin.value },
-          userToken
-        );
+            if (!editado) {
+              mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
+              hayFallo = true;
+            }
+          } else {
+            const asignado = await gestorTurnos.asignarTurno(
+              { personal_id: trabajador.id, dia_semana: dia, horario_inicio: ini.value, horario_fin: fin.value },
+              userToken
+            );
 
-        if (!asignado) {
-          mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
-          return;
+            if (!asignado) {
+              mostrarUI.pintarErrorModal(errorHorariosP, "No se pudo guardar el cambio de " + nombresDias[dia] + ".");
+              hayFallo = true;
+            }
+          }
         }
       }
     }
 
-    formHorarios.reset();
-    idTrabajadorHorarios = null;
-    modalHorarios.close();
+    if (!hayFallo) {
+      formHorarios.reset();
+      idTrabajadorHorarios = null;
+      modalHorarios.close();
 
-    await recargarTurnos();
+      await recargarTurnos();
+    }
   });
 }
 
