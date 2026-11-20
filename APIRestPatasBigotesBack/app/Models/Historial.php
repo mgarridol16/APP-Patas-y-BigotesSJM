@@ -22,6 +22,6 @@ class Historial extends Model
     }
 
     public function trabajador(): BelongsTo {
-        return $this->belongsTo(Trabajador::class, 'animal_id');
+        return $this->belongsTo(Trabajador::class, 'trabajador_id');
     }
 }

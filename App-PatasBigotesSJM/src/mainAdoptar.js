@@ -85,9 +85,14 @@ function aplicarFiltros() {
   ].map((chk) => chk.value.toLowerCase().trim());
 
   const animalesFiltrados = animalesCargados.filter((animal) => {
+    const estadoAnimal = (animal.estado_actual || "").toLowerCase().trim();
+    
+    if (estadoAnimal === "adoptado" || estadoAnimal === "fallecido"){
+      return false;
+    }
+    
     const especieAnimal = (animal.especie || "").toLowerCase().trim();
     const tamanoAnimal = (animal.tamano || "").toLowerCase().trim();
-    const estadoAnimal = (animal.estado_actual || "").toLowerCase().trim();
 
     const cumpleEspecie =
       especiesSeleccionadas.length === 0 ||
@@ -259,9 +264,8 @@ function iniciarEdicionAnimal(animal) {
   formEdicion.style.display = "block";
 
   document.querySelector("#nombreAnimalEdit").value = animal.nombre || "";
+  document.querySelector("#razaAnimalEdit").value = animal.raza || "";
   document.querySelector("#pesoAnimalEdit").value = animal.peso || "";
-  document.querySelector("#estadoAnimalEdit").value =
-    animal.estado_actual || "disponible";
   document.querySelector("#personalidadAnimalEdit").value =
     animal.personalidad || "";
 }
@@ -337,7 +341,7 @@ document.addEventListener("submit", async (e) => {
     const datosActualizados = {
       nombre: document.querySelector("#nombreAnimalEdit").value.trim(),
       especie: animalEnEdicion.especie,
-      raza: animalEnEdicion.raza,
+      raza: document.querySelector("#razaAnimalEdit").value.trim() || "Mestizo",
       edad: animalEnEdicion.edad,
       sexo: animalEnEdicion.sexo,
       tamano: animalEnEdicion.tamano,

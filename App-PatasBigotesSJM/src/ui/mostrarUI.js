@@ -764,9 +764,8 @@ export const pintarAdopcion = () => {
                 <fieldset class="grupoFiltro">
                     <legend>Estado</legend>
                     <label><input type="checkbox" name="filtroEstado" value="disponible"> Disponible</label>
-                    <label><input type="checkbox" name="filtroEstado" value="tratamiento">Proceso de adopcion</label>
-                    <label><input type="checkbox" name="filtroEstado" value="adoptado"> Adoptado</label>
-                    <label><input type="checkbox" name="filtroEstado" value="enfermo"> Enfermo</label>
+                    <label><input type="checkbox" name="filtroEstado" value="tratamiento">Tratamiento / Enfermo</label>
+                    <label><input type="checkbox" name="filtroEstado" value="proceso"> Proceso de adopción</label>
                 </fieldset>
 
                 <button type="button" id="btnLimpiarFiltros" class="btnCancelarRegister">Limpiar filtros</button>
