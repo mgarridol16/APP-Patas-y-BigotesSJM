@@ -71,7 +71,10 @@ header nav ul {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-left: 0;
+  padding: 0 20px 20px 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 
 header nav ul li {
@@ -98,7 +101,6 @@ header nav ul li a:active {
   background-color: #f1efeb;
   transition: background-color 0.5s;
   color: #000000;
-  transform: translateY(-4px);
 }
 
 .conLogo {
@@ -1604,6 +1606,12 @@ input:disabled {
 
   header.menuNav.abierto {
     transform: translateX(0);
+  }
+
+  header.menuNav nav ul {
+    max-height: none;
+    overflow-y: visible;
+    padding: 0;
   }
 
   .fondoMenuMovil.abierto {
