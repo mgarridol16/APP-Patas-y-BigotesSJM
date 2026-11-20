@@ -83,104 +83,17 @@
         <section class="seccionInstalaciones">
             <div class="cabeceraInstalaciones">
                 <h1>Instalaciones</h1>
-                <button type="button" class="btnCrearInstalacion oculto" id="btnAnadirPerro">
-                    <i class="fa-solid fa-plus"></i>
-                    Añadir perro
-                </button>
                 <button type="button" class="btnCrearInstalacion oculto" id="btnAbrirFormularioInstalacion">
                     <i class="fa-solid fa-plus"></i>
                     Crear instalación
                 </button>
             </div>
+            <p id="mensajeCargaInstalaciones" class="mensajeFormularioInstalacion" role="alert"></p>
+            <section id="panelAnimalesPendientes" class="panelAnimalesPendientes oculto" aria-labelledby="tituloAnimalesPendientes">
+                <h2 id="tituloAnimalesPendientes">Animales pendientes de zona</h2>
+                <div id="listaAnimalesPendientes"></div>
+            </section>
             <div class="rejillaInstalaciones" id="rejillaInstalaciones">
-                <!-- Tarjetas de ejemplo que se muestran mientras no se cargan los datos del servidor. -->
-                <article class="tarjetaInstalacion">
-                    <h2>Zona Perros - Perrera 1</h2>
-                    <div class="contenidoTarjetaInstalacion">
-                        <div class="imagenInstalacion">
-                            <i class="fa-solid fa-dog"></i>
-                        </div>
-                        <div class="datosInstalacion">
-                            <div class="campoInstalacion">
-                                <span>Animales alojados</span>
-                                <span>—</span>
-                            </div>
-                            <div class="barraProgresoInstalacion">
-                                <span style="width: 0%;"></span>
-                            </div>
-                            <div class="campoInstalacion">
-                                <span>Estado de mantenimiento</span>
-                                <span>—</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="tarjetaInstalacion">
-                    <h2>Enfermería</h2>
-                    <div class="contenidoTarjetaInstalacion">
-                        <div class="imagenInstalacion">
-                            <i class="fa-solid fa-dog"></i>
-                        </div>
-                        <div class="datosInstalacion">
-                            <div class="campoInstalacion">
-                                <span>Animales alojados</span>
-                                <span>—</span>
-                            </div>
-                            <div class="barraProgresoInstalacion">
-                                <span style="width: 0%;"></span>
-                            </div>
-                            <div class="campoInstalacion">
-                                <span>Estado de mantenimiento</span>
-                                <span>—</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="tarjetaInstalacion">
-                    <h2>Zona Gatos - Gatera</h2>
-                    <div class="contenidoTarjetaInstalacion">
-                        <div class="imagenInstalacion">
-                            <i class="fa-solid fa-dog"></i>
-                        </div>
-                        <div class="datosInstalacion">
-                            <div class="campoInstalacion">
-                                <span>Animales alojados</span>
-                                <span>—</span>
-                            </div>
-                            <div class="barraProgresoInstalacion">
-                                <span style="width: 0%;"></span>
-                            </div>
-                            <div class="campoInstalacion">
-                                <span>Estado de mantenimiento</span>
-                                <span>—</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="tarjetaInstalacion">
-                    <h2>Cuarentena</h2>
-                    <div class="contenidoTarjetaInstalacion">
-                        <div class="imagenInstalacion">
-                            <i class="fa-solid fa-dog"></i>
-                        </div>
-                        <div class="datosInstalacion">
-                            <div class="campoInstalacion">
-                                <span>Animales alojados</span>
-                                <span>—</span>
-                            </div>
-                            <div class="barraProgresoInstalacion">
-                                <span style="width: 0%;"></span>
-                            </div>
-                            <div class="campoInstalacion">
-                                <span>Estado de mantenimiento</span>
-                                <span>—</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
             </div>
         </section> 
     </main>
@@ -191,6 +104,18 @@
 
             <label for="zonaInstalacion">Zona o nombre de la instalación *</label>
             <input type="text" id="zonaInstalacion" name="zona" maxlength="255" required>
+            <label for="tipoInstalacion">Tipo de zona</label>
+            <select id="tipoInstalacion" name="tipo"><option value="normal">Normal</option><option value="enfermeria">Enfermería</option></select>
+
+            <label for="especieInstalacion">Especie admitida *</label>
+            <select id="especieInstalacion" name="especie_admitida" required>
+                <option value="">Selecciona una especie</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="conejo">Conejo</option>
+                <option value="ave">Ave</option>
+                <option value="otro">Otro</option>
+            </select>
 
             <label for="capacidadMaxInstalacion">Capacidad máxima *</label>
             <input type="number" id="capacidadMaxInstalacion" name="capacidadMax" min="1" value="1" required>
@@ -217,6 +142,18 @@
 
             <label for="zonaEditarInstalacion">Zona o nombre de la instalación *</label>
             <input type="text" id="zonaEditarInstalacion" name="zona" maxlength="255" required>
+            <label for="tipoEditarInstalacion">Tipo de zona</label>
+            <select id="tipoEditarInstalacion" name="tipo"><option value="normal">Normal</option><option value="enfermeria">Enfermería</option></select>
+
+            <label for="especieEditarInstalacion">Especie admitida *</label>
+            <select id="especieEditarInstalacion" name="especie_admitida" required>
+                <option value="">Selecciona una especie</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="conejo">Conejo</option>
+                <option value="ave">Ave</option>
+                <option value="otro">Otro</option>
+            </select>
 
             <label for="capacidadMaxEditarInstalacion">Capacidad máxima *</label>
             <input type="number" id="capacidadMaxEditarInstalacion" name="capacidadMax" min="1" required>

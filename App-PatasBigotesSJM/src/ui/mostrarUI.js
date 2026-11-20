@@ -62,14 +62,25 @@ export const mostrarMenuSegunRol = (rol) => {
     const liPanelAdmin = document.querySelector("#li-panelAdmin");
     const liPersonal = document.querySelector("#li-personal");
     const liTurnos = document.querySelector("#li-turnos");
+    const liTareas = document.querySelector("#li-tareas");
     const liGestionAnimales = document.querySelector("#li-gestionAnimales");
+    const liInstalaciones = document.querySelector("#li-instalaciones");
     const liChatTeam = document.querySelector("#li-chat");
+    const liPreferencias = document.querySelector("#li-preferencias");
 
     if (liPanelAdmin) {
         if (rol === "admin") {
             liPanelAdmin.classList.remove("oculto");
         } else {
             liPanelAdmin.classList.add("oculto");
+        }
+    }
+
+    if (liInstalaciones) {
+        if (rol === "admin" || rol === "administrador") {
+            liInstalaciones.classList.remove("oculto");
+        } else {
+            liInstalaciones.classList.add("oculto");
         }
     }
 
@@ -89,6 +100,14 @@ export const mostrarMenuSegunRol = (rol) => {
         }
     }
 
+    if (liTareas) {
+        if (["admin", "administrador", "veterinario", "personal"].includes(rol)) {
+            liTareas.classList.remove("oculto");
+        } else {
+            liTareas.classList.add("oculto");
+        }
+    }
+
     if (liGestionAnimales) {
         if (rol === "admin" || rol === "veterinario" || rol === "personal") {
             liGestionAnimales.classList.remove("oculto");
@@ -102,6 +121,14 @@ export const mostrarMenuSegunRol = (rol) => {
             liChatTeam.classList.remove("oculto");
         }else{
             liChatTeam.classList.add("oculto");
+        }
+    }
+
+    if (liPreferencias) {
+        if(rol === "adoptante"){
+            liPreferencias.classList.remove("oculto");
+        }else{
+            liPreferencias.classList.add("oculto");
         }
     }
 };
@@ -196,6 +223,80 @@ export const pintarTablaUsers = (users) => {
 
     tabla.append(tbody);
     contenedorPrincipal.append(tabla);
+};
+
+export const pintarTablaTareas = (tareas, puedeCrear, puedeCambiarEstado) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const titulo = document.createElement("h2");
+    titulo.textContent = "Gestión de tareas";
+    contenedorPrincipal.append(titulo);
+
+    if (puedeCrear) {
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "btnCrearTarea";
+        boton.id = "btnCrearTarea";
+        boton.textContent = "Añadir tarea";
+        contenedorPrincipal.append(boton);
+    }
+
+    const mensaje = document.createElement("p");
+    mensaje.id = "mensajeTareas";
+    mensaje.setAttribute("role", "alert");
+    contenedorPrincipal.append(mensaje);
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+    const cabecera = document.createElement("thead");
+    const filaCabecera = document.createElement("tr");
+    const columnas = ["ID", "Tipo", "Categoría", "Prioridad", "Animal / instalación", "Trabajadores", "Fecha", "Estado"];
+    if (puedeCambiarEstado) columnas.push("Acciones");
+    columnas.forEach((columna) => {
+        const celda = document.createElement("th");
+        celda.textContent = columna;
+        filaCabecera.append(celda);
+    });
+    cabecera.append(filaCabecera);
+    tabla.append(cabecera);
+
+    const cuerpo = document.createElement("tbody");
+    tareas.forEach((tarea) => {
+        const fila = document.createElement("tr");
+        const trabajadores = [tarea.trabajador_principal?.nombre, tarea.trabajador_secundario?.nombre]
+            .filter(Boolean).join(", ");
+        const destino = tarea.animal?.nombre || tarea.instalacion?.zona || "—";
+        const categoria = tarea.categoria === "limpieza_general" ? "Limpieza" : tarea.categoria;
+        [tarea.id, tarea.tipo_tarea, categoria, tarea.prioridad, destino, trabajadores || "—", tarea.fecha_programada, tarea.estado]
+            .forEach((valor) => {
+                const celda = document.createElement("td");
+                celda.textContent = valor ?? "—";
+                fila.append(celda);
+            });
+        if (puedeCambiarEstado) {
+            const celda = document.createElement("td");
+            const selector = document.createElement("select");
+            selector.className = "estadoTarea";
+            selector.dataset.id = tarea.id;
+            selector.setAttribute("aria-label", `Estado de la tarea ${tarea.id}`);
+            [["pendiente", "Pendiente"], ["en_progreso", "En progreso"], ["finalizada", "Finalizada"]]
+                .forEach(([valor, texto]) => {
+                    const opcion = document.createElement("option");
+                    opcion.value = valor;
+                    opcion.textContent = texto;
+                    opcion.selected = valor === tarea.estado;
+                    if (tarea.tipo_tarea === "veterinario" && tarea.estado === "finalizada" && valor !== "finalizada") opcion.disabled = true;
+                    selector.append(opcion);
+                });
+            selector.dataset.estadoAnterior = tarea.estado;
+            celda.append(selector);
+            fila.append(celda);
+        }
+        cuerpo.append(fila);
+    });
+    tabla.append(cuerpo);
+    contenedorPrincipal.append(tabla);
+    if (tareas.length === 0) mensaje.textContent = "No hay tareas registradas.";
 };
 
 export const pintarTablaTrabajadores = (trabajadores, puedeEditar) => {
@@ -676,6 +777,29 @@ export const pintarAdopcion = () => {
     `;
 };
 
+export const pintarInstalaciones = () => {
+    if (!contenedorPrincipal) return;
+    contenedorPrincipal.innerHTML = `
+        <section class="seccionInstalaciones">
+            <div class="cabeceraInstalaciones">
+                <h1>Instalaciones</h1>
+                <button type="button" class="btnCrearInstalacion oculto" id="btnVerAnimalesPendientes">
+                    <i class="fa-solid fa-plus"></i> Ver animales pendientes
+                </button>
+                <button type="button" class="btnCrearInstalacion oculto" id="btnAbrirFormularioInstalacion">
+                    <i class="fa-solid fa-plus"></i> Crear instalación
+                </button>
+            </div>
+            <p id="mensajeCargaInstalaciones" class="mensajeFormularioInstalacion" role="alert"></p>
+            <section id="panelAnimalesPendientes" class="panelAnimalesPendientes oculto" aria-labelledby="tituloAnimalesPendientes">
+                <h2 id="tituloAnimalesPendientes">Animales pendientes de zona</h2>
+                <div id="listaAnimalesPendientes"></div>
+            </section>
+            <div class="rejillaInstalaciones" id="rejillaInstalaciones"></div>
+        </section>
+    `;
+};
+
 export const pintarDarAdopcion = () => {
     if (!contenedorPrincipal) return;
     contenedorPrincipal.innerHTML = "";
@@ -793,6 +917,205 @@ export const pintarDarAdopcion = () => {
             </form>
         </section>
     `;
+};
+
+export const pintarFormularioPreferencias = (preferencias) => {
+    if (!contenedorPrincipal) return;
+    contenedorPrincipal.innerHTML = "";
+
+    contenedorPrincipal.innerHTML = `
+        <section class="seccionHeroPreferencias">
+            <h1>Mis Preferencias de Adopción</h1>
+            <p>Cuéntanos qué encaja contigo y lo tendremos en cuenta para encontrar tu match perfecto.</p>
+        </section>
+
+        <section class="seccionFormularioContenedor">
+            <form id="formPreferencias" class="formPreferencias">
+                <div class="grupoFormulario">
+                    <h3>1. El animal</h3>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label for="especiePreferencias">Especie</label>
+                            <select id="especiePreferencias" name="especie">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="perro">Perro</option>
+                                <option value="gato">Gato</option>
+                                <option value="conejo">Conejo</option>
+                                <option value="ave">Ave</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="tamanoPreferencias">Tamaño</label>
+                            <select id="tamanoPreferencias" name="tamano">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="pequeno">Pequeño</option>
+                                <option value="mediano">Mediano</option>
+                                <option value="grande">Grande</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="caracterPreferencias">Carácter</label>
+                            <select id="caracterPreferencias" name="caracter">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="tranquilo">Tranquilo</option>
+                                <option value="jugueton">Juguetón</option>
+                                <option value="activo">Activo</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>2. Tu vivienda</h3>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label for="tipoViviendaPreferencias">Tipo de vivienda</label>
+                            <select id="tipoViviendaPreferencias" name="tipoVivienda">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="piso">Piso</option>
+                                <option value="casa">Casa</option>
+                                <option value="chalet">Chalet</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="tamanoViviendaPreferencias">Tamaño de la vivienda</label>
+                            <select id="tamanoViviendaPreferencias" name="tamanoVivienda">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="pequena">Pequeña</option>
+                                <option value="mediana">Mediana</option>
+                                <option value="grande">Grande</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="jardinPreferencias">¿Tienes jardín o espacio exterior?</label>
+                            <select id="jardinPreferencias" name="jardin">
+                                <option value="no" selected>No</option>
+                                <option value="si">Sí</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>3. Tu día a día</h3>
+                    <div class="filaDoble">
+                        <div class="campoForm">
+                            <label for="tiempoDisponiblePreferencias">Tiempo disponible para cuidados y paseos</label>
+                            <select id="tiempoDisponiblePreferencias" name="tiempoDisponible">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="poco">Poco</option>
+                                <option value="medio">Medio</option>
+                                <option value="mucho">Mucho</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="nivelActividadPreferencias">Nivel de actividad de la familia</label>
+                            <select id="nivelActividadPreferencias" name="nivelActividad">
+                                <option value="" selected>Cualquiera</option>
+                                <option value="bajo">Bajo</option>
+                                <option value="medio">Medio</option>
+                                <option value="alto">Alto</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>4. Tu hogar</h3>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label for="ninosPreferencias">¿Hay niños en casa?</label>
+                            <select id="ninosPreferencias" name="ninos">
+                                <option value="no" selected>No</option>
+                                <option value="si">Sí</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="otrosAnimalesPreferencias">¿Hay otros animales en casa?</label>
+                            <select id="otrosAnimalesPreferencias" name="otrosAnimales">
+                                <option value="no" selected>No</option>
+                                <option value="si">Sí</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="necesidadesEspecialesPreferencias">¿Necesidades médicas o especiales?</label>
+                            <select id="necesidadesEspecialesPreferencias" name="necesidadesEspeciales">
+                                <option value="no" selected>No</option>
+                                <option value="si">Sí</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>5. Experiencia y convivencia</h3>
+                    <div class="campoForm">
+                        <label for="experienciaPreferencias">Experiencia previa con animales</label>
+                        <select id="experienciaPreferencias" name="experiencia">
+                            <option value="" selected>Cualquiera</option>
+                            <option value="ninguna">Ninguna</option>
+                            <option value="algo">Algo</option>
+                            <option value="mucha">Mucha</option>
+                        </select>
+                    </div>
+                    <div class="campoForm">
+                        <label for="restriccionesPreferencias">Restricciones de convivencia</label>
+                        <textarea id="restriccionesPreferencias" name="restricciones" rows="3"
+                            placeholder="Ej. Alérgicos al plumaje, no queremos que entre en la cocina..."></textarea>
+                    </div>
+                </div>
+
+                <p id="mensajePreferencias" style="color: red; font-size: 0.85rem; display: none;"></p>
+
+                <div class="accionesFormularioPreferencias">
+                    <button type="submit" id="btnActualizarPreferencias" class="botonPreferencias">Actualizar preferencias</button>
+                    <button type="button" id="btnReiniciarPreferencias" class="botonPreferencias botonReiniciarPreferencias">Reiniciar preferencias</button>
+                </div>
+            </form>
+        </section>
+    `;
+
+    const form = contenedorPrincipal.querySelector("#formPreferencias");
+
+    if (!form) return;
+
+    if (preferencias) {
+        const asignarSelect = (selector, valor) => {
+            if (!valor) return;
+            const campo = form.querySelector(selector);
+            if (campo) {
+                campo.value = valor;
+            }
+        };
+
+        const asignarSiNo = (selector, valor) => {
+            const campo = form.querySelector(selector);
+            if (campo) {
+                campo.value = valor ? "si" : "no";
+            }
+        };
+
+        asignarSelect("#especiePreferencias", preferencias.especie);
+        asignarSelect("#tamanoPreferencias", preferencias.tamano);
+        asignarSelect("#caracterPreferencias", preferencias.caracter);
+        asignarSelect("#tipoViviendaPreferencias", preferencias.tipo_vivienda);
+        asignarSelect("#tamanoViviendaPreferencias", preferencias.tamano_vivienda);
+        asignarSiNo("#jardinPreferencias", preferencias.jardin);
+        asignarSelect("#tiempoDisponiblePreferencias", preferencias.tiempo_disponible);
+        asignarSelect("#nivelActividadPreferencias", preferencias.nivel_actividad);
+        asignarSiNo("#ninosPreferencias", preferencias.ninos);
+        asignarSiNo("#otrosAnimalesPreferencias", preferencias.otros_animales);
+        asignarSiNo("#necesidadesEspecialesPreferencias", preferencias.necesidades_especiales);
+        asignarSelect("#experienciaPreferencias", preferencias.experiencia);
+
+        if (preferencias.restricciones_convivencia) {
+            const campo = form.querySelector("#restriccionesPreferencias");
+            if (campo) {
+                campo.value = preferencias.restricciones_convivencia;
+            }
+        }
+    }
 };
 
 export const actualizarFotosEnPagina = (url) => {

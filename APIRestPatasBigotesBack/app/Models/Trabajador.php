@@ -29,4 +29,14 @@ class Trabajador extends Model
             'idAnimal'
         );
     }
+
+    public function tareasPrincipales()
+    {
+        return $this->hasMany(Tarea::class, 'trabajador_asignado_id');
+    }
+
+    public function tareasSecundarias()
+    {
+        return $this->hasMany(Tarea::class, 'trabajador_secundario_id');
+    }
 }

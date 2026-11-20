@@ -11,6 +11,8 @@ use App\Http\Controllers\API\TrabajadorController;
 use App\Http\Controllers\API\TurnoController;
 use App\Http\Controllers\API\GestionAnimalController;
 use App\Http\Controllers\API\ChatController;
+use App\Http\Controllers\API\TareaController;
+use App\Http\Controllers\API\PreferenciasController;
 use App\Http\Controllers\InstalacionController;
 
 Route::post('registerUser', [AuthController::class, 'register']);
@@ -24,6 +26,9 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::post('/resetPassword/{idUser}', [AuthController::class, 'resetPassword'])->whereNumber('idUser');
     Route::post('/animales', [AnimalController::class, 'store']);
     Route::put('/animales/{id}', [AnimalController::class, 'update']);
+    Route::get('tareas', [TareaController::class, 'listarTareas']);
+    Route::get('tareas/{id}', [TareaController::class, 'obtenerTarea'])->whereNumber('id');
+    Route::patch('tareas/{id}/estado', [TareaController::class, 'updateEstado'])->whereNumber('id');
 });
 
 Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function () {
@@ -54,6 +59,13 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 });
 
 Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
+    Route::get('tareas/opciones', [TareaController::class, 'opciones']);
+    Route::post('tareas', [TareaController::class, 'crearTarea']);
+    Route::post('tareas/generar-revisiones', [TareaController::class, 'generarRevisionesVeterinarias']);
+    Route::get('instalaciones/perros-pendientes', [InstalacionController::class, 'perrosPendientes']);
+    Route::get('instalaciones/animales-pendientes', [InstalacionController::class, 'animalesPendientes']);
+    Route::post('instalaciones/{id}/animales', [InstalacionController::class, 'asignarAnimal'])->whereNumber('id');
+    Route::delete('instalaciones/{id}/animales/{animalId}', [InstalacionController::class, 'retirarAnimal'])->whereNumber(['id', 'animalId']);
     Route::delete('instalaciones/{id}', [InstalacionController::class, 'eliminarInstalacion'])->whereNumber('id');
     Route::patch('instalaciones/{id}', [InstalacionController::class, 'editarInstalacion'])->whereNumber('id');
     Route::post('instalaciones/desactivar', [InstalacionController::class, 'desactivarInstalacion']);
@@ -66,4 +78,9 @@ Route::middleware(['auth:sanctum', 'administrador'])->group(function () {
 Route::prefix('chat')->middleware('auth:sanctum')->group(function () {
     Route::post('send', [ChatController::class, 'send']);
     Route::get('obtenerMensajes', [ChatController::class, 'obtenerMensajes']);
+});
+
+Route::prefix('preferencias')->middleware(['auth:sanctum', 'adoptante'])->group(function () {
+    Route::get('obtenerPreferencias', [PreferenciasController::class, 'obtenerPreferencias']);
+    Route::post('actualizarPreferencias', [PreferenciasController::class, 'actualizarPreferencias']);
 });

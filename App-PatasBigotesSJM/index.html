@@ -68,6 +68,12 @@
                         <span>TURNOS</span>
                     </a>
                 </li>
+                <li id="li-tareas" class="oculto">
+                    <a href="#" id="btn-tareas">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>TAREAS</span>
+                    </a>
+                </li>
                 <li id="li-gestionAnimales" class="oculto">
                     <a href="#" id="btn-gestionAnimales">
                         <i class="fa-solid fa-stethoscope"></i>
@@ -75,7 +81,7 @@
                     </a>
                 </li>
                 <li id="li-instalaciones" class="oculto">
-                    <a href="./src/html/instalaciones.html">
+                    <a href="#" id="btn-instalaciones">
                         <i class="fa-solid fa-building"></i>
                         <span>INSTALACIONES</span>
                     </a>
@@ -90,6 +96,12 @@
                     <a href="#" id="btn-chat">
                         <i class="fa-solid fa-comments"></i>
                         <span>CHAT EMPRESA</span>
+                    </a>
+                </li>
+                <li id="li-preferencias" class="oculto">
+                    <a href="#" id="btn-preferencias">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>MIS PREFERENCIAS</span>
                     </a>
                 </li>
             </ul>
@@ -1002,11 +1014,89 @@
         <button type="button" id="btnCerrarFichaGestion" class="btnCancelarEdit">Cerrar</button>
     </dialog>
 
+    <dialog id="modalCrearInstalacion" class="modalInstalacion">
+        <form id="formCrearInstalacion">
+            <h2>Crear instalación</h2>
+            <label for="zonaInstalacion">Zona o nombre de la instalación *</label>
+            <input type="text" id="zonaInstalacion" name="zona" maxlength="255" required>
+            <label for="tipoInstalacion">Tipo de zona</label>
+            <select id="tipoInstalacion" name="tipo"><option value="normal">Normal</option><option value="enfermeria">Enfermería</option></select>
+            <label for="especieInstalacion">Especie admitida *</label>
+            <select id="especieInstalacion" name="especie_admitida" required>
+                <option value="">Selecciona una especie</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="conejo">Conejo</option>
+                <option value="ave">Ave</option>
+                <option value="otro">Otro</option>
+            </select>
+            <label for="capacidadMaxInstalacion">Capacidad máxima *</label>
+            <input type="number" id="capacidadMaxInstalacion" name="capacidadMax" min="1" value="1" required>
+            <label for="animalesAlojadosInstalacion">Animales alojados</label>
+            <input type="number" id="animalesAlojadosInstalacion" name="animalesAlojados" min="0" value="0">
+            <label for="observacionesInstalacion">Observaciones</label>
+            <textarea id="observacionesInstalacion" name="observaciones" rows="3"></textarea>
+            <p id="mensajeErrorInstalacion" class="mensajeFormularioInstalacion" role="alert" hidden></p>
+            <div class="accionesFormularioInstalacion">
+                <button type="submit" class="btnCrearInstalacion">Guardar instalación</button>
+                <button type="button" class="btnCancelarInstalacion" id="btnCancelarInstalacion">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="modalEditarInstalacion" class="modalInstalacion">
+        <form id="formEditarInstalacion">
+            <h2>Editar instalación</h2>
+            <input type="hidden" name="id">
+            <label for="zonaEditarInstalacion">Zona o nombre de la instalación *</label>
+            <input type="text" id="zonaEditarInstalacion" name="zona" maxlength="255" required>
+            <label for="tipoEditarInstalacion">Tipo de zona</label>
+            <select id="tipoEditarInstalacion" name="tipo"><option value="normal">Normal</option><option value="enfermeria">Enfermería</option></select>
+            <label for="especieEditarInstalacion">Especie admitida *</label>
+            <select id="especieEditarInstalacion" name="especie_admitida" required>
+                <option value="">Selecciona una especie</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+                <option value="conejo">Conejo</option>
+                <option value="ave">Ave</option>
+                <option value="otro">Otro</option>
+            </select>
+            <label for="capacidadMaxEditarInstalacion">Capacidad máxima *</label>
+            <input type="number" id="capacidadMaxEditarInstalacion" name="capacidadMax" min="1" required>
+            <label for="animalesAlojadosEditarInstalacion">Animales alojados</label>
+            <input type="number" id="animalesAlojadosEditarInstalacion" name="animalesAlojados" min="0" required>
+            <label for="activaEditarInstalacion">Estado de la instalación</label>
+            <select id="activaEditarInstalacion" name="activa" required>
+                <option value="true">Activa</option>
+                <option value="false">Desactivada</option>
+            </select>
+            <label for="estadoLimpiezaEditarInstalacion">Estado de limpieza</label>
+            <input type="text" id="estadoLimpiezaEditarInstalacion" name="estadoLimpieza" maxlength="255">
+            <label for="estadoMantenimientoEditarInstalacion">Estado de mantenimiento</label>
+            <input type="text" id="estadoMantenimientoEditarInstalacion" name="estadoManteniemiento" maxlength="255">
+            <label for="observacionesEditarInstalacion">Observaciones</label>
+            <textarea id="observacionesEditarInstalacion" name="observaciones" rows="3"></textarea>
+            <label for="fechaUltimaLimpiezaEditarInstalacion">Fecha de última limpieza</label>
+            <input type="date" id="fechaUltimaLimpiezaEditarInstalacion" name="fechaUltimaLimpieza">
+            <label for="fechaProximaLimpiezaEditarInstalacion">Fecha de próxima limpieza</label>
+            <input type="date" id="fechaProximaLimpiezaEditarInstalacion" name="fechaProximaLimpieza">
+            <p id="mensajeErrorEditarInstalacion" class="mensajeFormularioInstalacion" role="alert" hidden></p>
+            <div class="accionesFormularioInstalacion">
+                <button type="button" class="btnEliminarInstalacion" id="btnEliminarInstalacion">Borrar instalación</button>
+                <button type="submit" class="btnCrearInstalacion">Guardar cambios</button>
+                <button type="button" class="btnCancelarInstalacion" id="btnCancelarEdicionInstalacion">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="./src/mainInstalaciones.js"></script>
     <script type="module" src="./src/mainGestionAnimales.js"></script>
     <script type="module" src="./src/mainChat.js"></script>
     <script type="module" src="./src/mainUsers.js"></script>
+    <script type="module" src="./src/mainPreferenciasAdoptante.js"></script>
     <script type="module" src="./src/mainAdmin.js"></script>
     <script type="module" src="./src/mainTrabajadores.js"></script>
+    <script type="module" src="./src/mainTareas.js"></script>
     <script type="module" src="./src/mainRegister.js"></script>
     <script type="module" src="./src/mainLogin.js"></script>
     <script type="module" src="./src/mainLogout.js"></script>

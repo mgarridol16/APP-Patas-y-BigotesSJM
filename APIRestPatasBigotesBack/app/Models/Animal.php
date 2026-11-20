@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Animal extends Model
@@ -18,11 +17,26 @@ class Animal extends Model
         'tamano',
         'peso',
         'fecha_entrada',
-        'estado_actual', 
+        'estado_actual',
         'personalidad',
         'motivo_entrada',
         'fotografia',
+        'instalacion_id',
+        'pendiente_ubicacion',
+        'fecha_proxima_revision_veterinaria',
+        'fecha_ultima_revision_veterinaria',
     ];
+
+    protected $casts = [
+        'pendiente_ubicacion' => 'boolean',
+        'fecha_proxima_revision_veterinaria' => 'date:Y-m-d',
+        'fecha_ultima_revision_veterinaria' => 'date:Y-m-d',
+    ];
+
+    public function instalacion()
+    {
+        return $this->belongsTo(Instalacion::class, 'instalacion_id');
+    }
 
     public function veterinarios()
     {
@@ -32,5 +46,10 @@ class Animal extends Model
             'idAnimal',
             'idTrabajador'
         );
+    }
+
+    public function tareasVeterinarias()
+    {
+        return $this->hasMany(Tarea::class, 'animal_id');
     }
 }

@@ -1,81 +1,134 @@
 import { recuperarTokenYidDeStorage } from "./services/gestorLoginRegi";
-import { cambiarMenuAUserLogueado } from "./ui/mostrarUI";
+import { cambiarMenuAUserLogueado, pintarInstalaciones } from "./ui/mostrarUI";
 
 const DIRECCION_API_INSTALACIONES = "http://127.0.0.1:8000/api/instalaciones";
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
-const contenidoPrincipalInicial = contenedorPrincipal
-  ? Array.from(contenedorPrincipal.childNodes, (nodo) => nodo.cloneNode(true))
-  : [];
+const botonInstalaciones = document.querySelector("#btn-instalaciones");
 
-const elementos = {
-  rejilla: document.querySelector("#rejillaInstalaciones"),
-  botonAbrirAlta: document.querySelector("#btnAbrirFormularioInstalacion"),
-  botonAnadirPerro: document.querySelector("#btnAnadirPerro"),
-  modalAlta: document.querySelector("#modalCrearInstalacion"),
-  formularioAlta: document.querySelector("#formCrearInstalacion"),
-  botonCancelarAlta: document.querySelector("#btnCancelarInstalacion"),
-  mensajeErrorAlta: document.querySelector("#mensajeErrorInstalacion"),
-  modalEdicion: document.querySelector("#modalEditarInstalacion"),
-  formularioEdicion: document.querySelector("#formEditarInstalacion"),
-  botonCancelarEdicion: document.querySelector("#btnCancelarEdicionInstalacion"),
-  botonEliminar: document.querySelector("#btnEliminarInstalacion"),
-  mensajeErrorEdicion: document.querySelector("#mensajeErrorEditarInstalacion"),
-};
+let rejillaInstalaciones = document.querySelector("#rejillaInstalaciones");
+let btnAbrirFormularioInstalacion = document.querySelector(
+  "#btnAbrirFormularioInstalacion",
+);
+let panelAnimalesPendientes = document.querySelector("#panelAnimalesPendientes");
+let listaAnimalesPendientes = document.querySelector("#listaAnimalesPendientes");
+let mensajeCargaInstalaciones = document.querySelector("#mensajeCargaInstalaciones");
+const modalCrearInstalacion = document.querySelector("#modalCrearInstalacion");
+const formCrearInstalacion = document.querySelector("#formCrearInstalacion");
+const btnCancelarInstalacion = document.querySelector("#btnCancelarInstalacion");
+const mensajeErrorInstalacion = document.querySelector("#mensajeErrorInstalacion");
+const modalEditarInstalacion = document.querySelector("#modalEditarInstalacion");
+const formEditarInstalacion = document.querySelector("#formEditarInstalacion");
+const btnCancelarEdicionInstalacion = document.querySelector(
+  "#btnCancelarEdicionInstalacion",
+);
+const btnEliminarInstalacion = document.querySelector("#btnEliminarInstalacion");
+const mensajeErrorEditarInstalacion = document.querySelector(
+  "#mensajeErrorEditarInstalacion",
+);
 
 let sesionActual = recuperarTokenYidDeStorage();
 let administradorConfirmadoPorApi = false;
 let versionSesion = 0;
+let versionCarga = 0;
 
-document.addEventListener("DOMContentLoaded", iniciarPagina);
+if (botonInstalaciones) {
+  botonInstalaciones.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    versionCarga++;
+    sesionActual = recuperarTokenYidDeStorage();
+    administradorConfirmadoPorApi = false;
+    pintarInstalaciones();
+    inicializarVista();
+  });
+} else {
+  document.addEventListener("DOMContentLoaded", iniciarPagina);
+}
 window.addEventListener("sesion:iniciada", iniciarSesion);
 window.addEventListener("sesion:cerrada", cerrarSesion);
+window.addEventListener("focus", () => {
+  if (esAdministrador() && vistaActiva()) cargarInstalaciones();
+});
 
 function iniciarPagina() {
-  if (!estanDisponiblesLosElementos()) {
+  inicializarVista();
+}
+
+function inicializarVista() {
+  rejillaInstalaciones = document.querySelector("#rejillaInstalaciones");
+  btnAbrirFormularioInstalacion = document.querySelector(
+    "#btnAbrirFormularioInstalacion",
+  );
+  panelAnimalesPendientes = document.querySelector("#panelAnimalesPendientes");
+  listaAnimalesPendientes = document.querySelector("#listaAnimalesPendientes");
+  mensajeCargaInstalaciones = document.querySelector("#mensajeCargaInstalaciones");
+
+  if (
+    !rejillaInstalaciones ||
+    !btnAbrirFormularioInstalacion ||
+    !panelAnimalesPendientes ||
+    !listaAnimalesPendientes ||
+    !mensajeCargaInstalaciones ||
+    !modalCrearInstalacion ||
+    !formCrearInstalacion ||
+    !btnCancelarInstalacion ||
+    !mensajeErrorInstalacion ||
+    !modalEditarInstalacion ||
+    !formEditarInstalacion ||
+    !btnCancelarEdicionInstalacion ||
+    !btnEliminarInstalacion ||
+    !mensajeErrorEditarInstalacion
+  ) {
     console.error("No se encontraron los elementos necesarios de instalaciones.");
     return;
   }
 
-  configurarEventos();
+  btnAbrirFormularioInstalacion.addEventListener("click", abrirFormularioAlta);
   actualizarControles();
   cargarInstalaciones();
 }
 
-function estanDisponiblesLosElementos() {
-  return Boolean(
-    elementos.rejilla &&
-      elementos.botonAbrirAlta &&
-      elementos.botonAnadirPerro &&
-      elementos.modalAlta &&
-      elementos.formularioAlta &&
-      elementos.botonCancelarAlta &&
-      elementos.mensajeErrorAlta &&
-      elementos.modalEdicion &&
-      elementos.formularioEdicion &&
-      elementos.botonCancelarEdicion &&
-      elementos.botonEliminar &&
-      elementos.mensajeErrorEdicion,
-  );
+function configurarEventos() {
+  for (const formulario of [formCrearInstalacion, formEditarInstalacion]) {
+    formulario.elements.namedItem("tipo").addEventListener("change", () => actualizarTipoZona(formulario));
+  }
+  btnCancelarInstalacion.addEventListener("click", () => {
+    modalCrearInstalacion.close();
+  });
+
+  formCrearInstalacion.addEventListener("submit", crearInstalacion);
+  btnCancelarEdicionInstalacion.addEventListener("click", () => {
+    modalEditarInstalacion.close();
+  });
+  btnEliminarInstalacion.addEventListener("click", eliminarInstalacion);
+  formEditarInstalacion.addEventListener("submit", actualizarInstalacion);
 }
 
-function configurarEventos() {
-  elementos.botonAbrirAlta.addEventListener("click", abrirFormularioAlta);
-
-  elementos.botonCancelarAlta.addEventListener("click", () => {
-    elementos.modalAlta.close();
-  });
-
-  elementos.formularioAlta.addEventListener("submit", crearInstalacion);
-  elementos.botonCancelarEdicion.addEventListener("click", () => {
-    elementos.modalEdicion.close();
-  });
-  elementos.botonEliminar.addEventListener("click", eliminarInstalacion);
-  elementos.formularioEdicion.addEventListener("submit", actualizarInstalacion);
+if (
+  modalCrearInstalacion &&
+  formCrearInstalacion &&
+  btnCancelarInstalacion &&
+  modalEditarInstalacion &&
+  formEditarInstalacion &&
+  btnCancelarEdicionInstalacion &&
+  btnEliminarInstalacion
+) {
+  configurarEventos();
 }
 
 function abrirFormularioAlta() {
-  mostrarError(elementos.mensajeErrorAlta, "");
-  elementos.modalAlta.showModal();
+  actualizarTipoZona(formCrearInstalacion);
+  mostrarError(mensajeErrorInstalacion, "");
+  modalCrearInstalacion.showModal();
+}
+
+function actualizarTipoZona(formulario) {
+  const enfermeria = formulario.elements.namedItem("tipo").value === "enfermeria";
+  const especie = formulario.elements.namedItem("especie_admitida");
+  const capacidad = formulario.elements.namedItem("capacidadMax");
+  especie.disabled = enfermeria;
+  especie.required = !enfermeria;
+  capacidad.readOnly = enfermeria;
+  if (enfermeria) capacidad.value = "1";
 }
 
 function iniciarSesion() {
@@ -83,98 +136,84 @@ function iniciarSesion() {
   sesionActual = recuperarTokenYidDeStorage();
   administradorConfirmadoPorApi = false;
 
-  if (!document.querySelector("#rejillaInstalaciones")) {
-    if (!restaurarContenidoPrincipal()) {
-      return;
-    }
+  if (vistaActiva()) {
+    actualizarControles();
+    cargarInstalaciones();
   }
-
-  actualizarControles();
-  cargarInstalaciones();
 }
 
 function cerrarSesion() {
   versionSesion++;
   sesionActual = null;
   administradorConfirmadoPorApi = false;
-  actualizarControles();
-
-  if (elementos.modalAlta.open) {
-    elementos.modalAlta.close();
+  if (vistaActiva()) {
+    actualizarControles();
+    rejillaInstalaciones.replaceChildren();
+    listaAnimalesPendientes.replaceChildren();
+    mensajeCargaInstalaciones.textContent = "Inicia sesión con una cuenta administradora para consultar las instalaciones.";
   }
 
-  if (elementos.modalEdicion.open) {
-    elementos.modalEdicion.close();
+  if (modalCrearInstalacion?.open) {
+    modalCrearInstalacion.close();
   }
 
-  elementos.formularioAlta.reset();
-  elementos.formularioEdicion.reset();
-  if (!restaurarContenidoPrincipal()) {
-    return;
+  if (modalEditarInstalacion?.open) {
+    modalEditarInstalacion.close();
   }
-  actualizarControles();
+
+  formCrearInstalacion?.reset();
+  formEditarInstalacion?.reset();
 }
 
-function restaurarContenidoPrincipal() {
-  if (!contenedorPrincipal) {
-    console.error("No se encontró el contenido principal de instalaciones.");
-    return false;
-  }
-
-  contenedorPrincipal.replaceChildren(
-    ...contenidoPrincipalInicial.map((nodo) => nodo.cloneNode(true)),
+function vistaActiva() {
+  return Boolean(
+    contenedorPrincipal &&
+      rejillaInstalaciones &&
+      contenedorPrincipal.contains(rejillaInstalaciones),
   );
-  elementos.rejilla = document.querySelector("#rejillaInstalaciones");
-  elementos.botonAbrirAlta = document.querySelector(
-    "#btnAbrirFormularioInstalacion",
-  );
-  elementos.botonAnadirPerro = document.querySelector("#btnAnadirPerro");
-
-  if (!elementos.rejilla || !elementos.botonAbrirAlta || !elementos.botonAnadirPerro) {
-    console.error("No se pudo restaurar la página de instalaciones.");
-    return false;
-  }
-
-  elementos.botonAbrirAlta.addEventListener("click", abrirFormularioAlta);
-  return true;
 }
 
 function actualizarControles() {
   const ocultar = !esAdministrador();
-  elementos.botonAbrirAlta.classList.toggle("oculto", ocultar);
-  elementos.botonAnadirPerro.classList.toggle("oculto", ocultar);
+  btnAbrirFormularioInstalacion.classList.toggle("oculto", ocultar);
+  panelAnimalesPendientes.classList.toggle("oculto", ocultar);
 }
 
 async function cargarInstalaciones() {
+  if (!vistaActiva()) return;
+
   if (!sesionActual || !sesionActual.token) {
+    mensajeCargaInstalaciones.textContent = "Inicia sesión con una cuenta administradora para consultar las instalaciones.";
     return;
   }
 
   const versionPeticion = versionSesion;
+  const cargaActual = ++versionCarga;
   const token = sesionActual.token;
 
   try {
-    const resultado = await solicitarApi(
-      DIRECCION_API_INSTALACIONES,
-      "GET",
-      token,
-    );
+    const [resultado, pendientes] = await Promise.all([
+      solicitarApi(DIRECCION_API_INSTALACIONES, "GET", token),
+      solicitarApi(`${DIRECCION_API_INSTALACIONES}/animales-pendientes`, "GET", token),
+    ]);
 
-    if (versionPeticion !== versionSesion) {
+    if (versionPeticion !== versionSesion || cargaActual !== versionCarga || !vistaActiva()) {
       return;
     }
 
-    if (!resultado || !Array.isArray(resultado.data)) {
-      throw new Error("El servidor ha devuelto una lista de instalaciones no válida.");
+    if (!resultado || !Array.isArray(resultado.data) || !pendientes || !Array.isArray(pendientes.data)) {
+      throw new Error("El servidor ha devuelto datos de instalaciones no válidos.");
     }
 
     administradorConfirmadoPorApi = true;
     cambiarMenuAUserLogueado();
     actualizarControles();
+    mensajeCargaInstalaciones.textContent = "";
     const tarjetas = resultado.data.map(crearTarjetaInstalacion);
-    elementos.rejilla.replaceChildren(...tarjetas);
+    rejillaInstalaciones.replaceChildren(...tarjetas);
+    pintarAnimalesPendientes(pendientes.data, resultado.data);
   } catch (error) {
-    if (versionPeticion !== versionSesion) {
+    if (versionPeticion !== versionSesion || cargaActual !== versionCarga || !vistaActiva()) {
       return;
     }
 
@@ -184,16 +223,17 @@ async function cargarInstalaciones() {
     }
     actualizarControles();
     console.error("Error al cargar las instalaciones:", error);
+    mensajeCargaInstalaciones.textContent = error.message;
   }
 }
 
 async function crearInstalacion(evento) {
   evento.preventDefault();
-  mostrarError(elementos.mensajeErrorAlta, "");
+  mostrarError(mensajeErrorInstalacion, "");
 
   if (!esAdministrador()) {
     mostrarError(
-      elementos.mensajeErrorAlta,
+      mensajeErrorInstalacion,
       "Solo una cuenta administradora puede crear instalaciones.",
     );
     return;
@@ -204,6 +244,8 @@ async function crearInstalacion(evento) {
   const datos = new FormData(formulario);
   const instalacion = {
     zona: datos.get("zona").trim(),
+    tipo: datos.get("tipo"),
+    especie_admitida: datos.get("especie_admitida") || null,
     capacidadMax: Number(datos.get("capacidadMax")),
     animalesAlojados: Number(datos.get("animalesAlojados")),
   };
@@ -226,22 +268,26 @@ async function crearInstalacion(evento) {
     formulario.reset();
     formulario.elements.namedItem("capacidadMax").value = "1";
     formulario.elements.namedItem("animalesAlojados").value = "0";
-    elementos.modalAlta.close();
+    modalCrearInstalacion.close();
     await cargarInstalaciones();
   } catch (error) {
     console.error("Error al crear la instalación:", error);
-    mostrarError(elementos.mensajeErrorAlta, error.message);
+    mostrarError(mensajeErrorInstalacion, error.message);
   } finally {
     botonGuardar.disabled = false;
   }
 }
 
 function abrirFormularioEdicion(instalacion) {
-  const formulario = elementos.formularioEdicion;
+  const formulario = formEditarInstalacion;
   const campos = formulario.elements;
 
   campos.namedItem("id").value = instalacion.id;
   campos.namedItem("zona").value = instalacion.zona;
+  campos.namedItem("tipo").value = instalacion.tipo || "normal";
+  campos.namedItem("especie_admitida").value = normalizarEspecie(
+    instalacion.especie_admitida,
+  );
   campos.namedItem("capacidadMax").value = instalacion.capacidadMax;
   campos.namedItem("animalesAlojados").value = instalacion.animalesAlojados;
   campos.namedItem("activa").value = String(instalacion.activa !== false);
@@ -254,17 +300,18 @@ function abrirFormularioEdicion(instalacion) {
   campos.namedItem("fechaProximaLimpieza").value =
     instalacion.fechaProximaLimpieza || "";
 
-  mostrarError(elementos.mensajeErrorEdicion, "");
-  elementos.modalEdicion.showModal();
+  actualizarTipoZona(formulario);
+  mostrarError(mensajeErrorEditarInstalacion, "");
+  modalEditarInstalacion.showModal();
 }
 
 async function actualizarInstalacion(evento) {
   evento.preventDefault();
-  mostrarError(elementos.mensajeErrorEdicion, "");
+  mostrarError(mensajeErrorEditarInstalacion, "");
 
   if (!esAdministrador()) {
     mostrarError(
-      elementos.mensajeErrorEdicion,
+      mensajeErrorEditarInstalacion,
       "Solo una cuenta administradora puede editar instalaciones.",
     );
     return;
@@ -276,6 +323,8 @@ async function actualizarInstalacion(evento) {
   const id = datos.get("id");
   const instalacion = {
     zona: datos.get("zona").trim(),
+    tipo: datos.get("tipo"),
+    especie_admitida: datos.get("especie_admitida") || null,
     capacidadMax: Number(datos.get("capacidadMax")),
     animalesAlojados: Number(datos.get("animalesAlojados")),
     activa: datos.get("activa") === "true",
@@ -296,28 +345,28 @@ async function actualizarInstalacion(evento) {
       instalacion,
     );
 
-    elementos.modalEdicion.close();
+    modalEditarInstalacion.close();
     await cargarInstalaciones();
   } catch (error) {
     console.error("Error al editar la instalación:", error);
-    mostrarError(elementos.mensajeErrorEdicion, error.message);
+    mostrarError(mensajeErrorEditarInstalacion, error.message);
   } finally {
     botonGuardar.disabled = false;
   }
 }
 
 async function eliminarInstalacion() {
-  mostrarError(elementos.mensajeErrorEdicion, "");
+  mostrarError(mensajeErrorEditarInstalacion, "");
 
   if (!esAdministrador()) {
     mostrarError(
-      elementos.mensajeErrorEdicion,
+      mensajeErrorEditarInstalacion,
       "Solo una cuenta administradora puede borrar instalaciones.",
     );
     return;
   }
 
-  const campos = elementos.formularioEdicion.elements;
+  const campos = formEditarInstalacion.elements;
   const id = campos.namedItem("id").value;
   const zona = campos.namedItem("zona").value;
 
@@ -329,7 +378,7 @@ async function eliminarInstalacion() {
     return;
   }
 
-  const boton = elementos.botonEliminar;
+  const boton = btnEliminarInstalacion;
   boton.disabled = true;
 
   try {
@@ -339,12 +388,12 @@ async function eliminarInstalacion() {
       sesionActual.token,
     );
 
-    elementos.modalEdicion.close();
-    elementos.formularioEdicion.reset();
+    modalEditarInstalacion.close();
+    formEditarInstalacion.reset();
     await cargarInstalaciones();
   } catch (error) {
     console.error("Error al borrar la instalación:", error);
-    mostrarError(elementos.mensajeErrorEdicion, error.message);
+    mostrarError(mensajeErrorEditarInstalacion, error.message);
   } finally {
     boton.disabled = false;
   }
@@ -411,8 +460,8 @@ function crearErrorApi(estado, resultado) {
   }
 
   return new Error(
-    resultado !== null && typeof resultado.message === "string"
-      ? resultado.message
+    resultado !== null && typeof (resultado.Error || resultado.message) === "string"
+      ? resultado.Error || resultado.message
       : `La petición ha fallado (HTTP ${estado}).`,
   );
 }
@@ -429,6 +478,88 @@ function esAdministrador() {
 function mostrarError(elemento, mensaje) {
   elemento.textContent = mensaje;
   elemento.hidden = mensaje === "";
+}
+
+function pintarAnimalesPendientes(animales, instalaciones) {
+  if (animales.length === 0) {
+    const mensaje = document.createElement("p");
+    mensaje.textContent = "No hay animales pendientes de asignación.";
+    listaAnimalesPendientes.replaceChildren(mensaje);
+    return;
+  }
+
+  const formularios = animales.map((animal) => {
+    const formulario = document.createElement("form");
+    formulario.className = "formAsignarAnimal";
+
+    const etiqueta = document.createElement("label");
+    etiqueta.htmlFor = `zona-animal-${animal.id}`;
+    etiqueta.textContent = `${animal.nombre} (${animal.especie}) — zona compatible`;
+
+    const selector = document.createElement("select");
+    selector.id = etiqueta.htmlFor;
+    selector.required = true;
+    const opcionInicial = document.createElement("option");
+    opcionInicial.value = "";
+    opcionInicial.textContent = "Selecciona una zona";
+    selector.appendChild(opcionInicial);
+
+    const especieAnimal = normalizarEspecie(animal.especie);
+    const compatibles = instalaciones.filter((instalacion) => {
+      const mantenimiento = (instalacion.estadoManteniemiento || "").trim().toLowerCase();
+      const especieInstalacion = normalizarEspecie(instalacion.especie_admitida);
+      return (
+        instalacion.activa &&
+        (instalacion.tipo === "enfermeria" || especieInstalacion === especieAnimal) &&
+        mantenimiento !== "revision" &&
+        mantenimiento !== "revisión" &&
+        instalacion.animalesAlojados < instalacion.capacidadMax
+      );
+    });
+
+    for (const instalacion of compatibles) {
+      const opcion = document.createElement("option");
+      opcion.value = instalacion.id;
+      opcion.textContent = `${instalacion.zona} (${instalacion.animalesAlojados}/${instalacion.capacidadMax})`;
+      selector.appendChild(opcion);
+    }
+
+    const boton = document.createElement("button");
+    boton.type = "submit";
+    boton.className = "btnCrearInstalacion";
+    boton.textContent = "Asignar";
+    boton.disabled = compatibles.length === 0;
+
+    const mensaje = document.createElement("p");
+    mensaje.className = "mensajeFormularioInstalacion";
+    mensaje.setAttribute("role", "alert");
+    if (compatibles.length === 0) {
+      mensaje.textContent = "No hay zonas compatibles disponibles. Revisa la especie, capacidad y estado de las zonas.";
+    }
+
+    formulario.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      if (!esAdministrador()) return;
+      boton.disabled = true;
+      mensaje.textContent = "";
+      try {
+        await solicitarApi(`${DIRECCION_API_INSTALACIONES}/${selector.value}/animales`, "POST", sesionActual.token, {
+          animal_id: animal.id,
+        });
+        await cargarInstalaciones();
+      } catch (error) {
+        console.error("Error al asignar el animal:", error);
+        mensaje.textContent = error.message;
+      } finally {
+        boton.disabled = false;
+      }
+    });
+
+    formulario.append(etiqueta, selector, boton, mensaje);
+    return formulario;
+  });
+
+  listaAnimalesPendientes.replaceChildren(...formularios);
 }
 
 function crearTarjetaInstalacion(instalacion) {
@@ -474,6 +605,8 @@ function crearTarjetaInstalacion(instalacion) {
   datos.append(
     crearCampoInstalacion("Animales alojados", animalesAlojados),
     barraProgreso,
+    crearCampoInstalacion("Tipo", instalacion.tipo === "enfermeria" ? "Enfermería" : "Normal"),
+    crearCampoInstalacion("Especie admitida", instalacion.tipo === "enfermeria" ? "Todas" : instalacion.especie_admitida || "Sin definir"),
     crearCampoInstalacion(
       "Estado de mantenimiento",
       instalacion.estadoManteniemiento,
@@ -488,6 +621,35 @@ function crearTarjetaInstalacion(instalacion) {
   tarjeta.append(titulo, contenido);
 
   if (esAdministrador()) {
+    if (!Array.isArray(instalacion.animales)) {
+      throw new Error("La lista de animales asignados no es válida.");
+    }
+    for (const animal of instalacion.animales) {
+      const fila = document.createElement("div");
+      fila.className = "animalAsignado";
+      const nombre = document.createElement("span");
+      nombre.textContent = animal.nombre;
+      const retirar = document.createElement("button");
+      retirar.type = "button";
+      retirar.className = "btnEditarInstalacion";
+      retirar.textContent = "Retirar de la zona";
+      retirar.addEventListener("click", async () => {
+        if (!window.confirm(`¿Dejar a ${animal.nombre} pendiente de zona?`)) return;
+        retirar.disabled = true;
+        try {
+          await solicitarApi(`${DIRECCION_API_INSTALACIONES}/${instalacion.id}/animales/${animal.id}`, "DELETE", sesionActual.token);
+          await cargarInstalaciones();
+        } catch (error) {
+          console.error("Error al retirar el animal:", error);
+          mensajeCargaInstalaciones.textContent = error.message;
+        } finally {
+          retirar.disabled = false;
+        }
+      });
+      fila.append(nombre, retirar);
+      tarjeta.appendChild(fila);
+    }
+
     const acciones = document.createElement("div");
     acciones.className = "accionesTarjetaInstalacion";
 
@@ -560,4 +722,21 @@ function convertirEntero(valor) {
 
   const numero = Number(valor);
   return Number.isInteger(numero) ? numero : null;
+}
+
+function normalizarEspecie(valor) {
+  const especie = (valor || "").trim().toLowerCase();
+  if (especie === "") {
+    return "";
+  }
+
+  if (especie === "aves") {
+    return "ave";
+  }
+
+  if (especie.endsWith("s")) {
+    return especie.slice(0, -1);
+  }
+
+  return especie;
 }

@@ -71,7 +71,10 @@ header nav ul {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-left: 0;
+  padding: 0 20px 20px 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 
 header nav ul li {
@@ -98,7 +101,6 @@ header nav ul li a:active {
   background-color: #f1efeb;
   transition: background-color 0.5s;
   color: #000000;
-  transform: translateY(-4px);
 }
 
 .conLogo {
@@ -653,6 +655,20 @@ main {
   font-family: var(--fuente-cuerpo);
 }
 
+/* Formulario de preferencias del adoptante */
+.formPreferencias {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-suave);
+  padding: 35px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+  font-family: var(--fuente-cuerpo);
+}
+
 /* Grupos internos */
 .grupoFormulario {
   display: flex;
@@ -803,6 +819,63 @@ main {
   font-size: 1rem;
   opacity: 0.95;
   font-family: var(--fuente-cuerpo);
+}
+
+/* Cabecera del formulario de preferencias */
+.seccionHeroPreferencias {
+  background-color: var(--color-principal);
+  color: var(--color-texto-botones);
+  width: 100%;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(30, 78, 89, 0.12);
+  margin-bottom: 20px;
+}
+
+.seccionHeroPreferencias h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  font-family: var(--fuente-titulos);
+}
+
+.seccionHeroPreferencias p {
+  font-size: 1rem;
+  opacity: 0.95;
+  font-family: var(--fuente-cuerpo);
+}
+
+/* Botones del formulario de preferencias */
+.accionesFormularioPreferencias {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.botonPreferencias {
+  background-color: var(--color-secundario);
+  color: var(--color-texto-botones);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.botonPreferencias:hover {
+  background-color: var(--color-principal);
+}
+
+.botonReiniciarPreferencias {
+  background-color: #dc3545;
+}
+
+.botonReiniciarPreferencias:hover {
+  background-color: #c82333;
 }
 
 .rejillaAnimales {
@@ -1535,6 +1608,12 @@ input:disabled {
     transform: translateX(0);
   }
 
+  header.menuNav nav ul {
+    max-height: none;
+    overflow-y: visible;
+    padding: 0;
+  }
+
   .fondoMenuMovil.abierto {
     display: block;
     position: fixed;
@@ -1586,7 +1665,8 @@ input:disabled {
   }
 
   .contenidoHero h1,
-  .seccionHeroAdopcion h1 {
+  .seccionHeroAdopcion h1,
+  .seccionHeroPreferencias h1 {
     font-size: 1.65rem;
   }
 
@@ -1601,8 +1681,17 @@ input:disabled {
     width: 100%;
   }
 
-  .formDarAdopcion {
+  .formDarAdopcion,
+  .formPreferencias {
     padding: 20px 15px;
+  }
+
+  .accionesFormularioPreferencias {
+    flex-direction: column;
+  }
+
+  .botonPreferencias {
+    width: 100%;
   }
 
   .botonEnviarFormulario {
@@ -1653,10 +1742,10 @@ input:disabled {
   }
 }
 
-/* instalaciones.html: todos los estilos de la página de instalaciones se agrupan debajo de este marcador. */
-/* Ocupa el ancho disponible y separa el título de la rejilla de tarjetas. */
+/* Instalaciones */
 .seccionInstalaciones {
     width: 100%;
+    font-family: var(--fuente-cuerpo);
 }
 
 .cabeceraInstalaciones {
@@ -1671,6 +1760,52 @@ input:disabled {
     margin-bottom: 16px;
     color: #000000;
     font-size: 1.3rem;
+}
+
+.panelAnimalesPendientes {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #a6a6a6;
+    border-radius: 6px;
+    background-color: #f2e3d0;
+}
+
+.formAsignarAnimal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.formAsignarAnimal select {
+    min-width: 180px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-principal);
+    color: var(--color-fondo);
+    font-family: var(--fuente-titulos);
+    font-size: 0.88rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formAsignarAnimal select option {
+    background-color: var(--color-fondo);
+    color: #000;
+}
+
+.formAsignarAnimal .mensajeFormularioInstalacion {
+    flex-basis: 100%;
+}
+
+.animalAsignado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
 }
 
 .btnCrearInstalacion,
@@ -1702,7 +1837,8 @@ input:disabled {
 }
 
 .modalInstalacion {
-    width: min(520px, calc(100% - 32px));
+    width: 90%;
+    max-width: 520px;
     max-height: 90vh;
     margin: auto;
     padding: 24px;
@@ -1797,23 +1933,22 @@ input:disabled {
     background-color: var(--color-secundario);
 }
 
-/* Organiza las instalaciones en dos columnas con separación uniforme. */
 .rejillaInstalaciones {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 12px 48px;
     width: 100%;
     padding: 4px;
 }
 
-/* Apariencia común y distribución interna de cada tarjeta de instalación. */
 .tarjetaInstalacion {
+    min-width: 0;
     width: 100%;
     min-height: 108px;
     padding: 8px;
     border: 1px solid #a6a6a6;
     border-radius: 6px;
-    background-color: #f2e3d0;
+    background-color: #e6f0ef;
     text-align: left;
 }
 
@@ -1824,7 +1959,7 @@ input:disabled {
 .tarjetaInstalacion h2 {
     margin-bottom: 6px;
     color: #000000;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     font-weight: normal;
 }
 
@@ -1834,7 +1969,6 @@ input:disabled {
     gap: 6px;
 }
 
-/* Reserva un cuadro fijo para el icono sin reducirlo si falta espacio. */
 .imagenInstalacion {
     width: 72px;
     height: 72px;
@@ -1852,14 +1986,14 @@ input:disabled {
     font-size: 2.5rem;
 }
 
-/* Coloca los datos y el indicador de ocupación en una columna flexible. */
 .datosInstalacion {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 4px;
     color: #000000;
-    font-size: 0.7rem;
+    font-size: 0.9rem;
 }
 
 .campoInstalacion {
@@ -1868,18 +2002,16 @@ input:disabled {
     gap: 8px;
 }
 
-/* Mantiene los valores alineados y evita que textos largos desborden la tarjeta. */
 .campoInstalacion span:last-child {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     text-align: right;
 }
 
-/* Fondo de la barra; el elemento interior representa el porcentaje ocupado. */
 .barraProgresoInstalacion {
     width: 100%;
     height: 10px;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: 5px;
     background-color: #d9d9d9;
 }
 
@@ -1889,6 +2021,98 @@ input:disabled {
     height: 100%;
     border-radius: inherit;
     background-color: #32ee00;
+}
+
+@media (max-width: 700px) {
+    .rejillaInstalaciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tareas */
+.modalTarea {
+    width: 90%;
+    max-width: 420px;
+    max-height: 85vh;
+    margin: auto;
+    padding: 24px;
+    overflow-y: auto;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    font-family: var(--fuente-cuerpo);
+}
+
+.modalTarea::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modalTarea h2 {
+    margin: 0 0 15px;
+    color: #333;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+#formTarea {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formTarea label {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+#formTarea input,
+#formTarea select,
+#formTarea textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: var(--color-fondo);
+    font: inherit;
+}
+
+.btnCrearTarea {
+    margin: 15px 0;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btnCrearTarea:hover {
+    background-color: var(--color-principal);
+}
+
+.estadoTarea {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--fuente-titulos);
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 0;
+    width: auto;
+    background-color: var(--color-secundario);
+    color: var(--color-texto-botones);
+}
+
+.estadoTarea:hover {
+    background-color: var(--color-principal);
+}
+
+.estadoTarea option {
+    color: #000;
+    background-color: #fff;
 }
 
 .tarjeta {
