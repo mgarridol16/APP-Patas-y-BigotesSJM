@@ -41,7 +41,7 @@ Para trabajar en local necesitas abrir **dos terminales distintas**:
 cd backend
 composer install
 php artisan migrate --seed (TODAVIA NO)
-php artisan serve
+php artisan serve --port=8000
 
 ```
 
