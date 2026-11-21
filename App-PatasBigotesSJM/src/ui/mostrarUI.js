@@ -67,6 +67,7 @@ export const mostrarMenuSegunRol = (rol) => {
     const liInstalaciones = document.querySelector("#li-instalaciones");
     const liChatTeam = document.querySelector("#li-chat");
     const liPreferencias = document.querySelector("#li-preferencias");
+    const liHistorial = document.querySelector("#li-historial");
 
     if (liPanelAdmin) {
         if (rol === "admin") {
@@ -131,6 +132,14 @@ export const mostrarMenuSegunRol = (rol) => {
             liPreferencias.classList.add("oculto");
         }
     }
+
+    if (liHistorial) {
+    if (["admin", "administrador", "veterinario", "personal"].includes(rol)) {
+        liHistorial.classList.remove("oculto");
+    } else {
+        liHistorial.classList.add("oculto");
+    }
+}
 };
 
 
@@ -1183,6 +1192,78 @@ export const iniciarMenuResponsive = () => {
     });
 };
 
+export const pintarHistorialClinico = (registros, puedeCrear) => {
+    contenedorPrincipal.innerHTML = "";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = "Historial Clínico de la Protectora";
+    contenedorPrincipal.append(h2);
+
+    if (puedeCrear) {
+        const btnCrear = document.createElement("button");
+        btnCrear.type = "button";
+        btnCrear.id = "btnNuevoHistorial";
+        btnCrear.className = "btnCrearUser";
+        btnCrear.textContent = "+ Añadir acontecimiento";
+        contenedorPrincipal.append(btnCrear);
+    }
+
+    if (!registros || registros.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "No hay acontecimientos registrados en el historial clínico.";
+        contenedorPrincipal.append(p);
+        return;
+    }
+
+    const tabla = document.createElement("table");
+    tabla.className = "tablaAdmin";
+
+    const thead = document.createElement("thead");
+    const filaCab = document.createElement("tr");
+    ["Fecha", "Animal", "Tipo", "Descripción", "Diagnóstico / Tratamiento", "Responsable"].forEach((texto) => {
+        const th = document.createElement("th");
+        th.textContent = texto;
+        filaCab.append(th);
+    });
+    thead.append(filaCab);
+    tabla.append(thead);
+
+    const tbody = document.createElement("tbody");
+
+    const etiquetasTipo = {
+        entrada: "Entrada",
+        vacunacion: "Vacunación",
+        desparasitacion: "Desparasitación",
+        revision: "Revisión",
+        enfermedad: "Enfermedad",
+        incidencia: "Incidencia",
+        solicitud_adopcion: "Solicitud de adopción",
+        adopcion: "Adopción",
+    };
+
+    registros.forEach((reg) => {
+        const fila = document.createElement("tr");
+
+        const nombreAnimal = reg.animal ? reg.animal.nombre : "Desconocido";
+        const tipoLegible = etiquetasTipo[reg.tipo] || reg.tipo || "—";
+        const detallesClinicos = [
+            reg.diagnostico ? `Diag: ${reg.diagnostico}` : "",
+            reg.tratamiento ? `Trat: ${reg.tratamiento}` : "",
+        ].filter(Boolean).join(" | ") || "—";
+        const nombreResponsable = reg.trabajador ? `${reg.trabajador.nombre} (${reg.trabajador.puesto})` : "—";
+
+        [reg.fecha || "—", nombreAnimal, tipoLegible, reg.descripcion || "—", detallesClinicos, nombreResponsable].forEach((valor) => {
+            const td = document.createElement("td");
+            td.textContent = valor;
+            fila.append(td);
+        });
+
+        tbody.append(fila);
+    });
+
+    tabla.append(tbody);
+    contenedorPrincipal.append(tabla);
+};
 
 export const pintarChat = (nombreUser, idUser) => {
     contenedorPrincipal.innerHTML = "";
@@ -1216,3 +1297,4 @@ export const pintarMensaje = (autor, texto) => {
   li.append(spanAutor, texto);
   chat.append(li);
 }
+

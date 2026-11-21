@@ -2,6 +2,7 @@ import * as gestorLoginRegi from "./services/gestorLoginRegi";
 import * as gestorTrabajadores from "./services/gestorTrabajadores";
 import * as gestorGestionAnimales from "./services/gestorGestionAnimales";
 import * as mostrarUI from "./ui/mostrarUI";
+import { abrirModalNuevoHistorial } from "./mainHistorial";
 
 const btnGestionAnimales = document.querySelector("#btn-gestionAnimales");
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
@@ -34,7 +35,11 @@ const recargarAnimales = async () => {
   if (datos) {
     animalesCargados = datos.data;
     miTrabajadorId = datos.miTrabajadorId;
-    mostrarUI.pintarTarjetasAnimales(animalesCargados, rolActual, miTrabajadorId);
+    mostrarUI.pintarTarjetasAnimales(
+      animalesCargados,
+      rolActual,
+      miTrabajadorId,
+    );
     return true;
   }
 
@@ -81,16 +86,23 @@ if (btnGestionAnimales) {
 }
 
 const abrirFichaGestion = (animal) => {
-  document.querySelector("#fichaGestionNombre").textContent = animal.nombre || "No especificado";
-  document.querySelector("#fichaGestionEspecie").textContent = animal.especie || "No especificado";
-  document.querySelector("#fichaGestionRaza").textContent = animal.raza || "Mestizo";
+  document.querySelector("#fichaGestionNombre").textContent =
+    animal.nombre || "No especificado";
+  document.querySelector("#fichaGestionEspecie").textContent =
+    animal.especie || "No especificado";
+  document.querySelector("#fichaGestionRaza").textContent =
+    animal.raza || "Mestizo";
   document.querySelector("#fichaGestionEdad").textContent = animal.edad || "-";
   document.querySelector("#fichaGestionSexo").textContent = animal.sexo || "-";
-  document.querySelector("#fichaGestionTamano").textContent = animal.tamano || "-";
+  document.querySelector("#fichaGestionTamano").textContent =
+    animal.tamano || "-";
   document.querySelector("#fichaGestionPeso").textContent = animal.peso || "-";
-  document.querySelector("#fichaGestionFecha").textContent = animal.fecha_entrada || "-";
-  document.querySelector("#fichaGestionMotivo").textContent = animal.motivo_entrada || "Sin especificar";
-  document.querySelector("#fichaGestionPersonalidad").textContent = animal.personalidad || "Sin especificar";
+  document.querySelector("#fichaGestionFecha").textContent =
+    animal.fecha_entrada || "-";
+  document.querySelector("#fichaGestionMotivo").textContent =
+    animal.motivo_entrada || "Sin especificar";
+  document.querySelector("#fichaGestionPersonalidad").textContent =
+    animal.personalidad || "Sin especificar";
 
   const listaVets = document.querySelector("#fichaGestionVeterinarios");
   listaVets.innerHTML = "";
@@ -126,6 +138,24 @@ const abrirFichaGestion = (animal) => {
     mostrarUI.limpiarErrorModal(errorEstadoP);
   } else {
     bloqueEstadoFicha.classList.add("oculto");
+  }
+
+  const btnAbrirHistorialFicha = document.querySelector(
+    "#btnAbrirHistorialDesdeFicha",
+  );
+  if (btnAbrirHistorialFicha) {
+    const esVetAsignado =
+      rolActual === "veterinario" &&
+      animal.veterinarios.some((v) => v.id === miTrabajadorId);
+    if (rolActual === "admin" || esVetAsignado) {
+      btnAbrirHistorialFicha.classList.remove("oculto");
+      btnAbrirHistorialFicha.onclick = () => {
+        modalFicha.close();
+        abrirModalNuevoHistorial(animal.id);
+      };
+    } else {
+      btnAbrirHistorialFicha.classList.add("oculto");
+    }
   }
 
   modalFicha.showModal();
@@ -194,7 +224,10 @@ if (formAsociar) {
     });
 
     if (idVetsASumar.length === 0) {
-      mostrarUI.pintarErrorModal(errorAsociarP, "Selecciona al menos un veterinario.");
+      mostrarUI.pintarErrorModal(
+        errorAsociarP,
+        "Selecciona al menos un veterinario.",
+      );
       return;
     }
 
@@ -202,7 +235,11 @@ if (formAsociar) {
 
     for (const idVet of idVetsASumar) {
       if (!hayError) {
-        const asociado = await gestorGestionAnimales.asociarVeterinarios(idAnimalAsociar, idVet, userToken);
+        const asociado = await gestorGestionAnimales.asociarVeterinarios(
+          idAnimalAsociar,
+          idVet,
+          userToken,
+        );
 
         if (!asociado) {
           hayError = true;
@@ -211,7 +248,10 @@ if (formAsociar) {
     }
 
     if (hayError) {
-      mostrarUI.pintarErrorModal(errorAsociarP, "No se pudo asociar a todos los veterinarios.");
+      mostrarUI.pintarErrorModal(
+        errorAsociarP,
+        "No se pudo asociar a todos los veterinarios.",
+      );
       return;
     }
 
@@ -251,7 +291,11 @@ if (contenedorPrincipal) {
 
       if (idVet) {
         const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
-        const hecho = await gestorGestionAnimales.desasociarVeterinariano(idAnimal, idVet, userToken);
+        const hecho = await gestorGestionAnimales.desasociarVeterinariano(
+          idAnimal,
+          idVet,
+          userToken,
+        );
 
         if (hecho) {
           await recargarAnimales();
@@ -270,10 +314,17 @@ if (btnGuardarEstado) {
     }
 
     const userToken = gestorLoginRegi.recuperarTokenYidDeStorage();
-    const hecho = await gestorGestionAnimales.cambiarEstadoAnimal(idAnimalFicha, selectEstadoFicha.value, userToken);
+    const hecho = await gestorGestionAnimales.cambiarEstadoAnimal(
+      idAnimalFicha,
+      selectEstadoFicha.value,
+      userToken,
+    );
 
     if (!hecho) {
-      mostrarUI.pintarErrorModal(errorEstadoP, "No se pudo cambiar el estado del animal.");
+      mostrarUI.pintarErrorModal(
+        errorEstadoP,
+        "No se pudo cambiar el estado del animal.",
+      );
       return;
     }
 

@@ -12,8 +12,10 @@ use App\Http\Controllers\API\TurnoController;
 use App\Http\Controllers\API\GestionAnimalController;
 use App\Http\Controllers\API\ChatController;
 use App\Http\Controllers\API\TareaController;
+use App\Http\Controllers\API\HistorialController;
 use App\Http\Controllers\API\PreferenciasController;
 use App\Http\Controllers\InstalacionController;
+
 
 Route::post('registerUser', [AuthController::class, 'register']);
 Route::post('loginUser', [AuthController::class, 'login']);
@@ -29,6 +31,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('tareas', [TareaController::class, 'listarTareas']);
     Route::get('tareas/{id}', [TareaController::class, 'obtenerTarea'])->whereNumber('id');
     Route::patch('tareas/{id}/estado', [TareaController::class, 'updateEstado'])->whereNumber('id');
+    // Route::get('/historiales', [HistorialController::class, 'index']);
+    // Route::get('/historiales/{id}', [HistorialController::class, 'show'])->whereNumber('id');
 });
 
 Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function () {
@@ -37,6 +41,8 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'personal'])->group(function
     Route::get('obtenerAnimales', [GestionAnimalController::class, 'obtenerAnimales']);
     Route::delete('desasociarVeterinariano/{idAnimal}/{idTrabajador}', [GestionAnimalController::class, 'desasociarVeterinariano']);
     Route::put('cambiarEstadoAnimal/{idAnimal}', [GestionAnimalController::class, 'cambiarEstadoAnimal']);
+    Route::get('historiales', [HistorialController::class, 'index']);
+    Route::post('historiales', [HistorialController::class, 'store']);
 });
 
 Route::post('subirImagen', [CloudinaryController::class, 'subirImagenCloud']);

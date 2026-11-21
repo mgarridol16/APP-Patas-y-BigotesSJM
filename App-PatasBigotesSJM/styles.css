@@ -1543,6 +1543,74 @@ input:disabled {
   cursor: pointer;
 }
 
+#modalNuevoHistorial {
+    width: min(520px, calc(100vw - 32px));
+    max-width: 520px;
+    padding: 24px;
+    border: none;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+#modalNuevoHistorial::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+#modalNuevoHistorial h2 {
+    margin: 0 0 16px;
+    color: #1f4e56;
+    font-size: 1.3rem;
+    font-family: var(--fuente-titulos);
+}
+
+#formNuevoHistorial {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#formNuevoHistorial label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2f2c2a;
+    margin-top: 4px;
+    font-family: var(--fuente-titulos);
+}
+
+#formNuevoHistorial input,
+#formNuevoHistorial select,
+#formNuevoHistorial textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #cfc9be;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    background-color: #faf8f5;
+    font-family: var(--fuente-cuerpo);
+}
+
+#formNuevoHistorial input:focus,
+#formNuevoHistorial select:focus,
+#formNuevoHistorial textarea:focus {
+    outline: none;
+    border-color: #1f4e56;
+    background-color: #ffffff;
+}
+
+#formNuevoHistorial button[type="submit"],
+#formNuevoHistorial button[type="button"] {
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 /* Tablet y móvil */
 @media (max-width: 900px) {
   body {

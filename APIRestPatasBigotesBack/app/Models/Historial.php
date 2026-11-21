@@ -12,6 +12,8 @@ class Historial extends Model
         'trabajador_id',
         'num_vacunas',
         'fecha',
+        'tipo',
+        'descripcion',
         'diagnostico',
         'tratamiento',
         'observaciones',

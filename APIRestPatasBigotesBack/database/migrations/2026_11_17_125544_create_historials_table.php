@@ -15,6 +15,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('animal_id')->constrained('animals');
             $table->foreignId('trabajador_id')->constrained('trabajadores');
+            $table->date('fecha')->nullable();
+            $table->string('tipo')->nullable();
+            $table->text('descripcion')->nullable();
+            $table->string('diagnostico')->nullable();
+            $table->text('tratamiento')->nullable();
             $table->integer('num_vacunas');
             $table->text('observaciones')->nullable();
             $table->timestamps();
