@@ -67,7 +67,11 @@ export const mostrarMenuSegunRol = (rol) => {
     const liInstalaciones = document.querySelector("#li-instalaciones");
     const liChatTeam = document.querySelector("#li-chat");
     const liPreferencias = document.querySelector("#li-preferencias");
+<<<<<<< HEAD
     const liHistorial = document.querySelector("#li-historial");
+=======
+    const liMisAnimales = document.querySelector("#li-misAnimales");
+>>>>>>> develop
 
     if (liPanelAdmin) {
         if (rol === "admin") {
@@ -133,6 +137,7 @@ export const mostrarMenuSegunRol = (rol) => {
         }
     }
 
+<<<<<<< HEAD
     if (liHistorial) {
     if (["admin", "administrador", "veterinario", "personal"].includes(rol)) {
         liHistorial.classList.remove("oculto");
@@ -140,6 +145,15 @@ export const mostrarMenuSegunRol = (rol) => {
         liHistorial.classList.add("oculto");
     }
 }
+=======
+    if (liMisAnimales) {
+        if(rol === "adoptante"){
+            liMisAnimales.classList.remove("oculto");
+        }else{
+            liMisAnimales.classList.add("oculto");
+        }
+    }
+>>>>>>> develop
 };
 
 
@@ -808,6 +822,69 @@ export const pintarInstalaciones = () => {
     `;
 };
 
+export const pintarMatch = () => {
+    if (!contenedorPrincipal) return;
+    contenedorPrincipal.innerHTML = "";
+
+    contenedorPrincipal.innerHTML = `
+        <section class="seccionHeroMatch">
+            <h1>Tus Matches</h1>
+            <p>Estos son los animales disponibles que mejor encajan con tus preferencias de adopción.</p>
+        </section>
+
+        <section class="rejillaAnimales" id="rejillaMatches"></section>
+    `;
+};
+
+export const pintarTarjetasMatch = (animales) => {
+    const rejillaMatch = document.getElementById("rejillaMatches");
+
+    if (!rejillaMatch) return;
+
+    rejillaMatch.innerHTML = "";
+
+    if (animales.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "Por ahora no hay animales disponibles que coincidan con tus preferencias. Puedes actualizarlas en la sección MIS PREFERENCIAS.";
+        rejillaMatch.append(p);
+        return;
+    }
+
+    animales.forEach((animal) => {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjetaAnimal";
+
+        const esMacho = animal.sexo && animal.sexo.toLowerCase() === "macho";
+        const iconoSexo = esMacho
+            ? '<i class="fa-solid fa-mars"></i>'
+            : '<i class="fa-solid fa-venus"></i>';
+        const textoSexo = esMacho ? `Macho ${iconoSexo}` : `Hembra ${iconoSexo}`;
+        const claseSexo = esMacho ? "badgeMacho" : "badgeHembra";
+
+        const imagenSrc = animal.fotografia || "./src/assets/logo.png";
+
+        tarjeta.innerHTML = `
+            <div class="contenedorImagenAnimal">
+                <img src="${imagenSrc}" alt="${animal.nombre}">
+            </div>
+            <div class="pieTarjeta">
+                <span class="nombreAnimal">${animal.nombre}</span>
+                <div class="badgeSexo ${claseSexo}">${textoSexo}</div>
+                <div class="botonesTarjetaAnimal">
+                    <button class="botonFicha" data-id="${animal.id}">
+                        <i class="fas fa-notes-medical"></i>Ficha
+                    </button>
+                    <button class="botonAdoptar" data-id="${animal.id}">
+                        <i class="fa-solid fa-hand-holding-heart"></i>Adoptar
+                    </button>
+                </div>
+            </div>
+        `;
+
+        rejillaMatch.append(tarjeta);
+    });
+};
+
 export const pintarDarAdopcion = () => {
     if (!contenedorPrincipal) return;
     contenedorPrincipal.innerHTML = "";
@@ -913,6 +990,56 @@ export const pintarDarAdopcion = () => {
                         <label for="motivoAdopcion">Motivo por el que se da en adopción / Entrada *</label>
                         <textarea id="motivoAdopcion" name="motivoAdopcion" rows="2" required
                             placeholder="Breve explicación de la situación actual del animal..."></textarea>
+                    </div>
+                </div>
+
+                <div class="grupoFormulario">
+                    <h3>4. ¿Cómo es este animal?</h3>
+                    <div class="filaTriple">
+                        <div class="campoForm">
+                            <label for="caracterAnimal">Carácter</label>
+                            <select name="caracterAnimal" id="caracterAnimal">
+                                <option value="" selected>No especificado</option>
+                                <option value="tranquilo">Tranquilo</option>
+                                <option value="jugueton">Juguetón</option>
+                                <option value="activo">Activo</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="energiaAnimal">Nivel de energía</label>
+                            <select name="energiaAnimal" id="energiaAnimal">
+                                <option value="" selected>No especificado</option>
+                                <option value="baja">Baja</option>
+                                <option value="media">Media</option>
+                                <option value="alta">Alta</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="compatibleNinos">¿Compatible con niños?</label>
+                            <select name="compatibleNinos" id="compatibleNinos">
+                                <option value="" selected>No se sabe</option>
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filaDoble">
+                        <div class="campoForm">
+                            <label for="compatibleOtrosAnimales">¿Compatible con otros animales?</label>
+                            <select name="compatibleOtrosAnimales" id="compatibleOtrosAnimales">
+                                <option value="" selected>No se sabe</option>
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="campoForm">
+                            <label for="requiereJardin">¿Necesita jardín o espacio exterior?</label>
+                            <select name="requiereJardin" id="requiereJardin">
+                                <option value="" selected>No se sabe</option>
+                                <option value="si">Sí</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
