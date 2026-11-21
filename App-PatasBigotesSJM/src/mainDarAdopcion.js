@@ -68,6 +68,31 @@ document.addEventListener("submit", async (event) => {
         }
     }
 
+    
+    let compatibleNinos = null;
+    if (formData.get("compatibleNinos") === "si") {
+        compatibleNinos = true;
+    }
+    if (formData.get("compatibleNinos") === "no") {
+        compatibleNinos = false;
+    }
+
+    let compatibleOtrosAnimales = null;
+    if (formData.get("compatibleOtrosAnimales") === "si") {
+        compatibleOtrosAnimales = true;
+    }
+    if (formData.get("compatibleOtrosAnimales") === "no") {
+        compatibleOtrosAnimales = false;
+    }
+
+    let requiereJardin = null;
+    if (formData.get("requiereJardin") === "si") {
+        requiereJardin = true;
+    }
+    if (formData.get("requiereJardin") === "no") {
+        requiereJardin = false;
+    }
+
     // Construcción del objeto para enviar al backend
     const objetoAnimal = {
         nombre: nombre,
@@ -83,7 +108,12 @@ document.addEventListener("submit", async (event) => {
         fecha_entrada: fechaEntrada,
         personalidad: formData.get("personalidadAnimal")?.trim(),
         motivo_entrada: motivoEntrada,
-        fotografia: urlFotografia
+        fotografia: urlFotografia,
+        caracter: formData.get("caracterAnimal") || null,
+        nivel_energia: formData.get("energiaAnimal") || null,
+        compatible_ninos: compatibleNinos,
+        compatible_otros_animales: compatibleOtrosAnimales,
+        requiere_jardin: requiereJardin
     };
 
     try {

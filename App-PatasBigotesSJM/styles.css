@@ -846,6 +846,31 @@ main {
   font-family: var(--fuente-cuerpo);
 }
 
+/* Cabecera de la vista de matches */
+.seccionHeroMatch {
+  background-color: var(--color-principal);
+  color: var(--color-texto-botones);
+  width: 100%;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(30, 78, 89, 0.12);
+  margin-bottom: 20px;
+}
+
+.seccionHeroMatch h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  font-family: var(--fuente-titulos);
+}
+
+.seccionHeroMatch p {
+  font-size: 1rem;
+  opacity: 0.95;
+  font-family: var(--fuente-cuerpo);
+}
+
 /* Botones del formulario de preferencias */
 .accionesFormularioPreferencias {
   display: flex;
@@ -1045,6 +1070,23 @@ main {
 }
 
 .botonFicha:hover {
+  background-color: var(--color-secundario);
+}
+
+.botonAdoptar {
+  background-color: var(--color-principal);
+  color: var(--color-texto-botones);
+  font-family: var(--fuente-titulos);
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.botonAdoptar:hover {
   background-color: var(--color-secundario);
 }
 
@@ -1666,7 +1708,8 @@ input:disabled {
 
   .contenidoHero h1,
   .seccionHeroAdopcion h1,
-  .seccionHeroPreferencias h1 {
+  .seccionHeroPreferencias h1,
+  .seccionHeroMatch h1 {
     font-size: 1.65rem;
   }
 

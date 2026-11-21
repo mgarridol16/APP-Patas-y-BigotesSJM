@@ -22,6 +22,11 @@ class Animal extends Model
         'personalidad',
         'motivo_entrada',
         'fotografia',
+        'caracter',
+        'nivel_energia',
+        'compatible_ninos',
+        'compatible_otros_animales',
+        'requiere_jardin',
     ];
 
     public function veterinarios()
