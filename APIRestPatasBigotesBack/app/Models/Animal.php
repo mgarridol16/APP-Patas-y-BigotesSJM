@@ -25,6 +25,11 @@ class Animal extends Model
         'pendiente_ubicacion',
         'fecha_proxima_revision_veterinaria',
         'fecha_ultima_revision_veterinaria',
+        'caracter',
+        'nivel_energia',
+        'compatible_ninos',
+        'compatible_otros_animales',
+        'requiere_jardin',
     ];
 
     protected $casts = [

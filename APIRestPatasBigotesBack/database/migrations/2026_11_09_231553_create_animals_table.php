@@ -25,6 +25,11 @@ return new class extends Migration
             $table->text('motivo_entrada');
             $table->string('estado_actual')->default('disponible');
             $table->string('fotografia')->nullable();
+            $table->string('caracter')->nullable();
+            $table->string('nivel_energia')->nullable();
+            $table->boolean('compatible_ninos')->nullable();
+            $table->boolean('compatible_otros_animales')->nullable();
+            $table->boolean('requiere_jardin')->nullable();
             $table->timestamps();
         });
     }

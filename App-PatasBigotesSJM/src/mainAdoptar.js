@@ -177,7 +177,7 @@ function renderizarTarjetas(lista) {
   });
 }
 
-async function abrirFichaAnimal(animal) {
+export async function abrirFichaAnimal(animal) {
   const modal = document.querySelector("#modalFichaAnimal");
   if (!modal) return;
 

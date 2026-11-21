@@ -84,3 +84,7 @@ Route::prefix('preferencias')->middleware(['auth:sanctum', 'adoptante'])->group(
     Route::get('obtenerPreferencias', [PreferenciasController::class, 'obtenerPreferencias']);
     Route::post('actualizarPreferencias', [PreferenciasController::class, 'actualizarPreferencias']);
 });
+
+Route::prefix('match')->middleware(['auth:sanctum', 'adoptante'])->group(function () {
+    Route::get('obtenerMatch', [AnimalController::class, 'obtenerMatch']);
+});
