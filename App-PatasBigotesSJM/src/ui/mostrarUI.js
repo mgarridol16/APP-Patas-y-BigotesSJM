@@ -67,11 +67,8 @@ export const mostrarMenuSegunRol = (rol) => {
     const liInstalaciones = document.querySelector("#li-instalaciones");
     const liChatTeam = document.querySelector("#li-chat");
     const liPreferencias = document.querySelector("#li-preferencias");
-<<<<<<< HEAD
     const liHistorial = document.querySelector("#li-historial");
-=======
     const liMisAnimales = document.querySelector("#li-misAnimales");
->>>>>>> develop
 
     if (liPanelAdmin) {
         if (rol === "admin") {
@@ -137,7 +134,6 @@ export const mostrarMenuSegunRol = (rol) => {
         }
     }
 
-<<<<<<< HEAD
     if (liHistorial) {
     if (["admin", "administrador", "veterinario", "personal"].includes(rol)) {
         liHistorial.classList.remove("oculto");
@@ -145,7 +141,6 @@ export const mostrarMenuSegunRol = (rol) => {
         liHistorial.classList.add("oculto");
     }
 }
-=======
     if (liMisAnimales) {
         if(rol === "adoptante"){
             liMisAnimales.classList.remove("oculto");
@@ -153,7 +148,6 @@ export const mostrarMenuSegunRol = (rol) => {
             liMisAnimales.classList.add("oculto");
         }
     }
->>>>>>> develop
 };
 
 
@@ -1330,7 +1324,7 @@ export const pintarHistorialClinico = (registros, puedeCrear) => {
         const btnCrear = document.createElement("button");
         btnCrear.type = "button";
         btnCrear.id = "btnNuevoHistorial";
-        btnCrear.className = "btnCrearUser";
+        btnCrear.className = "btnNuevoHistorial";
         btnCrear.textContent = "+ Añadir acontecimiento";
         contenedorPrincipal.append(btnCrear);
     }
