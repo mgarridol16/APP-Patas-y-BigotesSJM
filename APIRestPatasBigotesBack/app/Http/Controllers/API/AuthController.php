@@ -19,6 +19,7 @@ public function register(Request $request)
         'name' => 'required|string|max:255',
         'email' => 'required|email|unique:users,email',
         'password' => 'required|string|min:8',
+        'foto_perfil' => 'nullable|string|max:255',
     ]);
 
     $input['password'] = bcrypt($input['password']);
