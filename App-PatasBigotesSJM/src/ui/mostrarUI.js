@@ -247,7 +247,7 @@ export const pintarTablaTareas = (tareas, puedeCrear, puedeCambiarEstado) => {
     contenedorPrincipal.append(mensaje);
 
     const tabla = document.createElement("table");
-    tabla.className = "tablaAdmin";
+    tabla.className = "tablaAdmin tablaTareas";
     const cabecera = document.createElement("thead");
     const filaCabecera = document.createElement("tr");
     const columnas = ["ID", "Tipo", "Categoría", "Prioridad", "Animal / instalación", "Trabajadores", "Fecha", "Estado"];

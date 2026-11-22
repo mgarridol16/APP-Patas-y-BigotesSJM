@@ -1,5 +1,5 @@
 import { recuperarTokenYidDeStorage } from "./services/gestorLoginRegi";
-import { cambiarMenuAUserLogueado, pintarInstalaciones } from "./ui/mostrarUI";
+import { cambiarMenuAUserLogueado, iniciarMenuResponsive, pintarInstalaciones } from "./ui/mostrarUI";
 
 const DIRECCION_API_INSTALACIONES = "http://127.0.0.1:8000/api/instalaciones";
 const contenedorPrincipal = document.querySelector("#contenedorPrincipal");
@@ -50,6 +50,7 @@ window.addEventListener("focus", () => {
 });
 
 function iniciarPagina() {
+  iniciarMenuResponsive();
   inicializarVista();
 }
 
