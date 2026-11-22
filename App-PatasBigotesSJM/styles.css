@@ -2287,6 +2287,55 @@ input:disabled {
     background-color: #fff;
 }
 
+@media (max-width: 600px) {
+    .tablaTareas {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .estadoTarea,
+    body:has(.tablaTareas) header.menuNav,
+    body:has(.tablaTareas) header.menuNav a,
+    body:has(.seccionInstalaciones) header.menuNav,
+    body:has(.seccionInstalaciones) header.menuNav a {
+        transition: none;
+    }
+
+    .cabeceraInstalaciones {
+        flex-wrap: wrap;
+    }
+
+    .formAsignarAnimal {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .tarjetaInstalacion h2,
+    .formAsignarAnimal label,
+    .animalAsignado,
+    .campoInstalacion span {
+        overflow-wrap: anywhere;
+    }
+
+    .formAsignarAnimal select {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .animalAsignado,
+    .accionesFormularioInstalacion {
+        flex-wrap: wrap;
+    }
+
+    .modalTarea,
+    .modalInstalacion {
+        width: 92%;
+        padding: 18px;
+    }
+}
+
 .tarjeta {
   max-width: 1000px;
   margin: 0 auto;
