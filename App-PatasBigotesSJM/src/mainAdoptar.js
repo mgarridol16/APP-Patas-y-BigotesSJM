@@ -337,7 +337,6 @@ document.addEventListener("submit", async (e) => {
       }
     }
 
-    // Datos actualizados que enviaremos a Laravel
     const datosActualizados = {
       nombre: document.querySelector("#nombreAnimalEdit").value.trim(),
       especie: animalEnEdicion.especie,

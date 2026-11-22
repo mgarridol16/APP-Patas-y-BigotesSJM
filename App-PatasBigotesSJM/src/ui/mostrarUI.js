@@ -1313,6 +1313,60 @@ export const iniciarMenuResponsive = () => {
     });
 };
 
+const ETIQUETAS_TIPO_HISTORIAL = {
+    entrada: "Entrada",
+    vacunacion: "Vacunación",
+    desparasitacion: "Desparasitación",
+    revision: "Revisión",
+    enfermedad: "Enfermedad",
+    incidencia: "Incidencia",
+    solicitud_adopcion: "Solicitud de adopción",
+    adopcion: "Adopción",
+};
+
+const crearFilaHistorial = (reg) => {
+    const fila = document.createElement("tr");
+
+    const nombreAnimal = reg.animal ? reg.animal.nombre : "Desconocido";
+    const tipoLegible = ETIQUETAS_TIPO_HISTORIAL[reg.tipo] || reg.tipo || "—";
+    const detallesClinicos = [
+        reg.diagnostico ? `Diag: ${reg.diagnostico}` : "",
+        reg.tratamiento ? `Trat: ${reg.tratamiento}` : "",
+    ].filter(Boolean).join(" | ") || "—";
+    const nombreResponsable = reg.trabajador ? `${reg.trabajador.nombre} (${reg.trabajador.puesto})` : "—";
+
+    [reg.fecha || "—", nombreAnimal, tipoLegible, reg.descripcion || "—", detallesClinicos, nombreResponsable].forEach((valor) => {
+        const td = document.createElement("td");
+        td.textContent = valor;
+        fila.append(td);
+    });
+
+    return fila;
+};
+
+export const pintarFilasHistorial = (registros) => {
+    const tbody = document.querySelector("#cuerpoTablaHistorial");
+    const msgVacio = document.querySelector("#mensajeSinResultadosHistorial");
+    const tabla = document.querySelector("#tablaHistorialClinico");
+
+    if (!tbody || !msgVacio || !tabla) return;
+
+    tbody.innerHTML = "";
+
+    if (!registros || registros.length === 0) {
+        tabla.style.display = "none";
+        msgVacio.style.display = "block";
+        return;
+    }
+
+    tabla.style.display = "";
+    msgVacio.style.display = "none";
+
+    registros.forEach((reg) => {
+        tbody.append(crearFilaHistorial(reg));
+    });
+};
+
 export const pintarHistorialClinico = (registros, puedeCrear) => {
     contenedorPrincipal.innerHTML = "";
 
@@ -1329,14 +1383,39 @@ export const pintarHistorialClinico = (registros, puedeCrear) => {
         contenedorPrincipal.append(btnCrear);
     }
 
-    if (!registros || registros.length === 0) {
-        const p = document.createElement("p");
-        p.textContent = "No hay acontecimientos registrados en el historial clínico.";
-        contenedorPrincipal.append(p);
-        return;
-    }
+    const barraFiltros = document.createElement("div");
+    barraFiltros.id = "barraFiltrosHistorial";
+    barraFiltros.className = "barraFiltrosHistorial";
+    barraFiltros.innerHTML = `
+        <div class="campoFiltroHistorial">
+            <label for="filtroTipoHistorial">Tipo de acontecimiento:</label>
+            <select id="filtroTipoHistorial">
+                <option value="">Todos los tipos</option>
+                <option value="entrada">Entrada</option>
+                <option value="vacunacion">Vacunación</option>
+                <option value="desparasitacion">Desparasitación</option>
+                <option value="revision">Revisión</option>
+                <option value="enfermedad">Enfermedad</option>
+                <option value="incidencia">Incidencia</option>
+                <option value="solicitud_adopcion">Solicitud de adopción</option>
+                <option value="adopcion">Adopción</option>
+            </select>
+        </div>
+
+        <button type="button" id="btnLimpiarFiltrosHistorial" class="btnCancelarRegister">
+            Limpiar
+        </button>
+    `;
+    contenedorPrincipal.append(barraFiltros);
+
+    const msgVacio = document.createElement("p");
+    msgVacio.id = "mensajeSinResultadosHistorial";
+    msgVacio.textContent = "No existen resultados para ese filtro.";
+    msgVacio.style.display = "none";
+    contenedorPrincipal.append(msgVacio);
 
     const tabla = document.createElement("table");
+    tabla.id = "tablaHistorialClinico";
     tabla.className = "tablaAdmin";
 
     const thead = document.createElement("thead");
@@ -1350,40 +1429,12 @@ export const pintarHistorialClinico = (registros, puedeCrear) => {
     tabla.append(thead);
 
     const tbody = document.createElement("tbody");
-
-    const etiquetasTipo = {
-        entrada: "Entrada",
-        vacunacion: "Vacunación",
-        desparasitacion: "Desparasitación",
-        revision: "Revisión",
-        enfermedad: "Enfermedad",
-        incidencia: "Incidencia",
-        solicitud_adopcion: "Solicitud de adopción",
-        adopcion: "Adopción",
-    };
-
-    registros.forEach((reg) => {
-        const fila = document.createElement("tr");
-
-        const nombreAnimal = reg.animal ? reg.animal.nombre : "Desconocido";
-        const tipoLegible = etiquetasTipo[reg.tipo] || reg.tipo || "—";
-        const detallesClinicos = [
-            reg.diagnostico ? `Diag: ${reg.diagnostico}` : "",
-            reg.tratamiento ? `Trat: ${reg.tratamiento}` : "",
-        ].filter(Boolean).join(" | ") || "—";
-        const nombreResponsable = reg.trabajador ? `${reg.trabajador.nombre} (${reg.trabajador.puesto})` : "—";
-
-        [reg.fecha || "—", nombreAnimal, tipoLegible, reg.descripcion || "—", detallesClinicos, nombreResponsable].forEach((valor) => {
-            const td = document.createElement("td");
-            td.textContent = valor;
-            fila.append(td);
-        });
-
-        tbody.append(fila);
-    });
-
+    tbody.id = "cuerpoTablaHistorial";
     tabla.append(tbody);
+
     contenedorPrincipal.append(tabla);
+
+    pintarFilasHistorial(registros);
 };
 
 export const pintarChat = (nombreUser, idUser) => {

@@ -13,6 +13,7 @@ const selectAnimalHistorial = document.querySelector("#animalHistorialSelect");
 const errorHistorialP = document.querySelector("#mensajeErrorHistorial");
 
 let rolActual = "";
+let registrosCargados = [];
 let miTrabajadorId = null;
 let animalesDisponiblesParaUsuario = [];
 
@@ -27,10 +28,36 @@ const cargarVistaHistorial = async () => {
   const registros = await gestorHistorial.obtenerHistoriales(userToken);
 
   if (registros !== false) {
-    mostrarUI.pintarHistorialClinico(registros, puedeCrear);
+    registrosCargados = registros;
+    mostrarUI.pintarHistorialClinico(registrosCargados, puedeCrear);
+
+    document
+      .querySelector("#filtroTipoHistorial")
+      ?.addEventListener("change", aplicarFiltrosHistorial);
+
+    document
+      .querySelector("#btnLimpiarFiltrosHistorial")
+      ?.addEventListener("click", () => {
+        const selTipo = document.querySelector("#filtroTipoHistorial");
+        if (selTipo) selTipo.value = "";
+        aplicarFiltrosHistorial();
+      });
   } else {
     contenedorPrincipal.innerHTML = "<h2 style='color:red;'>No se pudo cargar el historial clínico.</h2>";
   }
+};
+
+const aplicarFiltrosHistorial = () => {
+  const tipoSel = document.querySelector("#filtroTipoHistorial")?.value || "";
+
+  const filtrados = registrosCargados.filter((reg) => {
+    if (tipoSel && reg.tipo !== tipoSel) {
+      return false;
+    }
+    return true;
+  });
+
+  mostrarUI.pintarFilasHistorial(filtrados);
 };
 
 export const abrirModalNuevoHistorial = async (animalPreseleccionadoId = null) => {

@@ -1610,26 +1610,43 @@ input:disabled {
   cursor: pointer;
 }
 
-/* #modalNuevoHistorial {
-    width: min(520px, calc(100vw - 32px));
-    max-width: 520px;
-    padding: 24px;
-    border: none;
-    border-radius: 14px;
-    background-color: #ffffff;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+.barraFiltrosHistorial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--color-gris-claro);
+  border: 1px solid var(--color-suave);
+  border-radius: 10px;
+  font-family: var(--fuente-titulos);
 }
 
-#modalNuevoHistorial::backdrop {
-    background-color: rgba(0, 0, 0, 0.55);
+.campoFiltroHistorial {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--color-principal);
 }
 
-#modalNuevoHistorial h2 {
-    margin: 0 0 16px;
-    color: #1f4e56;
-    font-size: 1.3rem;
-    font-family: var(--fuente-titulos);
-} */
+.campoFiltroHistorial select {
+  padding: 7px 10px;
+  border: 1px solid var(--color-acento);
+  border-radius: 6px;
+  background-color: var(--color-fondo);
+  font-size: 0.9rem;
+}
+
+#btnLimpiarFiltrosHistorial {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
 
 #formNuevoHistorial {
     display: flex;
