@@ -28,6 +28,7 @@ class UserFactory extends Factory
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'rol' => 'adoptante',
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
@@ -43,9 +44,31 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function configure():static {
-        return $this->afterCreating(function ($usu){
-            Jugador::factory(1)->create(['user_id' => $usu->id]);
-        });
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'rol' => 'admin',
+        ]);
+    }
+
+    public function adoptante(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'rol' => 'adoptante',
+        ]);
+    }
+
+    public function personal(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'rol' => 'personal',
+        ]);
+    }
+
+    public function veterinario(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'rol' => 'veterinario',
+        ]);
     }
 }

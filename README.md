@@ -7,56 +7,82 @@ Proyecto **Fullstack** dividido en dos módulos principales: el frontend con **J
 ## 📁 Estructura del Monorepo / Proyecto
 
 ```text
-App-PatasBigotesSJM/
-├── backend/               # Proyecto Laravel (API REST)
+APP-Patas-y-BigotesSJM/
+├── APIRestPatasBigotesBack/   # Proyecto Laravel (API REST + Reverb)
 │   ├── app/
-│   │   ├── Http/Controllers/
+│   │   ├── Http/Controllers/API/
 │   │   └── Models/
 │   ├── routes/
-│   │   └── api.php        # Rutas de la API (/api/...)
-│   └── .env               # Configuración de BD local
+│   │   └── api.php            # Rutas de la API (/api/...)
+│   └── .env                   # Config local (BD, Reverb, Cloudinary, mail)
 │
-└── frontend/              # Proyecto JS Vanilla con Vite
+└── App-PatasBigotesSJM/       # Proyecto JS Vanilla con Vite
     ├── src/
-    │   ├── assets/        # Recursos estáticos (imágenes, iconos, etc.)
-    │   ├── data/          # Estado local o arrays globales (publisExamples.js)
-    │   ├── models/        # Clases de JS (Publicacion.js)
-    │   ├── services/      # Peticiones fetch / API (gestorExample.js)
-    │   ├── ui/            # Renderizado del DOM (mostrarUI.js)
-    │   └── mainExample.js # Coordinador de eventos
+    │   ├── assets/            # Recursos estáticos (logo, iconos)
+    │   ├── models/            # Clases de JS (user.js, animal.js, ...)
+    │   ├── services/          # Peticiones fetch / API (gestor*.js)
+    │   ├── ui/                # Renderizado del DOM (mostrarUI.js)
+    │   └── main*.js           # Coordinadores de eventos por vista
     ├── index.html
-    └── .gitignore
-
+    └── vite.config.js
 ```
 
 ---
 
-## 🛠️ Levantamiento del Entorno Local
+## 🛠️ Levantamiento del Entorno Local (despliegue local)
 
-Para trabajar en local necesitas abrir **dos terminales distintas**:
+### 0. Requisitos previos (una sola vez)
 
-### Terminal 1: Backend (Laravel)
+- **PHP 8.3+** y **Composer** → para el backend
+- **Node.js** (con npm) → para el frontend
+- **MySQL** → crea la base de datos (en el `.env` es `BDD_Patas&Bigotes`)
+
+### 1. Backend → `APIRestPatasBigotesBack`
 
 ```bash
-cd backend
-composer install
-php artisan migrate --seed (TODAVIA NO)
+cd APIRestPatasBigotesBack
+composer install          # instala vendor/ con todas las librerías (Laravel, Sanctum, Reverb, Cloudinary, Tinker)
+cp .env.example .env      # solo la primera vez
+php artisan key:generate  # solo la primera vez
+php artisan storage:link  # solo la primera vez: enlaza storage/ para ver las fotos subidas
+php artisan migrate       # crea las tablas de la BD
+php artisan db:seed       # rellena la BD: 1 admin + 10 usuarios de prueba (UserSeeder)
+
+# Editar .env: credenciales de la BD (DB_*), Cloudinary (fotos), mail (correo de registro) y Reverb (REVERB_*)
+```
+
+### 2. Frontend → `App-PatasBigotesSJM`
+
+```bash
+cd App-PatasBigotesSJM
+npm install               # instala vite, laravel-echo y pusher-js
+```
+
+### 3. Arranque: 3 terminales, en este orden
+
+| # | Terminal | Comando | Para qué | Puerto |
+| --- | --- | --- | --- | --- |
+| 1 | Backend | `php artisan serve --port=8000` | La API REST (login, animales, match, turnos, instalaciones...) | 8000 |
+| 2 | Backend | `php artisan reverb:start` | El servidor de websockets para el chat en tiempo real | 8080 |
+| 3 | Frontend | `npm run dev` | La app en el navegador | 5173 |
+
+```bash
+# Terminal 1 (backend)
+cd APIRestPatasBigotesBack
 php artisan serve --port=8000
 
-```
+# Terminal 2 (backend, otra vez)
+cd APIRestPatasBigotesBack
+php artisan reverb:start
 
-*El servidor backend arrancará normalmente en `http://127.0.0.1:8000`.*
-
-### Terminal 2: Frontend (Vite)
-
-```bash
-cd frontend
-npm install
+# Terminal 3 (frontend)
+cd App-PatasBigotesSJM
 npm run dev
-
 ```
 
-*El servidor frontend arrancará en `http://localhost:5173`.*
+*Primero el `serve` (sin API no va nada), después `reverb:start` (sin él el chat no conecta) y por último `npm run dev`. Cuando Vite diga `Local: http://localhost:5173/` ya puedes abrir la app.*
+
+*Nota: Reverb se instala en el backend con `composer` y se autoaloja en el puerto 8080; El `pusher-js` y `laravel-echo` del frontend son solo los clientes que hablan ese protocolo, y los instala el `npm install`.*
 
 ---
 
@@ -270,10 +296,79 @@ inicializarApp();
 
 | Entorno | Comando | Función |
 | --- | --- | --- |
+| **Laravel** | `php artisan serve --port=8000` | Levanta la API REST. |
+| **Laravel** | `php artisan reverb:start` | Levanta el servidor de websockets (chat en tiempo real, puerto 8080). |
 | **Laravel** | `php artisan route:list` | Muestra todas las rutas registradas en la API. |
-| **Laravel** | `php artisan make:controller PublicacionController --api` | Crea un controlador RESTful para la API. |
-| **Vite** | `npm run dev` | Inicia el servidor de desarrollo del Frontend. |
+| **Laravel** | `php artisan db:seed` | Rellena la BD con datos de prueba (`UserSeeder`: admin + usuarios). |
+| **Laravel** | `php artisan migrate:fresh --seed` | ⚠️ Borra todas las tablas, re-migra y siembra. Solo para la BD de desarrollo. |
+| **Laravel** | `php artisan test` | Ejecuta los tests PHPUnit del backend. |
+| **Laravel** | `composer install` | Instala las dependencias PHP (`vendor/`). |
+| **Vite** | `npm install` | Instala las dependencias del frontend (`node_modules/`). |
+| **Vite** | `npm run dev` | Inicia el servidor de desarrollo del Frontend (`http://localhost:5173`). |
 
+---
+
+## 🌱 Seeders (datos de prueba)
+
+Los seeders (carpeta `APIRestPatasBigotesBack/database/Seeders/`) rellenan la base de datos con datos iniciales. El seeder principal es `DatabaseSeeder`, que llama al resto con `$this->call([...])`.
+
+| Seeder | Qué crea |
+| --- | --- |
+| `UserSeeder` | **1 admin** + 10 usuarios de prueba con rol `adoptante`. El admin solo se crea si no existe, así que puedes re-ejecutar el seeder sin duplicarlo. |
+
+Credenciales del admin que genera el seeder (contraseña `password` de la `UserFactory`):
+
+| Nombre | Email | Contraseña | Rol |
+| --- | --- | --- | --- |
+| Admin Patas y Bigotes | `admin@patasybigotes.com` | `password` | `admin` |
+
+```bash
+cd APIRestPatasBigotesBack
+
+php artisan db:seed                    # ejecuta DatabaseSeeder (→ UserSeeder)
+php artisan db:seed --class=UserSeeder # ejecuta solo UserSeeder
+php artisan migrate:fresh --seed       # borra la BD, re-migra y siembra (⚠️ solo desarrollo)
 ```
 
+La `UserFactory` (`database/Factories/UserFactory.php`) genera usuarios falsos con faker y tiene estados por rol, útiles también en tests:
+
+```php
+User::factory()->admin()->create();      // rol admin
+User::factory()->veterinario()->create(); // rol veterinario
+User::factory(10)->create();             // rol adoptante (por defecto)
 ```
+
+---
+
+## 🧪 Tests
+
+El backend usa **PHPUnit** con el framework de tests de Laravel (`composer` ya lo trae). La suite se configura en `phpunit.xml` con **SQLite en memoria** (`DB_CONNECTION=sqlite`, `:memory:`), así que los tests **nunca tocan tu BD de MySQL** del `.env`. Los tests de Feature usan `RefreshDatabase` (migran y limpian la BD antes de cada test).
+
+| Carpeta | Tipo | Para qué |
+| --- | --- | --- |
+| `tests/Feature/` | Feature / integración | Flujos completos: rutas, controladores, middlewares, BD. Ideales para testear la API REST. |
+| `tests/Unit/` | Unitarios | Unidades pequeñas de código, sin base de datos. |
+
+Tests actuales:
+
+| Test | Qué comprueba |
+| --- | --- |
+| `tests/Feature/UserSeederTest.php` | Que el seeder crea al menos un admin, usuarios de prueba, y que re-ejecutándolo no duplica al admin. |
+| `tests/Feature/UsuarioApiTest.php` | Login del admin seedeado devuelve token y rol, contraseña incorrecta → 401, el admin puede usar `/api/admin/obtenerUsers`, un `adoptante` → 403. |
+| `tests/Feature/AccesoAdministradorTest.php` | Las rutas de instalaciones piden autenticación, un no-admin → 403, y el registro público siempre da rol `adoptante`. |
+| `tests/Feature/InstalacionApiTest.php` | CRUD de instalaciones, asignación de animales, capacidad y alta/baja. |
+| `tests/Feature/TareaFechaTest.php` | Que la tarea de limpieza usa la fecha de la instalación y la actualiza al finalizar. |
+| `tests/Feature/TareaEnfermeriaTest.php` | Tareas de enfermería/veterinaria/limpieza: ocupación, trabajadores y reaperturas. |
+| `tests/Unit/UserModelTest.php` | Que el modelo `User` oculta `password`/`remember_token` en `toArray()` y solo rellena campos fillable. |
+
+```bash
+cd APIRestPatasBigotesBack
+
+php artisan test                                        # todos los tests
+php artisan test --testsuite=Feature                    # solo tests Feature
+php artisan test --testsuite=Unit                       # solo tests Unit
+php artisan test --filter=UsuarioApi                    # filtra por nombre de clase o método
+php artisan test tests/Feature/UserSeederTest.php       # un único archivo
+./vendor/bin/phpunit                                    # PHPUnit directamente
+```
+
