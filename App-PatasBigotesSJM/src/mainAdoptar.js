@@ -86,11 +86,11 @@ function aplicarFiltros() {
 
   const animalesFiltrados = animalesCargados.filter((animal) => {
     const estadoAnimal = (animal.estado_actual || "").toLowerCase().trim();
-    
+
     if (estadoAnimal === "adoptado" || estadoAnimal === "fallecido"){
       return false;
     }
-    
+
     const especieAnimal = (animal.especie || "").toLowerCase().trim();
     const tamanoAnimal = (animal.tamano || "").toLowerCase().trim();
 
@@ -345,7 +345,6 @@ document.addEventListener("submit", async (e) => {
       sexo: animalEnEdicion.sexo,
       tamano: animalEnEdicion.tamano,
       peso: Number(document.querySelector("#pesoAnimalEdit").value),
-      estado_actual: document.querySelector("#estadoAnimalEdit").value,
       personalidad: document.querySelector("#personalidadAnimalEdit").value.trim(),
       motivo_entrada: animalEnEdicion.motivo_entrada,
       fotografia: urlFotografia,
